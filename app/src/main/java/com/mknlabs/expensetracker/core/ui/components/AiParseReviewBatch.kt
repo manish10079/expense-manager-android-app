@@ -473,7 +473,7 @@ internal fun BatchRow(
             }
             Icon(
                 imageVector = if (isLocked) Icons.Rounded.Lock else Lucide.ChevronDown,
-                contentDescription = null,
+                contentDescription = if (isLocked) stringResource(R.string.label_ai_locked_item) else null,
                 modifier = Modifier
                     .padding(start = 6.dp)
                     .size(16.dp)

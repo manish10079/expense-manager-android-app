@@ -91,6 +91,56 @@ import com.mknlabs.expensetracker.core.ui.components.AppCard
 import com.mknlabs.expensetracker.core.ui.components.AppCardColors
 import com.mknlabs.expensetracker.core.ui.components.AppCardDefaults
 import com.mknlabs.expensetracker.core.ui.components.LoopingConfettiCanvas
+import com.mknlabs.expensetracker.core.ui.theme.PaywallAuroraDarkBottom
+import com.mknlabs.expensetracker.core.ui.theme.PaywallAuroraDarkLow
+import com.mknlabs.expensetracker.core.ui.theme.PaywallAuroraDarkMid
+import com.mknlabs.expensetracker.core.ui.theme.PaywallAuroraDarkTop
+import com.mknlabs.expensetracker.core.ui.theme.PaywallAuroraLightBottom
+import com.mknlabs.expensetracker.core.ui.theme.PaywallAuroraLightLow
+import com.mknlabs.expensetracker.core.ui.theme.PaywallAuroraLightMid
+import com.mknlabs.expensetracker.core.ui.theme.PaywallAuroraLightTop
+import com.mknlabs.expensetracker.core.ui.theme.PaywallAuroraPink
+import com.mknlabs.expensetracker.core.ui.theme.PaywallAuroraSky
+import com.mknlabs.expensetracker.core.ui.theme.PaywallAuroraViolet
+import com.mknlabs.expensetracker.core.ui.theme.PaywallCrownGlowDark
+import com.mknlabs.expensetracker.core.ui.theme.PaywallCrownGlowLight
+import com.mknlabs.expensetracker.core.ui.theme.PaywallCrownHaloEnd
+import com.mknlabs.expensetracker.core.ui.theme.PaywallCrownHaloMid
+import com.mknlabs.expensetracker.core.ui.theme.PaywallCrownHaloStart
+import com.mknlabs.expensetracker.core.ui.theme.PaywallCrownSheen
+import com.mknlabs.expensetracker.core.ui.theme.PaywallCrownTileEnd
+import com.mknlabs.expensetracker.core.ui.theme.PaywallCrownTileMid
+import com.mknlabs.expensetracker.core.ui.theme.PaywallCrownTileStart
+import com.mknlabs.expensetracker.core.ui.theme.PaywallFooterScrimDark
+import com.mknlabs.expensetracker.core.ui.theme.PaywallFooterScrimLight
+import com.mknlabs.expensetracker.core.ui.theme.PaywallPlanCardDark
+import com.mknlabs.expensetracker.core.ui.theme.PaywallPlanCardDarkBorder
+import com.mknlabs.expensetracker.core.ui.theme.PaywallPlanCardDarkSelectedBorder
+import com.mknlabs.expensetracker.core.ui.theme.PaywallPlanCardLight
+import com.mknlabs.expensetracker.core.ui.theme.PaywallPlanCardLightBorder
+import com.mknlabs.expensetracker.core.ui.theme.PaywallPlanCardLightSelectedBorder
+import com.mknlabs.expensetracker.core.ui.theme.PaywallPlanSelectedDarkEnd
+import com.mknlabs.expensetracker.core.ui.theme.PaywallPlanSelectedDarkStart
+import com.mknlabs.expensetracker.core.ui.theme.PaywallPlanSelectedLightEnd
+import com.mknlabs.expensetracker.core.ui.theme.PaywallPlanSelectedLightStart
+import com.mknlabs.expensetracker.core.ui.theme.PaywallSparkleAmberDark
+import com.mknlabs.expensetracker.core.ui.theme.PaywallSparkleAmberLight
+import com.mknlabs.expensetracker.core.ui.theme.PaywallSparkleFuchsiaDark
+import com.mknlabs.expensetracker.core.ui.theme.PaywallSparkleFuchsiaLight
+import com.mknlabs.expensetracker.core.ui.theme.PaywallSparkleIndigoDark
+import com.mknlabs.expensetracker.core.ui.theme.PaywallSparkleIndigoLight
+import com.mknlabs.expensetracker.core.ui.theme.PaywallSparklePinkDark
+import com.mknlabs.expensetracker.core.ui.theme.PaywallSparklePinkLight
+import com.mknlabs.expensetracker.core.ui.theme.PaywallSparkleSkyDark
+import com.mknlabs.expensetracker.core.ui.theme.PaywallSparkleSkyLight
+import com.mknlabs.expensetracker.core.ui.theme.PaywallSparkleVioletDark
+import com.mknlabs.expensetracker.core.ui.theme.PaywallSparkleVioletLight
+import com.mknlabs.expensetracker.core.ui.theme.PaywallTitleDarkEnd
+import com.mknlabs.expensetracker.core.ui.theme.PaywallTitleDarkMid
+import com.mknlabs.expensetracker.core.ui.theme.PaywallTitleDarkStart
+import com.mknlabs.expensetracker.core.ui.theme.PaywallTitleLightEnd
+import com.mknlabs.expensetracker.core.ui.theme.PaywallTitleLightMid
+import com.mknlabs.expensetracker.core.ui.theme.PaywallTitleLightStart
 import com.mknlabs.expensetracker.core.ui.theme.membershipCard
 import com.mknlabs.expensetracker.monetization.PurchaseState
 import com.mknlabs.expensetracker.monetization.SubscriptionOffer
@@ -194,22 +244,18 @@ internal fun PaywallContent(
     }
 }
 
-private val PaywallAuroraViolet = Color(0xFF8B5CF6)
-private val PaywallAuroraPink = Color(0xFFEC4899)
-private val PaywallAuroraSky = Color(0xFF38BDF8)
-
 private val PaywallAuroraDarkBase = arrayOf(
-    0f to Color(0xFF1C1138),
-    0.35f to Color(0xFF130F24),
-    0.65f to Color(0xFF0A0913),
-    1f to Color(0xFF06070B),
+    0f to PaywallAuroraDarkTop,
+    0.35f to PaywallAuroraDarkMid,
+    0.65f to PaywallAuroraDarkLow,
+    1f to PaywallAuroraDarkBottom,
 )
 
 private val PaywallAuroraLightBase = arrayOf(
-    0f to Color(0xFFEDE7FF),
-    0.35f to Color(0xFFF2EFFF),
-    0.65f to Color(0xFFF6F7FB),
-    1f to Color(0xFFF8FAFC),
+    0f to PaywallAuroraLightTop,
+    0.35f to PaywallAuroraLightMid,
+    0.65f to PaywallAuroraLightLow,
+    1f to PaywallAuroraLightBottom,
 )
 
 private data class PaywallSparkle(
@@ -222,12 +268,12 @@ private data class PaywallSparkle(
 
 // Same six dots as the mockup (positions, per-dot durations and stagger delays).
 private val PaywallSparkles = listOf(
-    PaywallSparkle(0.123f, 9000, 0f, Color(0xFF8B5CF6), Color(0xFFC4B5FD)),
-    PaywallSparkle(0.840f, 8500, 0.21f, Color(0xFFEC4899), Color(0xFFF9A8D4)),
-    PaywallSparkle(0.082f, 10000, 0.40f, Color(0xFF0EA5E9), Color(0xFF7DD3FC)),
-    PaywallSparkle(0.890f, 9200, 0.11f, Color(0xFFF59E0B), Color(0xFFFDE68A)),
-    PaywallSparkle(0.333f, 8800, 0.53f, Color(0xFF6366F1), Color(0xFFA5B4FC)),
-    PaywallSparkle(0.735f, 9500, 0.31f, Color(0xFFD946EF), Color(0xFFF0ABFC)),
+    PaywallSparkle(0.123f, 9000, 0f, PaywallSparkleVioletLight, PaywallSparkleVioletDark),
+    PaywallSparkle(0.840f, 8500, 0.21f, PaywallSparklePinkLight, PaywallSparklePinkDark),
+    PaywallSparkle(0.082f, 10000, 0.40f, PaywallSparkleSkyLight, PaywallSparkleSkyDark),
+    PaywallSparkle(0.890f, 9200, 0.11f, PaywallSparkleAmberLight, PaywallSparkleAmberDark),
+    PaywallSparkle(0.333f, 8800, 0.53f, PaywallSparkleIndigoLight, PaywallSparkleIndigoDark),
+    PaywallSparkle(0.735f, 9500, 0.31f, PaywallSparkleFuchsiaLight, PaywallSparkleFuchsiaDark),
 )
 
 private const val SparkleRiseSpanMs = 8500f
@@ -426,7 +472,7 @@ private fun PaywallHero(dark: Boolean) {
                 // Mockup crown halo glow: violet shadow that is stronger in dark mode
                 // (light: 0 8px 28px rgba(124,58,237,.45), dark: 0 0 32px rgba(139,92,246,.65)).
                 .drawBehind {
-                    val glowColor = if (dark) Color(0xFF8B5CF6) else Color(0xFF7C3AED)
+                    val glowColor = if (dark) PaywallCrownGlowDark else PaywallCrownGlowLight
                     val peakAlpha = if (dark) 0.038f else 0.030f
                     val reach = size.minDimension * (if (dark) 0.26f else 0.21f)
                     val layers = 14
@@ -445,7 +491,7 @@ private fun PaywallHero(dark: Boolean) {
                 // 1.5dp gradient halo ring: violet-500 -> fuchsia-500 -> indigo-400.
                 .background(
                     brush = Brush.linearGradient(
-                        colors = listOf(Color(0xFF8B5CF6), Color(0xFFD946EF), Color(0xFF818CF8)),
+                        colors = listOf(PaywallCrownHaloStart, PaywallCrownHaloMid, PaywallCrownHaloEnd),
                         start = Offset(0f, Float.POSITIVE_INFINITY),
                         end = Offset(Float.POSITIVE_INFINITY, 0f),
                     ),
@@ -455,7 +501,7 @@ private fun PaywallHero(dark: Boolean) {
                 .clip(RoundedCornerShape(20.5.dp))
                 .background(
                     Brush.linearGradient(
-                        listOf(Color(0xFF8B5CF6), Color(0xFF6D28D9), Color(0xFF4F46E5)),
+                        listOf(PaywallCrownTileStart, PaywallCrownTileMid, PaywallCrownTileEnd),
                     ),
                 ),
             contentAlignment = Alignment.Center,
@@ -465,7 +511,7 @@ private fun PaywallHero(dark: Boolean) {
                 modifier = Modifier
                     .matchParentSize()
                     .background(
-                        Brush.verticalGradient(listOf(Color(0x40FFFFFF), Color.Transparent)),
+                        Brush.verticalGradient(listOf(PaywallCrownSheen, Color.Transparent)),
                     ),
             )
             Icon(
@@ -486,11 +532,11 @@ private fun PaywallHero(dark: Boolean) {
                 // white → violet-100 → indigo-200 in dark.
                 brush = if (dark) {
                     Brush.linearGradient(
-                        listOf(Color(0xFFFFFFFF), Color(0xFFEDE9FE), Color(0xFFC7D2FE)),
+                        listOf(PaywallTitleDarkStart, PaywallTitleDarkMid, PaywallTitleDarkEnd),
                     )
                 } else {
                     Brush.linearGradient(
-                        listOf(Color(0xFF0F172A), Color(0xFF5B21B6), Color(0xFF312E81)),
+                        listOf(PaywallTitleLightStart, PaywallTitleLightMid, PaywallTitleLightEnd),
                     )
                 },
             ),
@@ -527,29 +573,29 @@ private fun PaywallPlanCard(
             // and the selected (expanded) state gets the violet gradient fill and 1.5dp border.
             colors = if (dark) {
                 AppCardColors(
-                    containerColor = Color(0x9E12141E),
+                    containerColor = PaywallPlanCardDark,
                     contentColor = MaterialTheme.colorScheme.onSurface,
                     border = BorderStroke(
                         width = if (selected) 1.5.dp else 1.dp,
-                        color = if (selected) Color(0xD98B5CF6) else Color(0x17FFFFFF),
+                        color = if (selected) PaywallPlanCardDarkSelectedBorder else PaywallPlanCardDarkBorder,
                     ),
                 )
             } else {
                 AppCardColors(
-                    containerColor = Color(0xB8FFFFFF),
+                    containerColor = PaywallPlanCardLight,
                     contentColor = Color(0xFF0F172A),
                     border = BorderStroke(
                         width = if (selected) 1.5.dp else 1.dp,
-                        color = if (selected) Color(0xBF7C3AED) else Color(0x247C3AED),
+                        color = if (selected) PaywallPlanCardLightSelectedBorder else PaywallPlanCardLightBorder,
                     ),
                 )
             },
             brush = when {
                 selected && dark -> Brush.linearGradient(
-                    listOf(Color(0xD1231D40), Color(0xE0121420)),
+                    listOf(PaywallPlanSelectedDarkStart, PaywallPlanSelectedDarkEnd),
                 )
                 selected -> Brush.linearGradient(
-                    listOf(Color(0xF0FFFFFF), Color(0xF5F5F3FF)),
+                    listOf(PaywallPlanSelectedLightStart, PaywallPlanSelectedLightEnd),
                 )
                 else -> null
             },
@@ -870,7 +916,7 @@ private fun PaywallFooter(
         modifier = Modifier
             .fillMaxWidth()
             .drawBehind {
-                val scrim = if (dark) Color(0xFF06070B) else Color(0xFFF8FAFC)
+                val scrim = if (dark) PaywallFooterScrimDark else PaywallFooterScrimLight
                 drawRect(
                     brush = Brush.verticalGradient(
                         0f to Color.Transparent,
