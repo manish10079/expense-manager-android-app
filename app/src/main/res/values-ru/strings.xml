@@ -4316,6 +4316,7 @@
     <string name="paywall_benefit_copy_budgets">Копирование бюджетов прошлого месяца и свой месяц бюджета</string>
 
     <string name="paywall_benefit_ai_backups">Безлимитный ИИ-голос и ежедневные автобэкапы</string>
+    <string name="paywall_benefit_ai_multi_txn">Извлечение нескольких операций с помощью ИИ-разбора</string>
 
     <string name="paywall_benefit_ai_backup">Безлимитный ИИ-голос и ежедневный автобэкап</string>
 

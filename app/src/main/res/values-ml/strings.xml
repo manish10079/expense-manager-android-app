@@ -2048,6 +2048,7 @@
     <string name="paywall_benefit_recurring_only">പരിധിയില്ലാത്ത ആവർത്തന നിയമങ്ങൾ (7-ാമത്തേതും അതിനുശേഷവും)</string>
     <string name="paywall_benefit_copy_budgets">കഴിഞ്ഞ മാസത്തെ ബജറ്റുകൾ പകർത്തലും ഇഷ്ടാനുസൃത ബജറ്റ് മാസവും</string>
     <string name="paywall_benefit_ai_backups">പരിധിയില്ലാത്ത AI ശബ്ദ പാഴ്സിംഗും ദിവസേനയുള്ള ഓട്ടോ-ബാക്കപ്പും</string>
+    <string name="paywall_benefit_ai_multi_txn">AI പാഴ്സിംഗ് ഉപയോഗിച്ച് ഒന്നിലധികം ഇടപാടുകൾ ഒരുമിച്ച് എടുക്കുക</string>
     <string name="paywall_benefit_ai_backup">പരിധിയില്ലാത്ത AI ശബ്ദ പാഴ്സിംഗും ദിവസേനയുള്ള ഓട്ടോ-ബാക്കപ്പും</string>
     <string name="paywall_benefit_ai_daily">പരിധിയില്ലാത്ത AI ശബ്ദ പാഴ്സിംഗും ദിവസേനയുള്ള ബാക്കപ്പും</string>
     <string name="paywall_benefit_lock_fonts_tags">20–60 മിനിറ്റ് ഓട്ടോ-ലോക്ക്, ഇഷ്ടാനുസൃത ഫോണ്ടുകൾ &amp; പേയ്മെന്റ് ടാഗുകൾ</string>

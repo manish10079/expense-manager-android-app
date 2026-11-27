@@ -59,7 +59,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Lock
-import com.mknlabs.expensetracker.core.ui.theme.aiLockedBadge
+import com.mknlabs.expensetracker.core.ui.theme.featureGateLock
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -262,7 +262,9 @@ internal fun BatchTransactionList(
                     isLocked = isRowLocked,
                     onUpgradePro = onUpgradePro,
                     onClick = {
-                        expandedId = if (expandedId == item.id) null else item.id
+                        if (!isRowLocked) {
+                            expandedId = if (expandedId == item.id) null else item.id
+                        }
                     },
                     onItemChange = onItemChange,
                     onAdd = {
@@ -423,32 +425,6 @@ internal fun BatchRow(
                             ),
                             modifier = Modifier.weight(1f, fill = false),
                         )
-                        if (isLocked) {
-                            Spacer(Modifier.width(6.dp))
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(4.dp))
-                                    .background(MaterialTheme.colorScheme.aiLockedBadge.copy(alpha = if (dark) 0.2f else 0.12f))
-                                    .padding(horizontal = 5.dp, vertical = 1.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.Lock,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.aiLockedBadge,
-                                    modifier = Modifier.size(10.dp)
-                                )
-                                Spacer(Modifier.width(3.dp))
-                                Text(
-                                    text = stringResource(R.string.label_ai_locked_item),
-                                    style = MaterialTheme.typography.labelSmall.copy(
-                                        fontSize = 7.5.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.aiLockedBadge
-                                    )
-                                )
-                            }
-                        }
                     }
                     Text(
                         text = formatReviewDate(item.createdAt),
@@ -496,13 +472,19 @@ internal fun BatchRow(
                 )
             }
             Icon(
-                Lucide.ChevronDown,
+                imageVector = if (isLocked) Icons.Rounded.Lock else Lucide.ChevronDown,
                 contentDescription = null,
                 modifier = Modifier
                     .padding(start = 6.dp)
                     .size(16.dp)
-                    .graphicsLayer { rotationZ = if (expanded) 180f else 0f },
-                tint = if (dark) ReviewDarkMuted else ReviewLightMuted,
+                    .graphicsLayer { rotationZ = if (!isLocked && expanded) 180f else 0f },
+                tint = if (isLocked) {
+                    MaterialTheme.colorScheme.featureGateLock
+                } else if (dark) {
+                    ReviewDarkMuted
+                } else {
+                    ReviewLightMuted
+                },
             )
         }
         AnimatedVisibility(

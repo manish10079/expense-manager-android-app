@@ -2036,6 +2036,7 @@
     <string name="paywall_benefit_recurring_only">সীমাহীন পুনরাবৃত্ত নিয়ম (৭ম+)</string>
     <string name="paywall_benefit_copy_budgets">আগের মাসের বাজেট কপি ও নিজের মাস বেছে নেওয়া</string>
     <string name="paywall_benefit_ai_backups">সীমাহীন AI কণ্ঠ-বিশ্লেষণ ও প্রতিদিন স্বয়ংক্রিয় ব্যাকআপ</string>
+    <string name="paywall_benefit_ai_multi_txn">AI পার্সিং দিয়ে একসাথে একাধিক লেনদেন বের করুন</string>
     <string name="paywall_benefit_ai_backup">সীমাহীন AI কণ্ঠ-বিশ্লেষণ ও প্রতিদিন স্বয়ংক্রিয় ব্যাকআপ</string>
     <string name="paywall_benefit_ai_daily">সীমাহীন AI কণ্ঠ-বিশ্লেষণ ও প্রতিদিনের ব্যাকআপ</string>
     <string name="paywall_benefit_lock_fonts_tags">স্বয়ংক্রিয় লক ২০–৬০ মিনিট, নিজের ফন্ট ও পেমেন্ট ট্যাগ</string>

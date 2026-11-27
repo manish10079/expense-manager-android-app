@@ -2076,6 +2076,7 @@
     <string name="paywall_benefit_recurring_only">ਬੇਅੰਤ ਆਵਰਤੀ ਨਿਯਮ (7ਵਾਂ+)</string>
     <string name="paywall_benefit_copy_budgets">ਪਿਛਲੇ ਮਹੀਨੇ ਦੇ ਬਜਟ ਕਾਪੀ ਤੇ ਆਪਣਾ ਬਜਟ ਮਹੀਨਾ</string>
     <string name="paywall_benefit_ai_backups">ਬੇਅੰਤ AI ਆਵਾਜ਼ ਪਾਰਸਿੰਗ ਤੇ ਰੋਜ਼ਾਨਾ ਆਟੋ ਬੈਕਅੱਪ</string>
+    <string name="paywall_benefit_ai_multi_txn">AI ਪਾਰਸਿੰਗ ਨਾਲ ਇੱਕੋ ਵੇਲੇ ਕਈ ਲੈਣ-ਦੇਣ ਕੱਢੋ</string>
     <string name="paywall_benefit_ai_backup">ਬੇਅੰਤ AI ਆਵਾਜ਼ ਪਾਰਸਿੰਗ ਤੇ ਰੋਜ਼ਾਨਾ ਆਟੋ ਬੈਕਅੱਪ</string>
     <string name="paywall_benefit_ai_daily">ਬੇਅੰਤ AI ਆਵਾਜ਼ ਪਾਰਸਿੰਗ ਤੇ ਰੋਜ਼ਾਨਾ ਬੈਕਅੱਪ</string>
     <string name="paywall_benefit_lock_fonts_tags">20–60 ਮਿੰਟ ਆਟੋ ਲਾਕ, ਆਪਣੇ ਫ਼ੌਂਟ ਤੇ ਭੁਗਤਾਨ ਟੈਗ</string>

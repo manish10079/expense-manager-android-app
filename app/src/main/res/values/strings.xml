@@ -4569,6 +4569,7 @@
     <string name="paywall_benefit_ai_backups">Unlimited AI voice parsing &amp; daily auto-backups</string>
     <string name="paywall_benefit_ai_backup">Unlimited AI voice parsing &amp; daily auto-backup</string>
     <string name="paywall_benefit_ai_daily">Unlimited AI voice parsing &amp; daily backup</string>
+    <string name="paywall_benefit_ai_multi_txn">Multi-transaction extraction with AI parsing</string>
     <string name="paywall_benefit_lock_fonts_tags">Auto-lock 20–60 min, custom fonts &amp; payment tags</string>
     <string name="paywall_benefit_lock_fonts">Privacy auto-lock (20-60m) &amp; custom fonts</string>
     <string name="paywall_benefit_lock_fonts_short">Auto-lock privacy duration &amp; custom fonts</string>

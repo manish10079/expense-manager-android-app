@@ -4321,6 +4321,7 @@ privé par nature</string>
     <string name="paywall_benefit_copy_budgets">Copier les budgets du mois dernier et mois perso</string>
 
     <string name="paywall_benefit_ai_backups">Voix IA illimitée et sauvegardes auto quotidiennes</string>
+    <string name="paywall_benefit_ai_multi_txn">Extraire plusieurs transactions avec l\'analyse IA</string>
 
     <string name="paywall_benefit_ai_backup">Voix IA illimitée et sauvegarde auto quotidienne</string>
 

@@ -2076,6 +2076,7 @@
     <string name="paywall_benefit_recurring_only">અમર્યાદિત પુનરાવર્તિત નિયમ (7માથી+)</string>
     <string name="paywall_benefit_copy_budgets">ગયા મહિનાના બજેટ કૉપિ અને કસ્ટમ બજેટ મહિનો</string>
     <string name="paywall_benefit_ai_backups">અમર્યાદિત AI અવાજ પાર્સિંગ અને દૈનિક ઑટો-બૅકઅપ</string>
+    <string name="paywall_benefit_ai_multi_txn">AI પાર્સિંગ સાથે એકસાથે ઘણા વ્યવહારો કાઢો</string>
     <string name="paywall_benefit_ai_backup">અમર્યાદિત AI અવાજ પાર્સિંગ અને દૈનિક ઑટો-બૅકઅપ</string>
     <string name="paywall_benefit_ai_daily">અમર્યાદિત AI અવાજ પાર્સિંગ અને દૈનિક બૅકઅપ</string>
     <string name="paywall_benefit_lock_fonts_tags">20–60 મિનિટ ઑટો-લોક, કસ્ટમ ફોન્ટ અને ચુકવણી ટૅગ</string>

@@ -4349,6 +4349,7 @@ privat dari sifat</string>
     <string name="paywall_benefit_copy_budgets">Salin anggaran bulan lalu dan bulan anggaran kustom</string>
 
     <string name="paywall_benefit_ai_backups">Parsing suara AI tanpa batas dan cadangan otomatis harian</string>
+    <string name="paywall_benefit_ai_multi_txn">Ekstrak beberapa transaksi dengan penguraian AI</string>
 
     <string name="paywall_benefit_ai_backup">Parsing suara AI tanpa batas dan cadangan otomatis harian</string>
 

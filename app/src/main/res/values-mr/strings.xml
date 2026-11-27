@@ -2036,6 +2036,7 @@
     <string name="paywall_benefit_recurring_only">अमर्यादित नियमित नियम (७वा+)</string>
     <string name="paywall_benefit_copy_budgets">मागील महिन्याचे बजेट कॉपी आणि स्वतःचा महिना निवडणे</string>
     <string name="paywall_benefit_ai_backups">अमर्यादित AI आवाज विश्लेषण आणि रोज आपोआप बॅकअप</string>
+    <string name="paywall_benefit_ai_multi_txn">AI विश्लेषणासह एकाच वेळी अनेक व्यवहार काढा</string>
     <string name="paywall_benefit_ai_backup">अमर्यादित AI आवाज विश्लेषण आणि रोज आपोआप बॅकअप</string>
     <string name="paywall_benefit_ai_daily">अमर्यादित AI आवाज विश्लेषण आणि रोजचा बॅकअप</string>
     <string name="paywall_benefit_lock_fonts_tags">आपोआप लॉक २०–६० मिनिटे, स्वतःचे फॉन्ट आणि पेमेंट टॅग</string>

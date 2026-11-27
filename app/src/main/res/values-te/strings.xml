@@ -1299,6 +1299,7 @@
     <string name="paywall_benefit_recurring_only">అపరిమిత పునరావృత నియమాలు (7వ+)</string>
     <string name="paywall_benefit_copy_budgets">గత నెల బడ్జెట్‌ల కాపీ &amp; అనుకూల బడ్జెట్ నెల</string>
     <string name="paywall_benefit_ai_backups">అపరిమిత AI వాయిస్ పార్సింగ్ &amp; రోజువారీ ఆటో-బ్యాకప్‌లు</string>
+    <string name="paywall_benefit_ai_multi_txn">AI విశ్లేషణతో ఒకేసారి అనేక లావాదేవీలను వెలికితీయండి</string>
     <string name="paywall_benefit_ai_backup">అపరిమిత AI వాయిస్ పార్సింగ్ &amp; రోజువారీ ఆటో-బ్యాకప్</string>
     <string name="paywall_benefit_ai_daily">అపరిమిత AI వాయిస్ పార్సింగ్ &amp; రోజువారీ బ్యాకప్</string>
     <string name="paywall_benefit_lock_fonts_tags">20–60 నిమి ఆటో-లాక్, అనుకూల ఫాంట్లు &amp; చెల్లింపు ట్యాగ్‌లు</string>

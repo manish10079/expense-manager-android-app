@@ -4292,6 +4292,7 @@
     <string name="paywall_benefit_copy_budgets">Copia budget del mese scorso e mese budget personalizzato</string>
 
     <string name="paywall_benefit_ai_backups">Parsing vocale AI illimitato e backup automatici giornalieri</string>
+    <string name="paywall_benefit_ai_multi_txn">Estrai più transazioni con il parsing AI</string>
 
     <string name="paywall_benefit_ai_backup">Parsing vocale AI illimitato e backup automatico giornaliero</string>
 

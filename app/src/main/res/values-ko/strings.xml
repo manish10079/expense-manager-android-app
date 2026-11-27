@@ -4325,6 +4325,7 @@
     <string name="paywall_benefit_copy_budgets">지난달 예산 복사와 맞춤 예산 월</string>
 
     <string name="paywall_benefit_ai_backups">무제한 AI 음성 분석과 매일 자동 백업</string>
+    <string name="paywall_benefit_ai_multi_txn">AI 분석으로 여러 거래를 한 번에 추출</string>
 
     <string name="paywall_benefit_ai_backup">무제한 AI 음성 분석과 매일 자동 백업</string>
 

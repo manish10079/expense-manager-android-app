@@ -4349,6 +4349,7 @@
     <string name="paywall_benefit_copy_budgets">前月予算のコピーとカスタム予算月</string>
 
     <string name="paywall_benefit_ai_backups">無制限のAI音声解析と毎日の自動バックアップ</string>
+    <string name="paywall_benefit_ai_multi_txn">AI解析で複数の取引をまとめて抽出</string>
 
     <string name="paywall_benefit_ai_backup">無制限のAI音声解析と毎日の自動バックアップ</string>
 

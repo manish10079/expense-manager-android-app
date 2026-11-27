@@ -2027,6 +2027,7 @@
     <string name="paywall_benefit_recurring_only">வரம்பில்லா தொடர் விதிகள் (7வது+)</string>
     <string name="paywall_benefit_copy_budgets">முந்தைய மாத பட்ஜெட்டை நகலெடு &amp; விருப்ப மாதம்</string>
     <string name="paywall_benefit_ai_backups">வரம்பில்லா AI குரல் பிரிப்பு &amp; தினசரி தானியங்கி காப்புப்பிரதி</string>
+    <string name="paywall_benefit_ai_multi_txn">AI பகுப்பாய்வு மூலம் பல பரிவர்த்தனைகளைப் பிரித்தெடுங்கள்</string>
     <string name="paywall_benefit_ai_backup">வரம்பில்லா AI குரல் பிரிப்பு &amp; தினசரி தானியங்கி காப்புப்பிரதி</string>
     <string name="paywall_benefit_ai_daily">வரம்பில்லா AI குரல் பிரிப்பு &amp; தினசரி காப்புப்பிரதி</string>
     <string name="paywall_benefit_lock_fonts_tags">தானியங்கி பூட்டு 20–60 நிமிடம், விருப்ப எழுத்துருக்கள் &amp; பணம் குறிச்சொற்கள்</string>

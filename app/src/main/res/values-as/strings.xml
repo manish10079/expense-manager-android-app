@@ -2003,6 +2003,7 @@
     <string name="paywall_benefit_recurring_only">অসীম পুনৰাবৃত্তি নিয়ম (৭ম+)</string>
     <string name="paywall_benefit_copy_budgets">যোৱা মাহৰ বাজেট কপি আৰু নিজৰ বাজেট মাহ</string>
     <string name="paywall_benefit_ai_backups">অসীম AI মাত বিশ্লেষণ আৰু দৈনিক স্বয়ং-বেকআপ</string>
+    <string name="paywall_benefit_ai_multi_txn">AI বিশ্লেষণেৰে একে সময়তে একাধিক লেনদেন উলিয়াওক</string>
     <string name="paywall_benefit_ai_backup">অসীম AI মাত বিশ্লেষণ আৰু দৈনিক স্বয়ং-বেকআপ</string>
     <string name="paywall_benefit_ai_daily">অসীম AI মাত বিশ্লেষণ আৰু দৈনিক বেকআপ</string>
     <string name="paywall_benefit_lock_fonts_tags">২০–৬০ মিনিট স্বয়ং-লক, নিজৰ ফণ্ট আৰু পেমেন্ট টেগ</string>

@@ -2063,6 +2063,7 @@
     <string name="paywall_benefit_recurring_only">ಅನಿಯಮಿತ ಪುನರಾವರ್ತಿತ ನಿಯಮ (7ನೇ+)</string>
     <string name="paywall_benefit_copy_budgets">ಹಿಂದಿನ ತಿಂಗಳ ಬಜೆಟ್ ನಕಲು ಮತ್ತು ಕಸ್ಟಮ್ ಬಜೆಟ್ ತಿಂಗಳು</string>
     <string name="paywall_benefit_ai_backups">ಅನಿಯಮಿತ AI ಧ್ವನಿ ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ದಿನನಿತ್ಯದ ಸ್ವಯಂ ಬ್ಯಾಕಪ್</string>
+    <string name="paywall_benefit_ai_multi_txn">AI ವಿಶ್ಲೇಷಣೆಯೊಂದಿಗೆ ಒಂದೇ ಬಾರಿಗೆ ಹಲವು ವಹಿವಾಟುಗಳನ್ನು ಹೊರತೆಗೆಯಿರಿ</string>
     <string name="paywall_benefit_ai_backup">ಅನಿಯಮಿತ AI ಧ್ವನಿ ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ದಿನನಿತ್ಯದ ಸ್ವಯಂ ಬ್ಯಾಕಪ್</string>
     <string name="paywall_benefit_ai_daily">ಅನಿಯಮಿತ AI ಧ್ವನಿ ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ದಿನನಿತ್ಯದ ಬ್ಯಾಕಪ್</string>
     <string name="paywall_benefit_lock_fonts_tags">20–60 ನಿಮಿಷ ಸ್ವಯಂ ಲಾಕ್, ಕಸ್ಟಮ್ ಫಾಂಟ್ ಮತ್ತು ಪಾವತಿ ಟ್ಯಾಗ್</string>

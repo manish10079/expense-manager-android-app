@@ -221,6 +221,36 @@ internal fun PreviewBatchTransactionListDark() {
     }
 }
 
+@Preview(name = "Batch list - Free tier", showBackground = true, backgroundColor = 0xFFF1F5F9)
+@Composable
+internal fun PreviewBatchTransactionListFreeTier() {
+    ExpenseTrackerTheme(darkTheme = false) {
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth(0.85f)
+                .padding(20.dp),
+            shape = RoundedCornerShape(16.dp),
+            color = ReviewLightCanvas,
+            border = BorderStroke(1.dp, ReviewLightBorder),
+        ) {
+            BatchTransactionList(
+                items = listOf(
+                    previewReviewItem(),
+                    previewReviewItem(id = "preview-2", note = "Metro", amount = 40.0, categoryName = "Transport"),
+                    previewReviewItem(id = "preview-3", note = "Groceries", amount = 860.0, categoryName = "Shopping"),
+                ),
+                dark = false,
+                currencyId = DEFAULT_CURRENCY_ID,
+                onSelect = {},
+                onRetry = {},
+                showBatchActions = true,
+                isPro = false,
+                onUpgradePro = {},
+            )
+        }
+    }
+}
+
 @Preview(name = "Saved dialog - Light", showBackground = true, backgroundColor = 0xFFF1F5F9)
 @Composable
 internal fun PreviewTransactionSavedCardLight() {

@@ -4354,6 +4354,7 @@ privat von Haus aus</string>
     <string name="paywall_benefit_copy_budgets">Budgets vom Vormonat kopieren &amp; eigener Budget-Monat</string>
 
     <string name="paywall_benefit_ai_backups">Unbegrenzte KI-Sprache &amp; tägliche Auto-Backups</string>
+    <string name="paywall_benefit_ai_multi_txn">Mehrere Transaktionen mit KI-Parsing extrahieren</string>
 
     <string name="paywall_benefit_ai_backup">Unbegrenzte KI-Sprache &amp; tägliches Auto-Backup</string>
 
