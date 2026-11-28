@@ -1600,6 +1600,7 @@
     <string name="label_add_action">追加</string>
 
     <string name="label_add_all">すべて追加</string>
+    <string name="label_ai_batch_upgrade_all">Proにアップグレードすると、すべての取引をまとめて追加できます</string>
 
 
     <string name="label_am">午前</string>

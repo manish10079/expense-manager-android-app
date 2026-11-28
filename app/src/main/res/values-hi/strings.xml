@@ -1145,6 +1145,8 @@
     <string name="label_add_action">जोड़ें</string>
 
     <string name="label_add_all">सभी जोड़ें</string>
+    <string name="label_ai_batch_upgrade_all">सभी लेन-देन एक साथ जोड़ने के लिए Pro में अपग्रेड करें</string>
+    <string name="label_close">बंद करें</string>
 
 
     <string name="label_am">सुबह (AM)</string>

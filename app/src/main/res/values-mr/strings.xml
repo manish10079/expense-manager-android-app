@@ -715,6 +715,7 @@
     <string name="label_add_action">जोडा</string>
 
     <string name="label_add_all">सर्व जोडा</string>
+    <string name="label_ai_batch_upgrade_all">सर्व व्यवहार एकत्र जोडण्यासाठी Pro मध्ये अपग्रेड करा</string>
 
 
     <!-- Security, language, theme, fonts & auth entry -->

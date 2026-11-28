@@ -377,15 +377,16 @@ async function loadParserConfig() {
     throw new HttpsError("failed-precondition", "AI prompt not configured");
   }
   const ORDER_RULE = "13. Preserve input order: Output transactions in the transactions array in the exact order they appear in the user's input (top-to-bottom for receipts, first spoken to last for voice). The first mentioned transaction must always be the first item (index 0) in the transactions array.";
+  const DATE_RULE = "14. Relative dates: resolve today, yesterday, tomorrow, the day before yesterday, N days ago, N weeks ago, last <weekday>, this morning (means today) and last night (means yesterday) against the Current local date/time line supplied with the user input, then write the resolved calendar date as created_at in yyyy-MM-dd HH:mm. Never return a date after that current date/time, and never reuse the example date. When no date is mentioned, created_at and time_format are null.";
   let finalInstruction = instruction.trim();
-  if (!finalInstruction.includes("Preserve input order")) {
-    finalInstruction = finalInstruction.replace(
-      "Output valid JSON only.",
-      `${ORDER_RULE}\n\nOutput valid JSON only.`
-    );
-    if (!finalInstruction.includes("Preserve input order")) {
-      finalInstruction += `\n${ORDER_RULE}\n\nOutput valid JSON only.`;
-    }
+  const missingRules = [];
+  if (!finalInstruction.includes("Preserve input order")) missingRules.push(ORDER_RULE);
+  if (!finalInstruction.includes("Relative dates:")) missingRules.push(DATE_RULE);
+  if (missingRules.length) {
+    const injected = `${missingRules.join("\n")}\n\nOutput valid JSON only.`;
+    finalInstruction = finalInstruction.includes("Output valid JSON only.")
+      ? finalInstruction.replace("Output valid JSON only.", injected)
+      : `${finalInstruction}\n${injected}`;
     snap.ref.update({ systemInstruction: finalInstruction }).catch(() => {});
   }
   promptCache = {
@@ -477,21 +478,80 @@ function stripToJsonObject(text) {
   }
 }
 
-const CREATED_AT_PATTERN = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/;
+const CREATED_AT_PATTERN = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::\d{2})?$/;
+const LOCAL_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+const LOCAL_TIME_PATTERN = /^\d{2}:\d{2}$/;
 
-function parseCreatedAt(value) {
-  if (value === null) return null;
-  if (typeof value !== "string" || !CREATED_AT_PATTERN.test(value.trim())) {
-    throw new Error("invalid-json");
+/**
+ * Anchor that relative dates resolve against. The app sends its own local date and time:
+ * this function runs in UTC, so the user's calendar day cannot be derived from the server
+ * clock alone. Missing or malformed fields fall back to the request offset, then to UTC.
+ */
+function resolveTimeContext(data) {
+  const now = Date.now();
+  const requestedOffset = Number(data?.utcOffsetMinutes);
+  const offsetMinutes =
+    Number.isInteger(requestedOffset) && Math.abs(requestedOffset) <= 14 * 60
+      ? requestedOffset
+      : 0;
+  const shifted = new Date(now + offsetMinutes * 60 * 1000);
+
+  const rawDate = typeof data?.localDate === "string" ? data.localDate.trim() : "";
+  const rawTime = typeof data?.localTime === "string" ? data.localTime.trim() : "";
+  const date = LOCAL_DATE_PATTERN.test(rawDate)
+    ? rawDate
+    : shifted.toISOString().slice(0, 10);
+  const time = LOCAL_TIME_PATTERN.test(rawTime)
+    ? rawTime
+    : shifted.toISOString().slice(11, 16);
+  const zoneId =
+    typeof data?.timeZoneId === "string" && data.timeZoneId.trim()
+      ? data.timeZoneId.trim().slice(0, 64)
+      : "";
+
+  const sign = offsetMinutes < 0 ? "-" : "+";
+  const abs = Math.abs(offsetMinutes);
+  const offsetLabel = `UTC${sign}${String(Math.floor(abs / 60)).padStart(2, "0")}:${String(abs % 60).padStart(2, "0")}`;
+
+  return {
+    anchor: `${date} ${time}`,
+    line: `Current local date/time: ${date} ${time} (${offsetLabel}${zoneId ? `, ${zoneId}` : ""})`,
+  };
+}
+
+/**
+ * Normalizes a model-supplied date to yyyy-MM-dd HH:mm. Returns null instead of throwing:
+ * one uncertain date must not reject the whole batch, and null means "use now" in the app.
+ * A date after the request anchor is treated as a misparse and nulled too.
+ */
+function parseCreatedAt(value, anchor) {
+  if (value === null || value === undefined) return null;
+  if (typeof value !== "string") return null;
+  const match = CREATED_AT_PATTERN.exec(value.trim());
+  if (!match) return null;
+  const [, year, month, day, hour, minute] = match;
+  if (Number(year) < 2000) return null;
+  if (Number(month) < 1 || Number(month) > 12) return null;
+  if (Number(day) < 1 || Number(day) > 31) return null;
+  if (Number(hour) > 23 || Number(minute) > 59) return null;
+
+  const check = new Date(`${year}-${month}-${day}T${hour}:${minute}:00Z`);
+  if (Number.isNaN(check.getTime())) return null;
+  if (
+    check.getUTCFullYear() !== Number(year) ||
+    check.getUTCMonth() + 1 !== Number(month) ||
+    check.getUTCDate() !== Number(day)
+  ) {
+    return null;
   }
-  return value.trim();
+
+  const normalized = `${year}-${month}-${day} ${hour}:${minute}`;
+  if (anchor && normalized > anchor) return null;
+  return normalized;
 }
 
 function parseTimeFormat(value, createdAt) {
-  if (createdAt === null) {
-    if (value === null || value === undefined) return null;
-    throw new Error("invalid-json");
-  }
+  if (createdAt === null) return null;
   const n = typeof value === "string" ? Number(value) : value;
   if (n !== 12 && n !== 24) {
     throw new Error("invalid-json");
@@ -499,7 +559,7 @@ function parseTimeFormat(value, createdAt) {
   return n;
 }
 
-function validateTransactions(parsed, expense, income, payment) {
+function validateTransactions(parsed, expense, income, payment, anchor) {
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
     throw new Error("invalid-json");
   }
@@ -555,7 +615,7 @@ function validateTransactions(parsed, expense, income, payment) {
       throw new Error("unknown-payment");
     }
     const createdAt = Object.prototype.hasOwnProperty.call(row, "created_at")
-      ? parseCreatedAt(row.created_at)
+      ? parseCreatedAt(row.created_at, anchor)
       : null;
     const timeFormat = Object.prototype.hasOwnProperty.call(row, "time_format")
       ? parseTimeFormat(row.time_format, createdAt)
@@ -582,6 +642,7 @@ async function parseWithRoundRobin({
   keys,
   systemInstruction,
   userBlock,
+  anchor,
   expenseCategories,
   incomeCategories,
   paymentMethods,
@@ -624,7 +685,8 @@ async function parseWithRoundRobin({
           parsed,
           expenseCategories,
           incomeCategories,
-          paymentMethods
+          paymentMethods,
+          anchor
         );
         console.info("AI ok", provider.id, model, "rows", result.transactions.length);
         return result;
@@ -746,7 +808,9 @@ exports.parseExpenseText = onCall(
       incomeCategories,
       paymentMethods
     );
+    const timeContext = resolveTimeContext(request.data);
     const userBlock = [
+      timeContext.line,
       `User locale: ${locale}`,
       `User currency: ${currency}`,
       "User input:",
@@ -764,6 +828,7 @@ exports.parseExpenseText = onCall(
       keys,
       systemInstruction,
       userBlock,
+      anchor: timeContext.anchor,
       expenseCategories,
       incomeCategories,
       paymentMethods,

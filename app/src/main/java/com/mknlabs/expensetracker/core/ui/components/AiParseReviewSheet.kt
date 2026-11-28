@@ -202,6 +202,7 @@ fun AiParseReviewSheet(
                     currencyId = currencyId,
                     onSelect = { selectedId = it.id },
                     onRetry = onRetry,
+                    onDismiss = onDismissRequest,
                 )
                 else -> IosNotificationEnter {
                 val selectedIndex = drafts.indexOfFirst { it.id == selected.id }.coerceAtLeast(0)

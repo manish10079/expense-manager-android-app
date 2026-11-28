@@ -35,6 +35,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
@@ -42,6 +43,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -724,22 +726,27 @@ internal fun ReviewGhostButton(
     icon: (@Composable () -> Unit)? = null,
     onClick: () -> Unit,
 ) {
+    // The optional icon inherits this button's label colour. Without it the RotateCw glyph fell
+    // back to the ambient content colour and vanished against the dark card.
+    val labelColor = if (dark) ReviewDarkMuted else Color(0xFF334155)
     Box(
         modifier = reviewMetaCardModifier(dark, modifier).reviewClickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            if (icon != null) {
-                icon()
-                Spacer(Modifier.width(4.dp))
+        CompositionLocalProvider(LocalContentColor provides labelColor) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (icon != null) {
+                    icon()
+                    Spacer(Modifier.width(4.dp))
+                }
+                Text(
+                    text,
+                    fontSize = 13.8.sp,
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 1,
+                    color = labelColor,
+                )
             }
-            Text(
-                text,
-                fontSize = 12.90.sp,
-                fontWeight = FontWeight.Medium,
-                maxLines = 1,
-                color = if (dark) ReviewDarkMuted else Color(0xFF334155),
-            )
         }
     }
 }

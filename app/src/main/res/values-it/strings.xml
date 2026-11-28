@@ -1572,6 +1572,7 @@
     <string name="label_add_action">Aggiungi</string>
 
     <string name="label_add_all">Aggiungi tutto</string>
+    <string name="label_ai_batch_upgrade_all">Passa a Pro per aggiungere tutte le transazioni insieme</string>
 
 
     <string name="label_am">AM</string>

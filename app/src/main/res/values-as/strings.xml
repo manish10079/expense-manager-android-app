@@ -709,6 +709,7 @@
     <string name="label_add_action">যোগ</string>
 
     <string name="label_add_all">সকলো যোগ কৰক</string>
+    <string name="label_ai_batch_upgrade_all">সকল লেনদেন একে লগতে যোগ কৰিবলৈ Pro লৈ আপগ্ৰেড কৰক</string>
 
     <string name="label_secure_app_pin">PIN ক\'ডেৰে এপ সুৰক্ষিত কৰক</string>
     <string name="label_use_biometric_subtitle">আঙুলিৰ ছাপ ব্যৱহাৰ কৰক</string>

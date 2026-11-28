@@ -30,6 +30,39 @@ class AiParseContractCreatedAtTest {
     }
 
     @Test
+    fun isoTSeparator_isAccepted() {
+        val ms = AiParseContract.createdAtToEpochMillis("2024-03-15T15:45:00", 24)
+        val cal = Calendar.getInstance()
+        cal.timeInMillis = requireNotNull(ms)
+        assertEquals(2024, cal.get(Calendar.YEAR))
+        assertEquals(15, cal.get(Calendar.HOUR_OF_DAY))
+        assertEquals(45, cal.get(Calendar.MINUTE))
+    }
+
+    @Test
+    fun futureDate_isNull() {
+        val cal = Calendar.getInstance().apply { add(Calendar.YEAR, 1) }
+        val raw = String.format(
+            java.util.Locale.US,
+            "%04d-%02d-%02d 09:00",
+            cal.get(Calendar.YEAR),
+            cal.get(Calendar.MONTH) + 1,
+            cal.get(Calendar.DAY_OF_MONTH)
+        )
+        assertNull(AiParseContract.createdAtToEpochMillis(raw, 24))
+    }
+
+    @Test
+    fun localTimeContext_usesDeviceZone() {
+        val zone = java.util.TimeZone.getTimeZone("Asia/Kolkata")
+        val ctx = AiParseContract.localTimeContext(now = 0L, zone = zone)
+        assertEquals("1970-01-01", ctx["localDate"])
+        assertEquals("05:30", ctx["localTime"])
+        assertEquals(330, ctx["utcOffsetMinutes"])
+        assertEquals("Asia/Kolkata", ctx["timeZoneId"])
+    }
+
+    @Test
     fun aiParseResponse_defaultFields() {
         val tx = AiParsedTransaction(
             amount = 125.0,

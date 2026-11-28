@@ -724,6 +724,7 @@
     <string name="label_add_action">ചേർക്കുക</string>
 
     <string name="label_add_all">എല്ലാം ചേർക്കുക</string>
+    <string name="label_ai_batch_upgrade_all">എല്ലാ ഇടപാടുകളും ഒരുമിച്ച് ചേർക്കാൻ Pro-യിലേക്ക് അപ്ഗ്രേഡ് ചെയ്യുക</string>
 
     <string name="label_secure_app_pin">PIN കോഡ് ഉപയോഗിച്ച് ആപ്പ് സുരക്ഷിതമാക്കുക</string>
     <string name="label_use_biometric_subtitle">വിരലടയാളം ഉപയോഗിക്കുക</string>

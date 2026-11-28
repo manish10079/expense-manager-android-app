@@ -1576,6 +1576,7 @@
     <string name="label_add_action">Добавить</string>
 
     <string name="label_add_all">Добавить все</string>
+    <string name="label_ai_batch_upgrade_all">Перейдите на Pro, чтобы добавить все операции сразу</string>
 
 
     <string name="label_am">AM</string>

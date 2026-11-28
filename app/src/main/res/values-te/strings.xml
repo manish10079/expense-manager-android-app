@@ -1435,6 +1435,7 @@
     <string name="label_add_action">జోడించు</string>
 
     <string name="label_add_all">అన్నీ జోడించు</string>
+    <string name="label_ai_batch_upgrade_all">అన్ని లావాదేవీలను ఒకేసారి జోడించడానికి Proకి అప్‌గ్రేడ్ చేయండి</string>
 
     <string name="label_secure_app_pin">PIN కోడ్‌తో యాప్‌ను సురక్షితం చేయండి</string>
     <string name="label_use_biometric_subtitle">వేలిముద్ర వాడండి</string>

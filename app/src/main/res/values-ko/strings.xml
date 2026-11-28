@@ -1572,6 +1572,7 @@
     <string name="label_add_action">추가</string>
 
     <string name="label_add_all">모두 추가</string>
+    <string name="label_ai_batch_upgrade_all">Pro로 업그레이드하면 모든 거래를 한 번에 추가할 수 있습니다</string>
 
 
     <string name="label_am">오전</string>

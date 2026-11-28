@@ -755,6 +755,7 @@
     <string name="label_add_action">ಸೇರಿಸಿ</string>
 
     <string name="label_add_all">ಎಲ್ಲವನ್ನೂ ಸೇರಿಸಿ</string>
+    <string name="label_ai_batch_upgrade_all">ಎಲ್ಲಾ ವಹಿವಾಟುಗಳನ್ನು ಒಟ್ಟಿಗೆ ಸೇರಿಸಲು Pro ಗೆ ಅಪ್‌ಗ್ರೇಡ್ ಮಾಡಿ</string>
 
     <string name="label_secure_app_pin">PIN ಕೋಡ್‌ನಿಂದ ಆಪ್ ಸುರಕ್ಷಿತಗೊಳಿಸಿ</string>
     <string name="label_use_biometric_subtitle">ಫಿಂಗರ್‌ಪ್ರಿಂಟ್ ಬಳಸಿ</string>

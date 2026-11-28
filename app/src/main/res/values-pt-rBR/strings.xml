@@ -1600,6 +1600,7 @@ privado de verdade</string>
     <string name="label_add_action">Adicionar</string>
 
     <string name="label_add_all">Adicionar todos</string>
+    <string name="label_ai_batch_upgrade_all">Faça upgrade para Pro para adicionar todas as transações de uma vez</string>
 
 
     <string name="label_am">AM</string>

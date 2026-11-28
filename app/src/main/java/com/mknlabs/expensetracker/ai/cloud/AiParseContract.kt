@@ -1,5 +1,10 @@
 package com.mknlabs.expensetracker.ai.cloud
 
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
+
 /**
  * Frozen JSON contract for the device-text Cloud Function parser (Phase 0).
  * The app sends names from this install; the function returns names from those lists.
@@ -19,6 +24,7 @@ data class AiParseRequest(
         put("expenseCategories", expenseCategories)
         put("incomeCategories", incomeCategories)
         put("paymentMethods", paymentMethods)
+        putAll(AiParseContract.localTimeContext())
     }
 }
 
@@ -140,8 +146,30 @@ object AiParseContract {
             cal.set(year, month - 1, day, hour, minute, 0)
             cal.set(java.util.Calendar.MILLISECOND, 0)
             cal.timeInMillis
-        }.getOrNull()
+        }.getOrNull()?.takeIf { it <= System.currentTimeMillis() + FUTURE_TOLERANCE_MS }
     }
 
-    private val CREATED_AT_REGEX = Regex("""(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})""")
+    /**
+     * Device wall clock for the parser: without it "yesterday" or "two days ago" has
+     * nothing to resolve against. Sent per request because the function runs in UTC.
+     */
+    fun localTimeContext(
+        now: Long = System.currentTimeMillis(),
+        zone: TimeZone = TimeZone.getDefault(),
+    ): Map<String, Any> {
+        val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { timeZone = zone }
+        val timeFormat = SimpleDateFormat("HH:mm", Locale.US).apply { timeZone = zone }
+        return mapOf(
+            "localDate" to dateFormat.format(Date(now)),
+            "localTime" to timeFormat.format(Date(now)),
+            "utcOffsetMinutes" to zone.getOffset(now) / 60_000,
+            "timeZoneId" to zone.id,
+        )
+    }
+
+    private const val FUTURE_TOLERANCE_MS = 5 * 60 * 1000L
+
+    // Lenient: accepts an ISO "T" separator and trailing seconds. The function normalizes
+    // to "yyyy-MM-dd HH:mm" before it reaches here, so this is only a safety net.
+    private val CREATED_AT_REGEX = Regex("""(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::\d{2})?""")
 }

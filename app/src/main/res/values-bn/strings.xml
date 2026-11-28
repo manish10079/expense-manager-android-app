@@ -717,6 +717,7 @@
     <string name="label_add_action">যোগ করুন</string>
 
     <string name="label_add_all">সব যোগ করুন</string>
+    <string name="label_ai_batch_upgrade_all">সব লেনদেন একসাথে যোগ করতে Pro-তে আপগ্রেড করুন</string>
 
     <string name="label_secure_app_pin">PIN দিয়ে অ্যাপ সুরক্ষিত করুন</string>
     <string name="label_use_biometric_subtitle">ফিঙ্গারপ্রিন্ট ব্যবহার করুন</string>

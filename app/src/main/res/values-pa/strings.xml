@@ -731,6 +731,7 @@
     <string name="label_add_action">ਸ਼ਾਮਲ ਕਰੋ</string>
 
     <string name="label_add_all">ਸਭ ਜੋੜੋ</string>
+    <string name="label_ai_batch_upgrade_all">ਸਾਰੇ ਲੈਣ-ਦੇਣ ਇੱਕੋ ਵੇਲੇ ਜੋੜਨ ਲਈ Pro ਵਿੱਚ ਅੱਪਗ੍ਰੇਡ ਕਰੋ</string>
 
     <string name="label_am">AM</string>
     <string name="label_pm">PM</string>
