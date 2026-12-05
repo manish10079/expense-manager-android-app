@@ -169,54 +169,148 @@ internal fun PreviewParsedDetailCardDark() {
     }
 }
 
-@Preview(name = "Batch list - Light", showBackground = true, backgroundColor = 0xFFF1F5F9)
+/**
+ * Mirrors the real review bottom sheet: same 440dp max width, 16dp rounded canvas with
+ * the 1dp border and 20dp shadow elevation used by AiParseReviewSheet, so the preview
+ * matches what is rendered on device. [batchItems] mirrors a multi-transaction AI result
+ * (the real sheet passes showBatchActions = true and forwards onRetry for that path).
+ */
+private fun batchPreviewItems() = listOf(
+    previewReviewItem(),
+    previewReviewItem(id = "preview-2", note = "Metro", amount = 40.0, categoryName = "Transport"),
+    previewReviewItem(id = "preview-3", note = "Groceries", amount = 860.0, categoryName = "Shopping"),
+)
+
+@Preview(name = "Batch - Free - Light", showBackground = true, backgroundColor = 0xFFF1F5F9)
 @Composable
-internal fun PreviewBatchTransactionListLight() {
+internal fun PreviewBatchTransactionFreeLight() {
     ExpenseTrackerTheme(darkTheme = false) {
-        Surface(
+        Box(
             modifier = Modifier
-                .fillMaxWidth(0.85f)
+                .fillMaxWidth()
                 .padding(20.dp),
-            shape = RoundedCornerShape(16.dp),
-            color = ReviewLightCanvas,
-            border = BorderStroke(1.dp, ReviewLightBorder),
+            contentAlignment = Alignment.TopCenter,
         ) {
-            BatchTransactionList(
-                items = listOf(
-                    previewReviewItem(),
-                    previewReviewItem(id = "preview-2", note = "Metro", amount = 40.0, categoryName = "Transport"),
-                ),
-                dark = false,
-                currencyId = DEFAULT_CURRENCY_ID,
-                onSelect = {},
-                onRetry = {},
-            )
+            Surface(
+                modifier = Modifier.widthIn(max = 440.dp),
+                shape = RoundedCornerShape(16.dp),
+                color = ReviewLightCanvas,
+                border = BorderStroke(1.dp, ReviewLightBorder),
+                shadowElevation = 20.dp,
+            ) {
+                BatchTransactionList(
+                    items = batchPreviewItems(),
+                    dark = false,
+                    currencyId = DEFAULT_CURRENCY_ID,
+                    onSelect = {},
+                    onRetry = {},
+                    onAddAll = {},
+                    onAddItem = {},
+                    showBatchActions = true,
+                    isPro = false,
+                    onUpgradePro = {},
+                )
+            }
         }
     }
 }
 
-@Preview(name = "Batch list - Dark", showBackground = true, backgroundColor = 0xFF09090B)
+@Preview(name = "Batch - Free - Dark", showBackground = true, backgroundColor = 0xFF09090B)
 @Composable
-internal fun PreviewBatchTransactionListDark() {
+internal fun PreviewBatchTransactionFreeDark() {
     ExpenseTrackerTheme(darkTheme = true) {
-        Surface(
+        Box(
             modifier = Modifier
-                .fillMaxWidth(0.85f)
+                .fillMaxWidth()
                 .padding(20.dp),
-            shape = RoundedCornerShape(16.dp),
-            color = ReviewDarkCanvas,
-            border = BorderStroke(1.dp, ReviewDarkBorder),
+            contentAlignment = Alignment.TopCenter,
         ) {
-            BatchTransactionList(
-                items = listOf(
-                    previewReviewItem(),
-                    previewReviewItem(id = "preview-2", note = "Metro", amount = 40.0, categoryName = "Transport"),
-                ),
-                dark = true,
-                currencyId = DEFAULT_CURRENCY_ID,
-                onSelect = {},
-                onRetry = {},
-            )
+            Surface(
+                modifier = Modifier.widthIn(max = 440.dp),
+                shape = RoundedCornerShape(16.dp),
+                color = ReviewDarkCanvas,
+                border = BorderStroke(1.dp, ReviewDarkBorder),
+                shadowElevation = 20.dp,
+            ) {
+                BatchTransactionList(
+                    items = batchPreviewItems(),
+                    dark = true,
+                    currencyId = DEFAULT_CURRENCY_ID,
+                    onSelect = {},
+                    onRetry = {},
+                    onAddAll = {},
+                    onAddItem = {},
+                    showBatchActions = true,
+                    isPro = false,
+                    onUpgradePro = {},
+                )
+            }
+        }
+    }
+}
+
+@Preview(name = "Batch - Pro - Light", showBackground = true, backgroundColor = 0xFFF1F5F9)
+@Composable
+internal fun PreviewBatchTransactionProLight() {
+    ExpenseTrackerTheme(darkTheme = false) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(20.dp),
+            contentAlignment = Alignment.TopCenter,
+        ) {
+            Surface(
+                modifier = Modifier.widthIn(max = 440.dp),
+                shape = RoundedCornerShape(16.dp),
+                color = ReviewLightCanvas,
+                border = BorderStroke(1.dp, ReviewLightBorder),
+                shadowElevation = 20.dp,
+            ) {
+                BatchTransactionList(
+                    items = batchPreviewItems(),
+                    dark = false,
+                    currencyId = DEFAULT_CURRENCY_ID,
+                    onSelect = {},
+                    onRetry = {},
+                    onAddAll = {},
+                    onAddItem = {},
+                    showBatchActions = true,
+                    isPro = true,
+                )
+            }
+        }
+    }
+}
+
+@Preview(name = "Batch - Pro - Dark", showBackground = true, backgroundColor = 0xFF09090B)
+@Composable
+internal fun PreviewBatchTransactionProDark() {
+    ExpenseTrackerTheme(darkTheme = true) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(20.dp),
+            contentAlignment = Alignment.TopCenter,
+        ) {
+            Surface(
+                modifier = Modifier.widthIn(max = 440.dp),
+                shape = RoundedCornerShape(16.dp),
+                color = ReviewDarkCanvas,
+                border = BorderStroke(1.dp, ReviewDarkBorder),
+                shadowElevation = 20.dp,
+            ) {
+                BatchTransactionList(
+                    items = batchPreviewItems(),
+                    dark = true,
+                    currencyId = DEFAULT_CURRENCY_ID,
+                    onSelect = {},
+                    onRetry = {},
+                    onAddAll = {},
+                    onAddItem = {},
+                    showBatchActions = true,
+                    isPro = true,
+                )
+            }
         }
     }
 }

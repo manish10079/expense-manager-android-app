@@ -1599,6 +1599,7 @@ privé par nature</string>
     <string name="label_add_action">Ajouter</string>
 
     <string name="label_add_all">Tout ajouter</string>
+    <string name="label_ai_batch_upgrade_all">Passez à Pro pour ajouter toutes les transactions en une fois</string>
 
 
     <string name="label_am">AM</string>
@@ -4321,6 +4322,7 @@ privé par nature</string>
     <string name="paywall_benefit_copy_budgets">Copier les budgets du mois dernier et mois perso</string>
 
     <string name="paywall_benefit_ai_backups">Voix IA illimitée et sauvegardes auto quotidiennes</string>
+    <string name="paywall_benefit_ai_multi_txn">Extraire plusieurs transactions avec l\'analyse IA</string>
 
     <string name="paywall_benefit_ai_backup">Voix IA illimitée et sauvegarde auto quotidienne</string>
 
@@ -4684,4 +4686,9 @@ privé par nature</string>
     <string name="msg_voice_downloading_model">Téléchargement du modèle vocal hors ligne (%1$d%%)…</string>
     <string name="msg_voice_transcribing">Transcription hors ligne…</string>
     <string name="label_stop_recording">Arrêter l\'enregistrement</string>
+    <string name="label_ai_extra_items_detected">%1$d transactions supplémentaires détectées</string>
+    <string name="msg_ai_free_tier_item_limit">La formule gratuite importe 1 transaction par scan. Passez à Pro pour tout importer en une fois.</string>
+    <string name="btn_unlock_all_pro">Tout débloquer (Pro)</string>
+    <string name="label_ai_locked_item">Pro 🔒</string>
+    <string name="btn_unlock_item_pro">Débloquer avec Pro</string>
 </resources>

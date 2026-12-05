@@ -709,6 +709,7 @@
     <string name="label_add_action">যোগ</string>
 
     <string name="label_add_all">সকলো যোগ কৰক</string>
+    <string name="label_ai_batch_upgrade_all">সকল লেনদেন একে লগতে যোগ কৰিবলৈ Pro লৈ আপগ্ৰেড কৰক</string>
 
     <string name="label_secure_app_pin">PIN ক\'ডেৰে এপ সুৰক্ষিত কৰক</string>
     <string name="label_use_biometric_subtitle">আঙুলিৰ ছাপ ব্যৱহাৰ কৰক</string>
@@ -2003,6 +2004,7 @@
     <string name="paywall_benefit_recurring_only">অসীম পুনৰাবৃত্তি নিয়ম (৭ম+)</string>
     <string name="paywall_benefit_copy_budgets">যোৱা মাহৰ বাজেট কপি আৰু নিজৰ বাজেট মাহ</string>
     <string name="paywall_benefit_ai_backups">অসীম AI মাত বিশ্লেষণ আৰু দৈনিক স্বয়ং-বেকআপ</string>
+    <string name="paywall_benefit_ai_multi_txn">AI বিশ্লেষণেৰে একে সময়তে একাধিক লেনদেন উলিয়াওক</string>
     <string name="paywall_benefit_ai_backup">অসীম AI মাত বিশ্লেষণ আৰু দৈনিক স্বয়ং-বেকআপ</string>
     <string name="paywall_benefit_ai_daily">অসীম AI মাত বিশ্লেষণ আৰু দৈনিক বেকআপ</string>
     <string name="paywall_benefit_lock_fonts_tags">২০–৬০ মিনিট স্বয়ং-লক, নিজৰ ফণ্ট আৰু পেমেন্ট টেগ</string>
@@ -2310,4 +2312,9 @@
     <string name="msg_voice_downloading_model">অফলাইন ভইচ মডেল ডাউনল’ড হৈ আছে (%1$d%%)…</string>
     <string name="msg_voice_transcribing">অফলাইনত ট্ৰান্সক্ৰাইব কৰা হৈছে…</string>
     <string name="label_stop_recording">ৰেকৰ্ডিং বন্ধ কৰক</string>
+    <string name="label_ai_extra_items_detected">আৰু %1$d টা লেনদেন চিনাক্ত কৰা হৈছে</string>
+    <string name="msg_ai_free_tier_item_limit">বিনামূলীয়া আঁচনিত প্ৰতি স্কেনত ১টা লেনদেন অন্তৰ্ভুক্ত হয়। সকলো একেলগে আমদানি কৰিবলৈ Pro লৈ উন্নীত কৰক।</string>
+    <string name="btn_unlock_all_pro">সকলো আনলক কৰক (Pro)</string>
+    <string name="label_ai_locked_item">Pro 🔒</string>
+    <string name="btn_unlock_item_pro">Pro ৰ সৈতে আনলক কৰক</string>
 </resources>

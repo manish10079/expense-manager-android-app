@@ -715,6 +715,7 @@
     <string name="label_add_action">जोडा</string>
 
     <string name="label_add_all">सर्व जोडा</string>
+    <string name="label_ai_batch_upgrade_all">सर्व व्यवहार एकत्र जोडण्यासाठी Pro मध्ये अपग्रेड करा</string>
 
 
     <!-- Security, language, theme, fonts & auth entry -->
@@ -2036,6 +2037,7 @@
     <string name="paywall_benefit_recurring_only">अमर्यादित नियमित नियम (७वा+)</string>
     <string name="paywall_benefit_copy_budgets">मागील महिन्याचे बजेट कॉपी आणि स्वतःचा महिना निवडणे</string>
     <string name="paywall_benefit_ai_backups">अमर्यादित AI आवाज विश्लेषण आणि रोज आपोआप बॅकअप</string>
+    <string name="paywall_benefit_ai_multi_txn">AI विश्लेषणासह एकाच वेळी अनेक व्यवहार काढा</string>
     <string name="paywall_benefit_ai_backup">अमर्यादित AI आवाज विश्लेषण आणि रोज आपोआप बॅकअप</string>
     <string name="paywall_benefit_ai_daily">अमर्यादित AI आवाज विश्लेषण आणि रोजचा बॅकअप</string>
     <string name="paywall_benefit_lock_fonts_tags">आपोआप लॉक २०–६० मिनिटे, स्वतःचे फॉन्ट आणि पेमेंट टॅग</string>
@@ -2332,4 +2334,9 @@
     <string name="msg_voice_downloading_model">ऑफलाइन व्हॉइस मॉडेल डाउनलोड होत आहे (%1$d%%)…</string>
     <string name="msg_voice_transcribing">ऑफलाइन ट्रान्सक्राइब करत आहे…</string>
     <string name="label_stop_recording">रेकॉर्डिंग थांबवा</string>
+    <string name="label_ai_extra_items_detected">आणखी %1$d व्यवहार आढळले</string>
+    <string name="msg_ai_free_tier_item_limit">मोफत प्लॅनमध्ये प्रत्येक स्कॅनवर १ व्यवहार मिळतो. सर्व एकाच वेळी आयात करण्यासाठी Pro वर अपग्रेड करा.</string>
+    <string name="btn_unlock_all_pro">सर्व अनलॉक करा (Pro)</string>
+    <string name="label_ai_locked_item">Pro 🔒</string>
+    <string name="btn_unlock_item_pro">Pro सह अनलॉक करा</string>
 </resources>

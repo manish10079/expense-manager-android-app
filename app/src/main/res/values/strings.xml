@@ -1482,6 +1482,7 @@
     <string name="label_add_action">Add</string>
 
     <string name="label_add_all">Add all</string>
+    <string name="label_ai_batch_upgrade_all">Upgrade to Pro to add all transactions at once</string>
 
 
     <string name="label_am">AM</string>
@@ -4569,6 +4570,7 @@
     <string name="paywall_benefit_ai_backups">Unlimited AI voice parsing &amp; daily auto-backups</string>
     <string name="paywall_benefit_ai_backup">Unlimited AI voice parsing &amp; daily auto-backup</string>
     <string name="paywall_benefit_ai_daily">Unlimited AI voice parsing &amp; daily backup</string>
+    <string name="paywall_benefit_ai_multi_txn">Multi-transaction extraction with AI parsing</string>
     <string name="paywall_benefit_lock_fonts_tags">Auto-lock 20–60 min, custom fonts &amp; payment tags</string>
     <string name="paywall_benefit_lock_fonts">Privacy auto-lock (20-60m) &amp; custom fonts</string>
     <string name="paywall_benefit_lock_fonts_short">Auto-lock privacy duration &amp; custom fonts</string>
@@ -4841,5 +4843,10 @@
     <string name="msg_voice_downloading_model">Downloading offline voice model (%1$d%%)…</string>
     <string name="msg_voice_transcribing">Transcribing offline…</string>
     <string name="label_stop_recording">Stop Recording</string>
+    <string name="label_ai_extra_items_detected">%1$d more items detected</string>
+    <string name="msg_ai_free_tier_item_limit">Free plan imports 1 item per scan. Upgrade to Pro to import all items at once.</string>
+    <string name="btn_unlock_all_pro">Unlock All (Pro)</string>
+    <string name="label_ai_locked_item">Pro 🔒</string>
+    <string name="btn_unlock_item_pro">Unlock with Pro</string>
 </resources>
 

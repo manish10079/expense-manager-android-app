@@ -192,6 +192,11 @@ internal fun MainScreenOverlays(
     var appLockFlow by appLockFlowState
     var appLockState by appLockStateState
     var voiceReviewSourceText by voiceReviewSourceTextState
+    var voiceTotalDetected by remember { mutableStateOf(0) }
+    var voiceIsPro by remember { mutableStateOf(false) }
+    // Hidden while the paywall is on top so the review card does not float over it; cleared
+    // once the user leaves the paywall, which brings the same drafts back.
+    var voiceReviewHiddenForPaywall by remember { mutableStateOf(false) }
 
     if (showPremiumSheet && isUiInteractive) {
         PremiumGateSheet(
@@ -435,6 +440,8 @@ internal fun MainScreenOverlays(
                 if (voiceUiState.sheetState != VoiceSheetState.RESULT) return@LaunchedEffect
                 val items = voiceUiState.reviewItems
                 val transcript = voiceUiState.transcript
+                voiceTotalDetected = voiceUiState.totalDetected
+                voiceIsPro = voiceUiState.isPro
                 voiceViewModel.dismiss()
                 navigationState.updateShowVoiceInputSheet(false)
                 if (items.isEmpty()) {
@@ -465,10 +472,23 @@ internal fun MainScreenOverlays(
             )
         }
 
-        if (voiceReviewItems.isNotEmpty()) {
+        LaunchedEffect(navigationState.currentRoute) {
+            if (voiceReviewHiddenForPaywall && navigationState.currentRoute != AppRoute.Paywall) {
+                voiceReviewHiddenForPaywall = false
+            }
+        }
+
+        if (voiceReviewItems.isNotEmpty() && !voiceReviewHiddenForPaywall) {
+            val extraCount = (voiceTotalDetected - voiceReviewItems.size).coerceAtLeast(0)
             AiParseReviewSheet(
                 items = voiceReviewItems.toList(),
                 currencyId = selectedCurrencyId,
+                isPro = voiceIsPro || effectiveUserTier == com.mknlabs.expensetracker.models.UserTier.PREMIUM,
+                extraDetectedCount = extraCount,
+                onUpgradePro = {
+                    voiceReviewHiddenForPaywall = true
+                    navigationState.navigateTo(AppRoute.Paywall)
+                },
                 onDismissRequest = {
                     voiceReviewItems.clear()
                 },

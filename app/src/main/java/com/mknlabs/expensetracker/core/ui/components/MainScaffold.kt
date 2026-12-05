@@ -259,6 +259,11 @@ fun MainScaffold(
     var showAiReviewSheet by remember { mutableStateOf(false) }
     var savedConfirmation by remember { mutableStateOf<AiParsedReviewItem?>(null) }
     val aiReviewItems = remember { mutableStateListOf<AiParsedReviewItem>() }
+    var aiReviewTotalDetected by remember { mutableStateOf(0) }
+    var aiReviewIsPro by remember { mutableStateOf(false) }
+    // Hidden while the paywall is on top so the review card cannot float over it; cleared
+    // as soon as the user leaves the paywall, which brings the same drafts back.
+    var aiReviewHiddenForPaywall by remember { mutableStateOf(false) }
     var aiReviewSourceText by remember { mutableStateOf("") }
     var pendingOcrFingerprint by remember { mutableStateOf("") }
     var ocrPlayServicesError by remember { mutableStateOf(false) }
@@ -316,6 +321,8 @@ fun MainScaffold(
                 scanStatusRes = null
                 pendingOcrFingerprint = outcome.fingerprint
                 aiReviewSourceText = outcome.sourceText
+                aiReviewTotalDetected = outcome.totalDetected
+                aiReviewIsPro = outcome.isPro
                 aiReviewItems.clear()
                 aiReviewItems.addAll(outcome.items)
                 showAiReviewSheet = true
@@ -380,6 +387,8 @@ fun MainScaffold(
                     documentParseText = null
                     scanStatusRes = null
                     aiReviewSourceText = text
+                    aiReviewTotalDetected = outcome.totalDetected
+                    aiReviewIsPro = outcome.isPro
                     aiReviewItems.clear()
                     aiReviewItems.addAll(outcome.items)
                     showAiReviewSheet = true
@@ -424,6 +433,8 @@ fun MainScaffold(
                                 documentParseText = null
                                 scanStatusRes = null
                                 aiReviewSourceText = text
+                                aiReviewTotalDetected = outcome.totalDetected
+                                aiReviewIsPro = outcome.isPro
                                 aiReviewItems.clear()
                                 aiReviewItems.addAll(outcome.items)
                                 showAiReviewSheet = true
@@ -495,6 +506,12 @@ fun MainScaffold(
         if (addUiPattern != AddTransactionUiPattern.QUICK_FLOATING_ARC) return@LaunchedEffect
         delay(8_000)
         addFabMenuExpanded = false
+    }
+
+    LaunchedEffect(currentRoute) {
+        if (aiReviewHiddenForPaywall && currentRoute != AppRoute.Paywall) {
+            aiReviewHiddenForPaywall = false
+        }
     }
 
     LaunchedEffect(currentRoute) {
@@ -791,9 +808,11 @@ fun MainScaffold(
                     addFabMenuExpanded = false
                     showReceiptAttachSheet = true
                 },
-                onChatParsed = { text, items ->
+                onChatParsed = { text, items, totalDetected, isPro ->
                     unifiedRetryText = null
                     aiReviewSourceText = text
+                    aiReviewTotalDetected = totalDetected
+                    aiReviewIsPro = isPro
                     if (items.isEmpty()) {
                         addFabMenuExpanded = false
                         onAddTransactionDraftNoteChange(text)
@@ -886,12 +905,19 @@ fun MainScaffold(
                 onFinished = { savedConfirmation = null },
             )
         }
-        if (showAiReviewSheet && aiReviewItems.isNotEmpty()) {
+        if (showAiReviewSheet && aiReviewItems.isNotEmpty() && !aiReviewHiddenForPaywall) {
+            val extraCount = (aiReviewTotalDetected - aiReviewItems.size).coerceAtLeast(0)
             AiParseReviewSheet(
                 items = aiReviewItems.toList(),
                 currencyId = selectedCurrencyId,
                 funds = reviewFunds,
                 tags = reviewTags,
+                isPro = aiReviewIsPro || userTier == com.mknlabs.expensetracker.models.UserTier.PREMIUM,
+                extraDetectedCount = extraCount,
+                onUpgradePro = {
+                    aiReviewHiddenForPaywall = true
+                    onRouteChange(AppRoute.Paywall)
+                },
                 onDismissRequest = {
                     showAiReviewSheet = false
                     aiReviewItems.clear()

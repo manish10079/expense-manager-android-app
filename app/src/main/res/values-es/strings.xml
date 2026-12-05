@@ -1600,6 +1600,7 @@ privado de verdad</string>
     <string name="label_add_action">Añadir</string>
 
     <string name="label_add_all">Añadir todo</string>
+    <string name="label_ai_batch_upgrade_all">Mejora a Pro para añadir todas las transacciones de una vez</string>
 
 
     <string name="label_am">AM</string>
@@ -4356,6 +4357,7 @@ privado de verdad</string>
     <string name="paywall_benefit_copy_budgets">Copiar presupuestos del mes pasado y mes a medida</string>
 
     <string name="paywall_benefit_ai_backups">Voz IA ilimitada y copias diarias automáticas</string>
+    <string name="paywall_benefit_ai_multi_txn">Extrae varias transacciones con análisis de IA</string>
 
     <string name="paywall_benefit_ai_backup">Voz IA ilimitada y copia diaria automática</string>
 
@@ -4719,4 +4721,9 @@ privado de verdad</string>
     <string name="msg_voice_downloading_model">Descargando modelo de voz sin conexión (%1$d%%)…</string>
     <string name="msg_voice_transcribing">Transcribiendo sin conexión…</string>
     <string name="label_stop_recording">Detener grabación</string>
+    <string name="label_ai_extra_items_detected">%1$d transacciones más detectadas</string>
+    <string name="msg_ai_free_tier_item_limit">El plan gratuito importa 1 transacción por escaneo. Actualiza a Pro para importar todas a la vez.</string>
+    <string name="btn_unlock_all_pro">Desbloquear todo (Pro)</string>
+    <string name="label_ai_locked_item">Pro 🔒</string>
+    <string name="btn_unlock_item_pro">Desbloquear con Pro</string>
 </resources>

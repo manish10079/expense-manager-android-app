@@ -724,6 +724,7 @@
     <string name="label_add_action">ചേർക്കുക</string>
 
     <string name="label_add_all">എല്ലാം ചേർക്കുക</string>
+    <string name="label_ai_batch_upgrade_all">എല്ലാ ഇടപാടുകളും ഒരുമിച്ച് ചേർക്കാൻ Pro-യിലേക്ക് അപ്ഗ്രേഡ് ചെയ്യുക</string>
 
     <string name="label_secure_app_pin">PIN കോഡ് ഉപയോഗിച്ച് ആപ്പ് സുരക്ഷിതമാക്കുക</string>
     <string name="label_use_biometric_subtitle">വിരലടയാളം ഉപയോഗിക്കുക</string>
@@ -2048,6 +2049,7 @@
     <string name="paywall_benefit_recurring_only">പരിധിയില്ലാത്ത ആവർത്തന നിയമങ്ങൾ (7-ാമത്തേതും അതിനുശേഷവും)</string>
     <string name="paywall_benefit_copy_budgets">കഴിഞ്ഞ മാസത്തെ ബജറ്റുകൾ പകർത്തലും ഇഷ്ടാനുസൃത ബജറ്റ് മാസവും</string>
     <string name="paywall_benefit_ai_backups">പരിധിയില്ലാത്ത AI ശബ്ദ പാഴ്സിംഗും ദിവസേനയുള്ള ഓട്ടോ-ബാക്കപ്പും</string>
+    <string name="paywall_benefit_ai_multi_txn">AI പാഴ്സിംഗ് ഉപയോഗിച്ച് ഒന്നിലധികം ഇടപാടുകൾ ഒരുമിച്ച് എടുക്കുക</string>
     <string name="paywall_benefit_ai_backup">പരിധിയില്ലാത്ത AI ശബ്ദ പാഴ്സിംഗും ദിവസേനയുള്ള ഓട്ടോ-ബാക്കപ്പും</string>
     <string name="paywall_benefit_ai_daily">പരിധിയില്ലാത്ത AI ശബ്ദ പാഴ്സിംഗും ദിവസേനയുള്ള ബാക്കപ്പും</string>
     <string name="paywall_benefit_lock_fonts_tags">20–60 മിനിറ്റ് ഓട്ടോ-ലോക്ക്, ഇഷ്ടാനുസൃത ഫോണ്ടുകൾ &amp; പേയ്മെന്റ് ടാഗുകൾ</string>
@@ -2348,4 +2350,9 @@
     <string name="msg_voice_downloading_model">ഓഫ്‌ലൈൻ വോയ്‌സ് മോഡൽ ഡൗൺലോഡ് ചെയ്യുന്നു (%1$d%%)…</string>
     <string name="msg_voice_transcribing">ഓഫ്‌ലൈനായി ട്രാൻസ്‌ക്രൈബ് ചെയ്യുന്നു…</string>
     <string name="label_stop_recording">റെക്കോർഡിംഗ് നിർത്തുക</string>
+    <string name="label_ai_extra_items_detected">%1$d ഇടപാടുകൾ കൂടി കണ്ടെത്തി</string>
+    <string name="msg_ai_free_tier_item_limit">സൗജന്യ പ്ലാനിൽ ഒരു സ്കാനിൽ 1 ഇടപാട് മാത്രമേ ചേർക്കാനാകൂ. എല്ലാം ഒന്നിച്ച് ചേർക്കാൻ Pro-ലേക്ക് അപ്‌ഗ്രേഡ് ചെയ്യുക.</string>
+    <string name="btn_unlock_all_pro">എല്ലാം അൺലോക്ക് ചെയ്യുക (Pro)</string>
+    <string name="label_ai_locked_item">Pro 🔒</string>
+    <string name="btn_unlock_item_pro">Pro ഉപയോഗിച്ച് അൺലോക്ക് ചെയ്യുക</string>
 </resources>

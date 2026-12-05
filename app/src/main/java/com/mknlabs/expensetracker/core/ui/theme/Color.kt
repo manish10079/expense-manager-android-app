@@ -1068,3 +1068,99 @@ internal object SettingsTiles {
     val Cyan    = SettingsTilePalette(Color(0xFF06B6D4).copy(alpha = 0.15f), Color(0xFF22D3EE))
     val Rose    = SettingsTilePalette(Color(0xFFF43F5E).copy(alpha = 0.15f), Color(0xFFFB7185))
 }
+
+// AI Parse Pro multi-item teaser banner & mimic locked cards
+internal val AiTeaserBannerBackgroundDark = Color(0x33A855F7)
+internal val AiTeaserBannerBackgroundLight = Color(0x1A8B5CF6)
+internal val AiTeaserBannerBorderDark = Color(0x66C084FC)
+internal val AiTeaserBannerBorderLight = Color(0x4DA78BFA)
+internal val AiTeaserBannerIconDark = Color(0xFFC084FC)
+internal val AiTeaserBannerIconLight = Color(0xFF7C3AED)
+internal val AiTeaserBannerTitleDark = Color(0xFFF3E8FF)
+internal val AiTeaserBannerTitleLight = Color(0xFF581C87)
+internal val AiTeaserBannerBodyDark = Color(0xFFE9D5FF)
+internal val AiTeaserBannerBodyLight = Color(0xFF6B21A8)
+internal val AiTeaserBannerCtaDark = Color(0xFFE879F9)
+internal val AiTeaserBannerCtaLight = Color(0xFF7C3AED)
+
+val ColorScheme.aiTeaserBannerBackground: Color
+    get() = if (isDark) AiTeaserBannerBackgroundDark else AiTeaserBannerBackgroundLight
+
+val ColorScheme.aiTeaserBannerBorder: Color
+    get() = if (isDark) AiTeaserBannerBorderDark else AiTeaserBannerBorderLight
+
+val ColorScheme.aiTeaserBannerIcon: Color
+    get() = if (isDark) AiTeaserBannerIconDark else AiTeaserBannerIconLight
+
+val ColorScheme.aiTeaserBannerTitle: Color
+    get() = if (isDark) AiTeaserBannerTitleDark else AiTeaserBannerTitleLight
+
+val ColorScheme.aiTeaserBannerBody: Color
+    get() = if (isDark) AiTeaserBannerBodyDark else AiTeaserBannerBodyLight
+
+val ColorScheme.aiTeaserBannerCta: Color
+    get() = if (isDark) AiTeaserBannerCtaDark else AiTeaserBannerCtaLight
+
+internal val AiLockedBadgeDark = Color(0xFFC084FC)
+internal val AiLockedBadgeLight = Color(0xFF7C3AED)
+val ColorScheme.aiLockedBadge: Color
+    get() = if (isDark) AiLockedBadgeDark else AiLockedBadgeLight
+
+
+// Paywall redesign (mockup): aurora backdrop, hero crown, title and glass plan cards
+internal val PaywallAuroraViolet = Color(0xFF8B5CF6)
+internal val PaywallAuroraPink = Color(0xFFEC4899)
+internal val PaywallAuroraSky = Color(0xFF38BDF8)
+
+internal val PaywallAuroraDarkTop = Color(0xFF1C1138)
+internal val PaywallAuroraDarkMid = Color(0xFF130F24)
+internal val PaywallAuroraDarkLow = Color(0xFF0A0913)
+internal val PaywallAuroraDarkBottom = Color(0xFF06070B)
+internal val PaywallAuroraLightTop = Color(0xFFEDE7FF)
+internal val PaywallAuroraLightMid = Color(0xFFF2EFFF)
+internal val PaywallAuroraLightLow = Color(0xFFF6F7FB)
+internal val PaywallAuroraLightBottom = Color(0xFFF8FAFC)
+
+internal val PaywallSparkleVioletLight = Color(0xFF8B5CF6)
+internal val PaywallSparkleVioletDark = Color(0xFFC4B5FD)
+internal val PaywallSparklePinkLight = Color(0xFFEC4899)
+internal val PaywallSparklePinkDark = Color(0xFFF9A8D4)
+internal val PaywallSparkleSkyLight = Color(0xFF0EA5E9)
+internal val PaywallSparkleSkyDark = Color(0xFF7DD3FC)
+internal val PaywallSparkleAmberLight = Color(0xFFF59E0B)
+internal val PaywallSparkleAmberDark = Color(0xFFFDE68A)
+internal val PaywallSparkleIndigoLight = Color(0xFF6366F1)
+internal val PaywallSparkleIndigoDark = Color(0xFFA5B4FC)
+internal val PaywallSparkleFuchsiaLight = Color(0xFFD946EF)
+internal val PaywallSparkleFuchsiaDark = Color(0xFFF0ABFC)
+
+internal val PaywallCrownGlowDark = Color(0xFF8B5CF6)
+internal val PaywallCrownGlowLight = Color(0xFF7C3AED)
+internal val PaywallCrownHaloStart = Color(0xFF8B5CF6)
+internal val PaywallCrownHaloMid = Color(0xFFD946EF)
+internal val PaywallCrownHaloEnd = Color(0xFF818CF8)
+internal val PaywallCrownTileStart = Color(0xFF8B5CF6)
+internal val PaywallCrownTileMid = Color(0xFF6D28D9)
+internal val PaywallCrownTileEnd = Color(0xFF4F46E5)
+internal val PaywallCrownSheen = Color(0x40FFFFFF)
+
+internal val PaywallTitleDarkStart = Color(0xFFFFFFFF)
+internal val PaywallTitleDarkMid = Color(0xFFEDE9FE)
+internal val PaywallTitleDarkEnd = Color(0xFFC7D2FE)
+internal val PaywallTitleLightStart = Color(0xFF0F172A)
+internal val PaywallTitleLightMid = Color(0xFF5B21B6)
+internal val PaywallTitleLightEnd = Color(0xFF312E81)
+
+internal val PaywallPlanCardDark = Color(0x9E12141E)
+internal val PaywallPlanCardDarkBorder = Color(0x17FFFFFF)
+internal val PaywallPlanCardDarkSelectedBorder = Color(0xD98B5CF6)
+internal val PaywallPlanCardLight = Color(0xB8FFFFFF)
+internal val PaywallPlanCardLightBorder = Color(0x247C3AED)
+internal val PaywallPlanCardLightSelectedBorder = Color(0xBF7C3AED)
+internal val PaywallPlanSelectedDarkStart = Color(0xD1231D40)
+internal val PaywallPlanSelectedDarkEnd = Color(0xE0121420)
+internal val PaywallPlanSelectedLightStart = Color(0xF0FFFFFF)
+internal val PaywallPlanSelectedLightEnd = Color(0xF5F5F3FF)
+
+internal val PaywallFooterScrimDark = Color(0xFF06070B)
+internal val PaywallFooterScrimLight = Color(0xFFF8FAFC)

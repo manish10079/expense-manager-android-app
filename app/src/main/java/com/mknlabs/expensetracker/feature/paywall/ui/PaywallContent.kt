@@ -63,10 +63,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 
@@ -81,15 +84,63 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.adamglin.PhosphorIcons
-import com.adamglin.phosphoricons.Regular
-import com.adamglin.phosphoricons.regular.Crown
+import com.composables.icons.lucide.Crown
+import com.composables.icons.lucide.Lucide
 import com.mknlabs.expensetracker.R
 import com.mknlabs.expensetracker.core.ui.components.AppCard
 import com.mknlabs.expensetracker.core.ui.components.AppCardColors
 import com.mknlabs.expensetracker.core.ui.components.AppCardDefaults
 import com.mknlabs.expensetracker.core.ui.components.LoopingConfettiCanvas
-import com.mknlabs.expensetracker.core.ui.theme.appAmbientGlow
+import com.mknlabs.expensetracker.core.ui.theme.PaywallAuroraDarkBottom
+import com.mknlabs.expensetracker.core.ui.theme.PaywallAuroraDarkLow
+import com.mknlabs.expensetracker.core.ui.theme.PaywallAuroraDarkMid
+import com.mknlabs.expensetracker.core.ui.theme.PaywallAuroraDarkTop
+import com.mknlabs.expensetracker.core.ui.theme.PaywallAuroraLightBottom
+import com.mknlabs.expensetracker.core.ui.theme.PaywallAuroraLightLow
+import com.mknlabs.expensetracker.core.ui.theme.PaywallAuroraLightMid
+import com.mknlabs.expensetracker.core.ui.theme.PaywallAuroraLightTop
+import com.mknlabs.expensetracker.core.ui.theme.PaywallAuroraPink
+import com.mknlabs.expensetracker.core.ui.theme.PaywallAuroraSky
+import com.mknlabs.expensetracker.core.ui.theme.PaywallAuroraViolet
+import com.mknlabs.expensetracker.core.ui.theme.PaywallCrownGlowDark
+import com.mknlabs.expensetracker.core.ui.theme.PaywallCrownGlowLight
+import com.mknlabs.expensetracker.core.ui.theme.PaywallCrownHaloEnd
+import com.mknlabs.expensetracker.core.ui.theme.PaywallCrownHaloMid
+import com.mknlabs.expensetracker.core.ui.theme.PaywallCrownHaloStart
+import com.mknlabs.expensetracker.core.ui.theme.PaywallCrownSheen
+import com.mknlabs.expensetracker.core.ui.theme.PaywallCrownTileEnd
+import com.mknlabs.expensetracker.core.ui.theme.PaywallCrownTileMid
+import com.mknlabs.expensetracker.core.ui.theme.PaywallCrownTileStart
+import com.mknlabs.expensetracker.core.ui.theme.PaywallFooterScrimDark
+import com.mknlabs.expensetracker.core.ui.theme.PaywallFooterScrimLight
+import com.mknlabs.expensetracker.core.ui.theme.PaywallPlanCardDark
+import com.mknlabs.expensetracker.core.ui.theme.PaywallPlanCardDarkBorder
+import com.mknlabs.expensetracker.core.ui.theme.PaywallPlanCardDarkSelectedBorder
+import com.mknlabs.expensetracker.core.ui.theme.PaywallPlanCardLight
+import com.mknlabs.expensetracker.core.ui.theme.PaywallPlanCardLightBorder
+import com.mknlabs.expensetracker.core.ui.theme.PaywallPlanCardLightSelectedBorder
+import com.mknlabs.expensetracker.core.ui.theme.PaywallPlanSelectedDarkEnd
+import com.mknlabs.expensetracker.core.ui.theme.PaywallPlanSelectedDarkStart
+import com.mknlabs.expensetracker.core.ui.theme.PaywallPlanSelectedLightEnd
+import com.mknlabs.expensetracker.core.ui.theme.PaywallPlanSelectedLightStart
+import com.mknlabs.expensetracker.core.ui.theme.PaywallSparkleAmberDark
+import com.mknlabs.expensetracker.core.ui.theme.PaywallSparkleAmberLight
+import com.mknlabs.expensetracker.core.ui.theme.PaywallSparkleFuchsiaDark
+import com.mknlabs.expensetracker.core.ui.theme.PaywallSparkleFuchsiaLight
+import com.mknlabs.expensetracker.core.ui.theme.PaywallSparkleIndigoDark
+import com.mknlabs.expensetracker.core.ui.theme.PaywallSparkleIndigoLight
+import com.mknlabs.expensetracker.core.ui.theme.PaywallSparklePinkDark
+import com.mknlabs.expensetracker.core.ui.theme.PaywallSparklePinkLight
+import com.mknlabs.expensetracker.core.ui.theme.PaywallSparkleSkyDark
+import com.mknlabs.expensetracker.core.ui.theme.PaywallSparkleSkyLight
+import com.mknlabs.expensetracker.core.ui.theme.PaywallSparkleVioletDark
+import com.mknlabs.expensetracker.core.ui.theme.PaywallSparkleVioletLight
+import com.mknlabs.expensetracker.core.ui.theme.PaywallTitleDarkEnd
+import com.mknlabs.expensetracker.core.ui.theme.PaywallTitleDarkMid
+import com.mknlabs.expensetracker.core.ui.theme.PaywallTitleDarkStart
+import com.mknlabs.expensetracker.core.ui.theme.PaywallTitleLightEnd
+import com.mknlabs.expensetracker.core.ui.theme.PaywallTitleLightMid
+import com.mknlabs.expensetracker.core.ui.theme.PaywallTitleLightStart
 import com.mknlabs.expensetracker.core.ui.theme.membershipCard
 import com.mknlabs.expensetracker.monetization.PurchaseState
 import com.mknlabs.expensetracker.monetization.SubscriptionOffer
@@ -129,7 +180,7 @@ internal fun PaywallContent(
         modifier = Modifier
             .fillMaxSize()
             .background(screenBg)
-            .appAmbientGlow()
+            .then(paywallAuroraBackground(dark = dark))
             .statusBarsPadding()
             .navigationBarsPadding(),
     ) {
@@ -193,6 +244,198 @@ internal fun PaywallContent(
     }
 }
 
+private val PaywallAuroraDarkBase = arrayOf(
+    0f to PaywallAuroraDarkTop,
+    0.35f to PaywallAuroraDarkMid,
+    0.65f to PaywallAuroraDarkLow,
+    1f to PaywallAuroraDarkBottom,
+)
+
+private val PaywallAuroraLightBase = arrayOf(
+    0f to PaywallAuroraLightTop,
+    0.35f to PaywallAuroraLightMid,
+    0.65f to PaywallAuroraLightLow,
+    1f to PaywallAuroraLightBottom,
+)
+
+private data class PaywallSparkle(
+    val xFraction: Float,
+    val lifetimeMs: Int,
+    val delayFraction: Float,
+    val lightColor: Color,
+    val darkColor: Color,
+)
+
+// Same six dots as the mockup (positions, per-dot durations and stagger delays).
+private val PaywallSparkles = listOf(
+    PaywallSparkle(0.123f, 9000, 0f, PaywallSparkleVioletLight, PaywallSparkleVioletDark),
+    PaywallSparkle(0.840f, 8500, 0.21f, PaywallSparklePinkLight, PaywallSparklePinkDark),
+    PaywallSparkle(0.082f, 10000, 0.40f, PaywallSparkleSkyLight, PaywallSparkleSkyDark),
+    PaywallSparkle(0.890f, 9200, 0.11f, PaywallSparkleAmberLight, PaywallSparkleAmberDark),
+    PaywallSparkle(0.333f, 8800, 0.53f, PaywallSparkleIndigoLight, PaywallSparkleIndigoDark),
+    PaywallSparkle(0.735f, 9500, 0.31f, PaywallSparkleFuchsiaLight, PaywallSparkleFuchsiaDark),
+)
+
+private const val SparkleRiseSpanMs = 8500f
+// Global dimming for the rising dots so they stay a subtle backdrop (peak alpha ~0.74).
+private const val SparkleOpacity = 0.78f
+
+/**
+ * Lively paywall backdrop: a top-weighted violet radial wash, four drifting aurora orbs and
+ * sparkles rising from the bottom. Mirrors the redesign mockup in both light and dark mode.
+ */
+@Composable
+private fun paywallAuroraBackground(dark: Boolean): Modifier {
+    val transition = rememberInfiniteTransition(label = "paywallAurora")
+    val drift by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(14000, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "auroraDrift",
+    )
+    val counterDrift by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(18000, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "auroraCounterDrift",
+    )
+    val rise by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(8500, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart,
+        ),
+        label = "sparkleRise",
+    )
+    return Modifier.drawBehind {
+        val width = size.width
+        val height = size.height
+        val sway = drift - 0.5f
+        val counterSway = counterDrift - 0.5f
+
+        drawRect(
+            brush = Brush.radialGradient(
+                colorStops = if (dark) PaywallAuroraDarkBase else PaywallAuroraLightBase,
+                center = Offset(width * 0.5f, 0f),
+                radius = height * 1.1f,
+            ),
+        )
+
+        // Violet orb, top-left.
+        drawAuroraOrb(
+            center = Offset(
+                width * (0.22f + sway * 0.18f),
+                height * (0.06f - sway * 0.10f),
+            ),
+            radius = width * 0.62f,
+            color = PaywallAuroraViolet,
+            alpha = if (dark) 0.27f else 0.16f,
+        )
+        // Pink orb, top-right.
+        drawAuroraOrb(
+            center = Offset(
+                width * (0.84f - counterSway * 0.16f),
+                height * (0.10f + counterSway * 0.08f),
+            ),
+            radius = width * 0.58f,
+            color = PaywallAuroraPink,
+            alpha = if (dark) 0.19f else 0.11f,
+        )
+        // Sky orb, ambient backlight behind the plan cards.
+        drawAuroraOrb(
+            center = Offset(
+                width * (0.5f + sway * 0.12f),
+                height * (0.55f + sway * 0.06f),
+            ),
+            radius = width * 0.70f,
+            color = PaywallAuroraSky,
+            alpha = if (dark) 0.14f else 0.10f,
+        )
+        // Violet backlight under the CTA.
+        drawAuroraOrb(
+            center = Offset(width * 0.5f, height * 1.02f),
+            radius = width * 0.72f,
+            color = PaywallAuroraViolet,
+            alpha = if (dark) 0.24f else 0.14f,
+        )
+
+        PaywallSparkles.forEach { sparkle ->
+            val progress = (rise * SparkleRiseSpanMs / sparkle.lifetimeMs + sparkle.delayFraction) % 1f
+            val alpha = sparkleAlpha(progress) * SparkleOpacity
+            if (alpha <= 0.01f) return@forEach
+            val scale = sparkleScale(progress)
+            val color = if (dark) sparkle.darkColor else sparkle.lightColor
+            val center = Offset(
+                width * sparkle.xFraction,
+                height * (1f - 0.96f * progress),
+            )
+            // Mockup dot is 6dp with an 8px colored glow.
+            val dotRadius = 3.dp.toPx() * scale
+            val glowRadius = dotRadius * 3.2f
+            drawCircle(
+                brush = Brush.radialGradient(
+                    colorStops = arrayOf(
+                        0f to color.copy(alpha = alpha * 0.85f),
+                        0.35f to color.copy(alpha = alpha * 0.38f),
+                        0.70f to color.copy(alpha = alpha * 0.10f),
+                        1f to Color.Transparent,
+                    ),
+                    center = center,
+                    radius = glowRadius,
+                ),
+                radius = glowRadius,
+                center = center,
+            )
+            drawCircle(
+                color = color.copy(alpha = alpha),
+                radius = dotRadius,
+                center = center,
+            )
+        }
+    }
+}
+
+// Opacity keyframes: 0 -> 0.95 (15%) -> 0.35 (45%) -> 0.90 (75%) -> 0.
+private fun sparkleAlpha(progress: Float): Float = when {
+    progress < 0.15f -> progress / 0.15f * 0.95f
+    progress < 0.45f -> 0.95f - (progress - 0.15f) / 0.30f * 0.60f
+    progress < 0.75f -> 0.35f + (progress - 0.45f) / 0.30f * 0.55f
+    else -> 0.90f * (1f - (progress - 0.75f) / 0.25f)
+}
+
+// Scale keyframes: 0.6 -> 1.1 (15%) -> 0.85 (45%) -> 1.15 (75%) -> 0.5.
+private fun sparkleScale(progress: Float): Float = when {
+    progress < 0.15f -> 0.60f + progress / 0.15f * 0.50f
+    progress < 0.45f -> 1.10f - (progress - 0.15f) / 0.30f * 0.25f
+    progress < 0.75f -> 0.85f + (progress - 0.45f) / 0.30f * 0.30f
+    else -> 1.15f - (progress - 0.75f) / 0.25f * 0.65f
+}
+
+private fun DrawScope.drawAuroraOrb(center: Offset, radius: Float, color: Color, alpha: Float) {
+    drawCircle(
+        brush = Brush.radialGradient(
+            colorStops = arrayOf(
+                0f to color.copy(alpha = alpha),
+                0.30f to color.copy(alpha = alpha * 0.62f),
+                0.58f to color.copy(alpha = alpha * 0.26f),
+                0.80f to color.copy(alpha = alpha * 0.07f),
+                1f to Color.Transparent,
+            ),
+            center = center,
+            radius = radius,
+        ),
+        radius = radius,
+        center = center,
+    )
+}
+
 private val paywallOfferOrder = Comparator<SubscriptionOffer> { a, b ->
     fun rank(res: Int) = when (res) {
         R.string.paywall_plan_twelve_months -> 0
@@ -205,6 +448,17 @@ private val paywallOfferOrder = Comparator<SubscriptionOffer> { a, b ->
 
 @Composable
 private fun PaywallHero(dark: Boolean) {
+    // Mockup crownFloat: translateY 0 → -6px → 0 over 4s, ease-in-out.
+    val crownFloat = rememberInfiniteTransition(label = "crownFloat")
+    val crownBump by crownFloat.animateFloat(
+        initialValue = 0f,
+        targetValue = -6f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(2000, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "crownBump",
+    )
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -213,14 +467,55 @@ private fun PaywallHero(dark: Boolean) {
     ) {
         Box(
             modifier = Modifier
+                .offset(y = crownBump.dp)
                 .size(72.dp)
-                .shadow(8.dp, RoundedCornerShape(24.dp), ambientColor = Color(0x406366F1), spotColor = Color(0x406366F1))
-                .clip(RoundedCornerShape(24.dp))
-                .background(paywallBrandGradient()),
+                // Mockup crown halo glow: violet shadow that is stronger in dark mode
+                // (light: 0 8px 28px rgba(124,58,237,.45), dark: 0 0 32px rgba(139,92,246,.65)).
+                .drawBehind {
+                    val glowColor = if (dark) PaywallCrownGlowDark else PaywallCrownGlowLight
+                    val peakAlpha = if (dark) 0.038f else 0.030f
+                    val reach = size.minDimension * (if (dark) 0.26f else 0.21f)
+                    val layers = 14
+                    val baseCorner = 22.dp.toPx()
+                    for (i in layers downTo 1) {
+                        val t = i / layers.toFloat()
+                        val grow = reach * t
+                        drawRoundRect(
+                            color = glowColor.copy(alpha = peakAlpha * (1f - t) * (1f - t)),
+                            topLeft = Offset(-grow, -grow),
+                            size = Size(size.width + grow * 2f, size.height + grow * 2f),
+                            cornerRadius = CornerRadius(baseCorner + grow),
+                        )
+                    }
+                }
+                // 1.5dp gradient halo ring: violet-500 -> fuchsia-500 -> indigo-400.
+                .background(
+                    brush = Brush.linearGradient(
+                        colors = listOf(PaywallCrownHaloStart, PaywallCrownHaloMid, PaywallCrownHaloEnd),
+                        start = Offset(0f, Float.POSITIVE_INFINITY),
+                        end = Offset(Float.POSITIVE_INFINITY, 0f),
+                    ),
+                    shape = RoundedCornerShape(22.dp),
+                )
+                .padding(1.5.dp)
+                .clip(RoundedCornerShape(20.5.dp))
+                .background(
+                    Brush.linearGradient(
+                        listOf(PaywallCrownTileStart, PaywallCrownTileMid, PaywallCrownTileEnd),
+                    ),
+                ),
             contentAlignment = Alignment.Center,
         ) {
+            // Mockup's top sheen over the tile.
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .background(
+                        Brush.verticalGradient(listOf(PaywallCrownSheen, Color.Transparent)),
+                    ),
+            )
             Icon(
-                imageVector = PhosphorIcons.Regular.Crown,
+                imageVector = Lucide.Crown,
                 contentDescription = null,
                 tint = Color.White,
                 modifier = Modifier.size(45.dp),
@@ -233,7 +528,17 @@ private fun PaywallHero(dark: Boolean) {
                 fontSize = 26.sp,
                 fontWeight = FontWeight.ExtraBold,
                 fontFamily = FontFamily.SansSerif,
-                brush = paywallBrandGradient(),
+                // Mockup title gradient: slate-900 → violet-800 → indigo-900 in light,
+                // white → violet-100 → indigo-200 in dark.
+                brush = if (dark) {
+                    Brush.linearGradient(
+                        listOf(PaywallTitleDarkStart, PaywallTitleDarkMid, PaywallTitleDarkEnd),
+                    )
+                } else {
+                    Brush.linearGradient(
+                        listOf(PaywallTitleLightStart, PaywallTitleLightMid, PaywallTitleLightEnd),
+                    )
+                },
             ),
         )
     }
@@ -264,22 +569,37 @@ private fun PaywallPlanCard(
             enabled = enabled,
             modifier = Modifier.fillMaxWidth(),
             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 16.dp),
-            // The plan cards share the membership card's Obsidian fill in dark.
+            // Mockup glass plan card: translucent fill with a violet hairline when collapsed,
+            // and the selected (expanded) state gets the violet gradient fill and 1.5dp border.
             colors = if (dark) {
-                AppCardDefaults.colors(
-                    darkContainer = MaterialTheme.colorScheme.membershipCard,
-                    darkBorder = if (selected) BorderStroke(2.dp, PaywallBrandStart) else null
+                AppCardColors(
+                    containerColor = PaywallPlanCardDark,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    border = BorderStroke(
+                        width = if (selected) 1.5.dp else 1.dp,
+                        color = if (selected) PaywallPlanCardDarkSelectedBorder else PaywallPlanCardDarkBorder,
+                    ),
                 )
             } else {
                 AppCardColors(
-                    containerColor = Color.White,
+                    containerColor = PaywallPlanCardLight,
                     contentColor = Color(0xFF0F172A),
                     border = BorderStroke(
-                        width = if (selected) 2.dp else 1.dp,
-                        color = if (selected) PaywallBrandStart else PaywallBorderLight
-                    )
+                        width = if (selected) 1.5.dp else 1.dp,
+                        color = if (selected) PaywallPlanCardLightSelectedBorder else PaywallPlanCardLightBorder,
+                    ),
                 )
             },
+            brush = when {
+                selected && dark -> Brush.linearGradient(
+                    listOf(PaywallPlanSelectedDarkStart, PaywallPlanSelectedDarkEnd),
+                )
+                selected -> Brush.linearGradient(
+                    listOf(PaywallPlanSelectedLightStart, PaywallPlanSelectedLightEnd),
+                )
+                else -> null
+            },
+            elevation = if (selected) 16.dp else 12.dp,
         ) {
             Column(Modifier.fillMaxWidth()) {
             Row(
@@ -482,7 +802,7 @@ private fun PlanBenefits(offer: SubscriptionOffer, dark: Boolean) {
             R.string.paywall_benefit_favorites,
             R.string.paywall_benefit_recurring_yearly,
             R.string.paywall_benefit_copy_budgets,
-            R.string.paywall_benefit_ai_backups,
+            R.string.paywall_benefit_ai_multi_txn,
             R.string.paywall_benefit_lock_fonts_tags,
             R.string.paywall_benefit_insights_alerts,
             R.string.paywall_benefit_many_more,
@@ -493,7 +813,7 @@ private fun PlanBenefits(offer: SubscriptionOffer, dark: Boolean) {
             R.string.paywall_benefit_device_sync,
             R.string.paywall_benefit_favorites,
             R.string.paywall_benefit_recurring_copy,
-            R.string.paywall_benefit_ai_backup,
+            R.string.paywall_benefit_ai_multi_txn,
             R.string.paywall_benefit_lock_fonts,
             R.string.paywall_benefit_separators,
             R.string.paywall_benefit_many_more,
@@ -504,7 +824,7 @@ private fun PlanBenefits(offer: SubscriptionOffer, dark: Boolean) {
             R.string.paywall_benefit_device_sync,
             R.string.paywall_benefit_favorites,
             R.string.paywall_benefit_recurring_only,
-            R.string.paywall_benefit_ai_daily,
+            R.string.paywall_benefit_ai_multi_txn,
             R.string.paywall_benefit_lock_fonts_short,
             R.string.paywall_benefit_many_more,
         )
@@ -595,6 +915,16 @@ private fun PaywallFooter(
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .drawBehind {
+                val scrim = if (dark) PaywallFooterScrimDark else PaywallFooterScrimLight
+                drawRect(
+                    brush = Brush.verticalGradient(
+                        0f to Color.Transparent,
+                        0.30f to scrim.copy(alpha = 0.95f),
+                        1f to scrim,
+                    ),
+                )
+            }
             .padding(horizontal = 16.dp)
             .padding(top = 10.dp, bottom = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -875,7 +1205,7 @@ private fun PurchaseSuccessOverlay(dark: Boolean, onConfirm: () -> Unit) {
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
-                            imageVector = PhosphorIcons.Regular.Crown,
+                            imageVector = Lucide.Crown,
                             contentDescription = null,
                             tint = Color.White,
                             modifier = Modifier.size(38.dp),
