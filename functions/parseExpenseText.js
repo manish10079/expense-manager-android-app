@@ -2,7 +2,8 @@
  * parseExpenseText — callable AI parser.
  *
  * Providers: Groq, OpenRouter (live :free models), Xkiro (GET /v1/models).
- * ENABLED_PROVIDERS: groq, openrouter, xkiro, apinex. Rotate each request.
+ * ENABLED_PROVIDERS: groq, openrouter, xkiro, apinex, apisfreellm. Rotate each request.
+ * apisfreellm is keyless (no API key is issued): it always carries the "free" placeholder.
  * Rotate models; fail over on HTTP / timeout / invalid JSON.
  */
 
@@ -17,7 +18,30 @@ const openrouterApiKey = defineSecret("OPENROUTER_API_KEY");
 const xkiroApiKey = defineSecret("XKIRO_API_KEY");
 const apinexApiKey = defineSecret("APINEX_API_KEY");
 
-const ENABLED_PROVIDERS = ["groq", "openrouter", "xkiro", "apinex"];
+/**
+ * ACTIVE PROVIDERS
+ *
+ * TEMPORARY: only apisfreellm (free-ai) is enabled while its reliability is tested.
+ * TO ROLL BACK, replace the array below with the full chain and redeploy:
+ *   const ENABLED_PROVIDERS = ["groq", "openrouter", "xkiro", "apinex", "apisfreellm"];
+ * (an empty array also means "all providers").
+ *
+ * Provider inventory - every provider below is OpenAI-compatible and is tried in
+ * round-robin order; a provider whose key is missing/skipped falls out automatically.
+ * | id          | secret (Secret Manager)  | endpoint                                        | models                                        |
+ * |-------------|--------------------------|-------------------------------------------------|-----------------------------------------------|
+ * | groq        | GROQ_API_KEY             | https://api.groq.com/openai/v1/chat/completions  | live GET /v1/models, DEFAULT_GROQ_MODELS seed |
+ * | openrouter  | OPENROUTER_API_KEY       | https://openrouter.ai/api/v1/chat/completions    | free models only, max 8, 30 min cache         |
+ * | xkiro       | XKIRO_API_KEY            | https://api.xkiro.com/v1/chat/completions        | DEFAULT_XKIRO_FREE_MODELS, GET /v1/models     |
+ * | apinex      | APINEX_API_KEY           | https://api.apinex.bond/v1/chat/completions      | live GET /v1/models, ids starting "free/"      |
+ * | apisfreellm | none - keyless (sends "free") | https://api.apisfreellm.com/v1/chat/completions | free-ai                                  |
+ *
+ * Not part of this rotation: the legacy functions/parseVoiceTransaction.js uses
+ * GEMINI_API_KEY with a pinned gemini-1.5-flash and is unbound in the app's DI.
+ * Secrets are declared with defineSecret() at the top of this file and must also be
+ * listed in the onCall `secrets` option further down; apisfreellm needs neither.
+ */
+const ENABLED_PROVIDERS = ["apisfreellm"];
 
 const CALL_TIMEOUT_MS = 8000;
 const DEFAULT_GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
@@ -32,6 +56,11 @@ const XKIRO_CACHE_MS = 30 * 60 * 1000;
 const APINEX_URL = "https://api.apinex.bond/v1/chat/completions";
 const APINEX_MODELS_URL = "https://api.apinex.bond/v1/models";
 const APINEX_CACHE_MS = 30 * 60 * 1000;
+const APISFREEELLM_URL = "https://api.apisfreellm.com/v1/chat/completions";
+// apisfreellm is keyless. The OpenAI-compatible call still sends a Bearer header, so a
+// placeholder is used instead of a secret; the provider ignores it.
+const APISFREEELLM_KEY = "free";
+const DEFAULT_APISFREEELLM_MODELS = ["free-ai"];
 const DEFAULT_XKIRO_FREE_MODELS = [
   "mistralai/mistral-large-2512",
   "mistralai/mistral-medium-3.5",
@@ -205,7 +234,22 @@ function normalizeProviders(raw) {
       }
     }
   }
-  return [groq, openrouterProvider([]), xkiroProvider([]), apinexProvider([])];
+  return [
+    groq,
+    openrouterProvider([]),
+    xkiroProvider([]),
+    apinexProvider([]),
+    apisfreellmProvider([]),
+  ];
+}
+
+function apisfreellmProvider(models) {
+  return {
+    id: "apisfreellm",
+    kind: "openai",
+    baseUrl: APISFREEELLM_URL,
+    models: models && models.length ? models : DEFAULT_APISFREEELLM_MODELS.slice(),
+  };
 }
 
 function apinexProvider(models) {
@@ -656,6 +700,7 @@ async function parseWithRoundRobin({
       openrouter: Boolean(keys.openrouter),
       xkiro: Boolean(keys.xkiro),
       apinex: Boolean(keys.apinex),
+      apisfreellm: Boolean(keys.apisfreellm),
     },
     ready: ready.map((p) => p.id),
   });
@@ -744,6 +789,7 @@ exports.parseExpenseText = onCall(
       openrouter: secretOrEmpty(openrouterApiKey),
       xkiro: secretOrEmpty(xkiroApiKey),
       apinex: secretOrEmpty(apinexApiKey),
+      apisfreellm: APISFREEELLM_KEY,
     };
 
     const config = await loadParserConfig();
