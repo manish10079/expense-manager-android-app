@@ -376,7 +376,11 @@ internal fun MainScreenOverlays(
                 categories = mainUiState.categories,
                 onDismiss = { smsChangeRequest = null },
                 onSaved = {
-                    SmsNotificationManager.cancel(context)
+                    // Never cancel the group summary here: cancelling it would also take
+                    // down every other pending detection card in the shade. This legacy
+                    // sheet carries no per-detection notification ID, so it only lets the
+                    // summary catch up with the cards that are actually still there.
+                    SmsNotificationManager.refreshGroupSummary(context)
                     smsChangeRequest = null
                     showToast(context.getString(R.string.toast_sms_transaction_saved))
                 }
