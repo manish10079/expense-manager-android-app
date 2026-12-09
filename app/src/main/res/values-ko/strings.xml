@@ -4702,4 +4702,5 @@
     <string name="btn_unlock_all_pro">전체 잠금 해제 (Pro)</string>
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Pro로 잠금 해제</string>
+    <string name="msg_profile_gif_too_large">GIF가 너무 커. 500KB 이하 GIF를 선택해줘.</string>
 </resources>

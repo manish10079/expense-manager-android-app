@@ -4855,5 +4855,6 @@
     <string name="btn_unlock_all_pro">Unlock All (Pro)</string>
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Unlock with Pro</string>
+    <string name="msg_profile_gif_too_large">GIF is too large. Use a GIF of 500 KB or less.</string>
 </resources>
 

@@ -4656,4 +4656,5 @@
     <string name="btn_unlock_all_pro">ସବୁ ଅନଲକ୍ କରନ୍ତୁ (Pro)</string>
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Pro ସହିତ ଅନଲକ୍ କରନ୍ତୁ</string>
+    <string name="msg_profile_gif_too_large">GIF ବହୁତ ବଡ଼। 500 KB କିମ୍ବା ତାଠାରୁ ଛୋଟ GIF ବ୍ୟବହାର କରନ୍ତୁ।</string>
 </resources>

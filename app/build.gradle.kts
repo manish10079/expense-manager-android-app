@@ -18,8 +18,8 @@ android {
         applicationId = "com.mknlabs.expensetracker"
         minSdk = 24
         targetSdk = 36
-        versionCode = 298
-        versionName = "2.274.0"
+        versionCode = 299
+        versionName = "2.275.0"
         resValue("string", "label_app_version", "v$versionName")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -272,4 +272,5 @@ dependencies {
     implementation(libs.user.messaging.platform)
     implementation(libs.rootbeer.lib)
     implementation(libs.coil.compose)
+    implementation(libs.coil.gif)
 }

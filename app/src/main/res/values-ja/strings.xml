@@ -4726,4 +4726,5 @@
     <string name="btn_unlock_all_pro">すべてロック解除 (Pro)</string>
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Proでロック解除</string>
+    <string name="msg_profile_gif_too_large">GIFが大きすぎるよ。500 KB以下のGIFを選んでね。</string>
 </resources>

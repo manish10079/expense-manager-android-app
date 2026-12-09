@@ -4669,4 +4669,5 @@
     <string name="btn_unlock_all_pro">Sblocca tutto (Pro)</string>
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Sblocca con Pro</string>
+    <string name="msg_profile_gif_too_large">La GIF è troppo grande. Usa una GIF da 500 KB o meno.</string>
 </resources>

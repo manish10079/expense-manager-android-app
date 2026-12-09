@@ -2373,6 +2373,7 @@
     <string name="btn_unlock_all_pro">ಎಲ್ಲವನ್ನೂ ಅನ್‌ಲಾಕ್ ಮಾಡಿ (Pro)</string>
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Pro ಮೂಲಕ ಅನ್‌ಲಾಕ್ ಮಾಡಿ</string>
+    <string name="msg_profile_gif_too_large">GIF ತುಂಬಾ ದೊಡ್ಡದಿದೆ. 500 KB ಅಥವಾ ಕಡಿಮೆ ಗಾತ್ರದ GIF ಬಳಸಿ.</string>
 </resources>
 
 

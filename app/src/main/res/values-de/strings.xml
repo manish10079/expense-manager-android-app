@@ -4731,4 +4731,5 @@ privat von Haus aus</string>
     <string name="btn_unlock_all_pro">Alle freischalten (Pro)</string>
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Mit Pro freischalten</string>
+    <string name="msg_profile_gif_too_large">Das GIF ist zu groß. Nimm ein GIF mit höchstens 500 KB.</string>
 </resources>

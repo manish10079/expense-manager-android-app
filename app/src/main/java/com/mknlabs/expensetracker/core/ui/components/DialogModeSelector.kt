@@ -358,13 +358,14 @@ private fun <T> ViewByOptionCard(
         animationSpec = tween(180),
         label = "viewByCardBorder_${option.label}"
     )
+    val selectedGlyphTint = if (isDark) colorScheme.surface else colorScheme.onPrimary
     val iconTileColor = if (isSelected) {
-        colorScheme.primary
+        colorScheme.accentInk
     } else {
         colorScheme.surfaceVariant
     }
     val iconGlyphTint = if (isSelected) {
-        colorScheme.onPrimary
+        selectedGlyphTint
     } else {
         option.iconTint ?: colorScheme.accentInk
     }
@@ -410,13 +411,13 @@ private fun <T> ViewByOptionCard(
                     modifier = Modifier
                         .size(20.dp)
                         .clip(CircleShape)
-                        .background(colorScheme.primary),
+                        .background(colorScheme.accentInk),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Check,
                         contentDescription = null,
-                        tint = colorScheme.onPrimary,
+                        tint = selectedGlyphTint,
                         modifier = Modifier.size(13.dp)
                     )
                 }

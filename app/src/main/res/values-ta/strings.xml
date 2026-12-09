@@ -2335,4 +2335,5 @@
     <string name="btn_unlock_all_pro">அனைத்தையும் திற (Pro)</string>
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Pro மூலம் திறக்கவும்</string>
+    <string name="msg_profile_gif_too_large">GIF மிகப் பெரியது. 500 KB அல்லது அதற்குக் குறைவான GIF பயன்படுத்தவும்.</string>
 </resources>

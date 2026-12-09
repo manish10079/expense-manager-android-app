@@ -2324,4 +2324,5 @@
     <string name="btn_unlock_all_pro">সকলো আনলক কৰক (Pro)</string>
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Pro ৰ সৈতে আনলক কৰক</string>
+    <string name="msg_profile_gif_too_large">GIF বহুত ডাঙৰ। ৫০০ KB বা তাতোকৈ সৰু GIF ব্যৱহাৰ কৰক।</string>
 </resources>

@@ -2380,4 +2380,5 @@
     <string name="btn_unlock_all_pro">બધું અનલૉક કરો (Pro)</string>
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Pro વડે અનલૉક કરો</string>
+    <string name="msg_profile_gif_too_large">GIF ઘણી મોટી છે. 500 KB કે તેથી નાની GIF વાપરો.</string>
 </resources>

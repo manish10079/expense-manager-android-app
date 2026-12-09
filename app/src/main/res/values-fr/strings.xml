@@ -4698,4 +4698,5 @@ privé par nature</string>
     <string name="btn_unlock_all_pro">Tout débloquer (Pro)</string>
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Débloquer avec Pro</string>
+    <string name="msg_profile_gif_too_large">Le GIF est trop lourd. Utilise un GIF de 500 Ko maximum.</string>
 </resources>
