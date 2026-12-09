@@ -4188,6 +4188,11 @@
     <string name="msg_feedback_empty">フィードバックは空にできないよ。</string>
 
     <string name="title_view_by">表示</string>
+    <string name="subtitle_view_by_period">取引のグループ化方法を選択</string>
+    <string name="desc_view_by_all">元帳のすべての履歴</string>
+    <string name="desc_view_by_daily">日別の内訳</string>
+    <string name="desc_view_by_monthly">月ごとの概要</string>
+    <string name="desc_view_by_yearly">年間の財務ビュー</string>
 
     <string name="label_welcome_back_comma">おかえり、</string>
 

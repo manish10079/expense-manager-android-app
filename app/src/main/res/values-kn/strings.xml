@@ -1985,6 +1985,11 @@
     <string name="label_logged_in_as">ಕಳುಹಿಸುತ್ತಿರುವುದು: %1$s</string>
     <string name="msg_feedback_empty">ಪ್ರತಿಕ್ರಿಯೆ ಖಾಲಿ ಇರಬಾರದು.</string>
     <string name="title_view_by">ನೋಟ</string>
+    <string name="subtitle_view_by_period">ವಹಿವಾಟುಗಳನ್ನು ಹೇಗೆ ಗುಂಪು ಮಾಡಬೇಕೆಂದು ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="desc_view_by_all">ಸಂಪೂರ್ಣ ಖಾತೆ ಇತಿಹಾಸ</string>
+    <string name="desc_view_by_daily">ದಿನವಾರು ವಿವರಣೆ</string>
+    <string name="desc_view_by_monthly">ತಿಂಗಳ ಸಾರಾಂಶ</string>
+    <string name="desc_view_by_yearly">ವಾರ್ಷಿಕ ಹಣಕಾಸು ನೋಟ</string>
     <string name="label_welcome_back_comma">ಮತ್ತೆ ಸ್ವಾಗತ,</string>
     <string name="msg_welcome_back_subtitle">ನಿಮ್ಮ ವರ್ಕ್‌ಸ್ಪೇಸ್ ಸಿದ್ಧ — ನೀವು ನಿಲ್ಲಿಸಿದಲ್ಲಿಂದ ಮುಂದುವರಿಸಿ.</string>
     <string name="label_signed_in_as">%1$s ಆಗಿ ಸೈನ್ ಇನ್</string>

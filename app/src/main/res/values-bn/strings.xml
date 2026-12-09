@@ -1955,6 +1955,11 @@
     <string name="label_logged_in_as">পাঠাচ্ছেন: %1$s</string>
     <string name="msg_feedback_empty">মতামত খালি রাখা যাবে না।</string>
     <string name="title_view_by">দেখার ধরন</string>
+    <string name="subtitle_view_by_period">লেনদেন কীভাবে গ্রুপ করা হবে তা বেছে নিন</string>
+    <string name="desc_view_by_all">সম্পূর্ণ খাতার ইতিহাস</string>
+    <string name="desc_view_by_daily">দিন অনুযায়ী বিভাজন</string>
+    <string name="desc_view_by_monthly">মাসভিত্তিক সারসংক্ষেপ</string>
+    <string name="desc_view_by_yearly">বার্ষিক আর্থিক দৃশ্য</string>
     <string name="label_welcome_back_comma">ফিরে আসায় স্বাগতম,</string>
     <string name="msg_welcome_back_subtitle">আপনার ওয়ার্কস্পেস প্রস্তুত — যেখানে ছেড়েছিলেন সেখান থেকে শুরু করুন।</string>
     <string name="label_signed_in_as">%1$s হিসেবে সাইন ইন</string>

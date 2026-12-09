@@ -4121,6 +4121,11 @@
     
 
     <string name="title_view_by">ଦେଖ</string>
+    <string name="subtitle_view_by_period">କାରବାର କିପରି ଗୋଷ୍ଠୀଭୁକ୍ତ ହେବ ବାଛନ୍ତୁ</string>
+    <string name="desc_view_by_all">ସମ୍ପୂର୍ଣ୍ଣ ଖାତା ଇତିହାସ</string>
+    <string name="desc_view_by_daily">ଦିନ ଅନୁସାରେ ବିବରଣୀ</string>
+    <string name="desc_view_by_monthly">ମାସିକ ସାରାଂଶ</string>
+    <string name="desc_view_by_yearly">ବାର୍ଷିକ ଆର୍ଥିକ ଦୃଶ୍ୟ</string>
 
     <string name="label_welcome_back_comma">ଫେରି ଆସିବାକୁ ସ୍ୱାଗତ,</string>
 

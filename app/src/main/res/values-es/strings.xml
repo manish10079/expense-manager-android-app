@@ -4195,6 +4195,11 @@ privado de verdad</string>
     <string name="msg_feedback_empty">El comentario no puede estar vacío.</string>
 
     <string name="title_view_by">Ver por</string>
+    <string name="subtitle_view_by_period">Elige cómo se agrupan las transacciones</string>
+    <string name="desc_view_by_all">Historial completo del registro</string>
+    <string name="desc_view_by_daily">Desglose día a día</string>
+    <string name="desc_view_by_monthly">Resumen mensual</string>
+    <string name="desc_view_by_yearly">Vista financiera anual</string>
 
     <string name="label_welcome_back_comma">Hola de nuevo,</string>
 

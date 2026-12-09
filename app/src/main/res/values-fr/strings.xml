@@ -4160,6 +4160,11 @@ privé par nature</string>
     <string name="msg_feedback_empty">L’avis ne peut pas être vide.</string>
 
     <string name="title_view_by">Voir par</string>
+    <string name="subtitle_view_by_period">Choisissez comment grouper les transactions</string>
+    <string name="desc_view_by_all">Historique complet du grand livre</string>
+    <string name="desc_view_by_daily">Détail jour par jour</string>
+    <string name="desc_view_by_monthly">Résumé mensuel</string>
+    <string name="desc_view_by_yearly">Vue financière annuelle</string>
 
     <string name="label_welcome_back_comma">Rebonjour,</string>
 

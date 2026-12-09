@@ -2069,6 +2069,11 @@
     <string name="label_logged_in_as">పంపుతున్నది: %1$s</string>
     <string name="msg_feedback_empty">అభిప్రాయం ఖాళీగా ఉండకూడదు.</string>
     <string name="title_view_by">దీని ప్రకారం చూడండి</string>
+    <string name="subtitle_view_by_period">లావాదేవీలను ఎలా గ్రూప్ చేయాలో ఎంచుకోండి</string>
+    <string name="desc_view_by_all">పూర్తి ఖాతా చరిత్ర</string>
+    <string name="desc_view_by_daily">రోజువారీ వివరాలు</string>
+    <string name="desc_view_by_monthly">నెలవారీ సారాంశం</string>
+    <string name="desc_view_by_yearly">వార్షిక ఆర్థిక వీక్షణ</string>
     <string name="label_welcome_back_comma">తిరిగి స్వాగతం,</string>
     <string name="msg_welcome_back_subtitle">మీ వర్క్‌స్పేస్ సిద్ధం — ఆపిన చోటు నుంచి కొనసాగించండి.</string>
     <string name="label_signed_in_as">%1$sగా సైన్ ఇన్ అయ్యారు</string>

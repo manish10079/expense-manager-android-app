@@ -1957,6 +1957,11 @@
     <string name="label_logged_in_as">पाठवणारे: %1$s</string>
     <string name="msg_feedback_empty">अभिप्राय रिकामा ठेवता येत नाही.</string>
     <string name="title_view_by">दिसण्याचा क्रम</string>
+    <string name="subtitle_view_by_period">व्यवहार कसे गटबद्ध करायचे ते निवडा</string>
+    <string name="desc_view_by_all">संपूर्ण खातेवही इतिहास</string>
+    <string name="desc_view_by_daily">दिवसनिहाय तपशील</string>
+    <string name="desc_view_by_monthly">मासिक सारांश</string>
+    <string name="desc_view_by_yearly">वार्षिक आर्थिक दृश्य</string>
     <string name="label_welcome_back_comma">पुन्हा स्वागत आहे,</string>
     <string name="msg_welcome_back_subtitle">तुमचे वर्कस्पेस तयार आहे — जिथे सोडले होते तिथून पुढे चला.</string>
     <string name="label_signed_in_as">%1$s म्हणून साइन इन</string>

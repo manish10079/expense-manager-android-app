@@ -3737,6 +3737,11 @@
     <string name="msg_feedback_empty">सुझाव का खाना खाली नहीं हो सकता।</string>
 
     <string name="title_view_by">इसके अनुसार देखें</string>
+    <string name="subtitle_view_by_period">चुनें कि लेन-देन कैसे समूहित किए जाएं</string>
+    <string name="desc_view_by_all">पूरा बहीखाता इतिहास</string>
+    <string name="desc_view_by_daily">दिन-प्रतिदिन का विवरण</string>
+    <string name="desc_view_by_monthly">मासिक सारांश</string>
+    <string name="desc_view_by_yearly">वार्षिक वित्तीय दृश्य</string>
 
     <string name="label_welcome_back_comma">वापसी पर स्वागत है,</string>
 

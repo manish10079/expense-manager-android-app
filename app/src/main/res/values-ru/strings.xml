@@ -4155,6 +4155,11 @@
     <string name="msg_feedback_empty">Отзыв не может быть пустым.</string>
 
     <string name="title_view_by">Вид</string>
+    <string name="subtitle_view_by_period">Выберите способ группировки операций</string>
+    <string name="desc_view_by_all">Полная история книги учёта</string>
+    <string name="desc_view_by_daily">Разбивка по дням</string>
+    <string name="desc_view_by_monthly">Сводка по месяцам</string>
+    <string name="desc_view_by_yearly">Годовой финансовый обзор</string>
 
     <string name="label_welcome_back_comma">С возвращением,</string>
 

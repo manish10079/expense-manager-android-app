@@ -4188,6 +4188,11 @@ privat dari sifat</string>
     <string name="msg_feedback_empty">Masukan nggak boleh kosong.</string>
 
     <string name="title_view_by">Lihat menurut</string>
+    <string name="subtitle_view_by_period">Pilih cara pengelompokan transaksi</string>
+    <string name="desc_view_by_all">Riwayat buku besar lengkap</string>
+    <string name="desc_view_by_daily">Rincian hari demi hari</string>
+    <string name="desc_view_by_monthly">Ringkasan bulanan</string>
+    <string name="desc_view_by_yearly">Tampilan keuangan tahunan</string>
 
     <string name="label_welcome_back_comma">Selamat datang kembali,</string>
 

@@ -1927,6 +1927,11 @@
     <string name="label_logged_in_as">পঠিয়াইছে: %1$s</string>
     <string name="msg_feedback_empty">মতামত খালী হ\'ব নোৱাৰে।</string>
     <string name="title_view_by">এইয়াৰ ভিত্তিত চাওক</string>
+    <string name="subtitle_view_by_period">লেনদেনসমূহ কেনেকৈ গোটাব বাছনি কৰক</string>
+    <string name="desc_view_by_all">সম্পূৰ্ণ খতিয়ান ইতিহাস</string>
+    <string name="desc_view_by_daily">দিন অনুসৰি বিশ্লেষণ</string>
+    <string name="desc_view_by_monthly">মাহ অনুসৰি সাৰাংশ</string>
+    <string name="desc_view_by_yearly">বাৰ্ষিক বিত্তীয় দৃশ্য</string>
     <string name="label_welcome_back_comma">পুনৰ স্বাগতম,</string>
     <string name="msg_welcome_back_subtitle">আপোনাৰ ৱৰ্কস্পেচ সাজু — য’ত এৰিছিল তাতেই আৰম্ভ কৰক।</string>
     <string name="label_signed_in_as">%1$s হিচাপে ছাইন ইন</string>

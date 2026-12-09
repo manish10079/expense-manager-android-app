@@ -1996,6 +1996,11 @@
     <string name="label_logged_in_as">ਭੇਜ ਰਹੇ ਹੋ: %1$s</string>
     <string name="msg_feedback_empty">ਫੀਡਬੈਕ ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ।</string>
     <string name="title_view_by">ਇਸ ਅਨੁਸਾਰ ਵੇਖੋ</string>
+    <string name="subtitle_view_by_period">ਚੁਣੋ ਕਿ ਲੈਣ-ਦੇਣ ਕਿਵੇਂ ਸਮੂਹ ਕੀਤੇ ਜਾਣ</string>
+    <string name="desc_view_by_all">ਪੂਰਾ ਖਾਤਾ ਇਤਿਹਾਸ</string>
+    <string name="desc_view_by_daily">ਦਿਨ-ਬ-ਦਿਨ ਵੇਰਵਾ</string>
+    <string name="desc_view_by_monthly">ਮਹੀਨਾਵਾਰ ਸਾਰ</string>
+    <string name="desc_view_by_yearly">ਸਾਲਾਨਾ ਵਿੱਤੀ ਦ੍ਰਿਸ਼</string>
     <string name="label_welcome_back_comma">ਮੁੜ ਸਵਾਗਤ,</string>
     <string name="msg_welcome_back_subtitle">ਤੁਹਾਡਾ ਵਰਕਸਪੇਸ ਤਿਆਰ ਹੈ — ਜਿੱਥੇ ਛੱਡਿਆ ਸੀ ਉੱਥੋਂ ਜਾਰੀ ਰੱਖੋ।</string>
     <string name="label_signed_in_as">%1$s ਵਜੋਂ ਸਾਈਨ ਇਨ</string>

@@ -4371,6 +4371,11 @@
     <string name="msg_feedback_empty">Feedback cannot be empty.</string>
 
     <string name="title_view_by">View by</string>
+    <string name="subtitle_view_by_period">Choose how transactions are grouped</string>
+    <string name="desc_view_by_all">Complete ledger history</string>
+    <string name="desc_view_by_daily">Day-by-day breakdown</string>
+    <string name="desc_view_by_monthly">Month-wise summary</string>
+    <string name="desc_view_by_yearly">Annual financial view</string>
 
     <string name="label_welcome_back_comma">Welcome back,</string>
 

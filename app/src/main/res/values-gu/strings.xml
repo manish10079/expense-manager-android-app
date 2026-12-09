@@ -1996,6 +1996,11 @@
     <string name="label_logged_in_as">આ તરીકે મોકલાઈ રહ્યું છે: %1$s</string>
     <string name="msg_feedback_empty">પ્રતિસાદ ખાલી ન હોઈ શકે.</string>
     <string name="title_view_by">આ પ્રમાણે જુઓ</string>
+    <string name="subtitle_view_by_period">વ્યવહારો કેવી રીતે જૂથબદ્ધ કરવા તે પસંદ કરો</string>
+    <string name="desc_view_by_all">સંપૂર્ણ ખાતાવહી ઇતિહાસ</string>
+    <string name="desc_view_by_daily">દિવસ મુજબ વિગત</string>
+    <string name="desc_view_by_monthly">માસિક સારાંશ</string>
+    <string name="desc_view_by_yearly">વાર્ષિક નાણાકીય દૃશ્ય</string>
     <string name="label_welcome_back_comma">પાછા સ્વાગત છે,</string>
     <string name="msg_welcome_back_subtitle">તમારું વર્કસ્પેસ તૈયાર છે — જ્યાં છોડ્યું હતું ત્યાંથી ચાલુ કરો.</string>
     <string name="label_signed_in_as">%1$s તરીકે સાઇન ઇન</string>

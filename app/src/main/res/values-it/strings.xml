@@ -4131,6 +4131,11 @@
     <string name="msg_feedback_empty">Il feedback non può essere vuoto.</string>
 
     <string name="title_view_by">Vedi per</string>
+    <string name="subtitle_view_by_period">Scegli come raggruppare le transazioni</string>
+    <string name="desc_view_by_all">Cronologia completa del registro</string>
+    <string name="desc_view_by_daily">Dettaglio giorno per giorno</string>
+    <string name="desc_view_by_monthly">Riepilogo mensile</string>
+    <string name="desc_view_by_yearly">Vista finanziaria annuale</string>
 
     <string name="label_welcome_back_comma">Bentornato,</string>
 

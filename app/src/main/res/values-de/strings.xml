@@ -4193,6 +4193,11 @@ privat von Haus aus</string>
     <string name="msg_feedback_empty">Feedback darf nicht leer sein.</string>
 
     <string name="title_view_by">Ansicht</string>
+    <string name="subtitle_view_by_period">Wählen Sie, wie Buchungen gruppiert werden</string>
+    <string name="desc_view_by_all">Vollständige Kontohistorie</string>
+    <string name="desc_view_by_daily">Tagesgenaue Aufschlüsselung</string>
+    <string name="desc_view_by_monthly">Monatliche Zusammenfassung</string>
+    <string name="desc_view_by_yearly">Jährliche Finanzansicht</string>
 
     <string name="label_welcome_back_comma">Willkommen zurück,</string>
 

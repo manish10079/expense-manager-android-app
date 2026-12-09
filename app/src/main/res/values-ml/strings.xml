@@ -1969,6 +1969,11 @@
     <string name="label_logged_in_as">അയയ്ക്കുന്നത്: %1$s</string>
     <string name="msg_feedback_empty">ഫീഡ്ബാക്ക് ശൂന്യമാകരുത്.</string>
     <string name="title_view_by">കാണിക്കേണ്ടത്</string>
+    <string name="subtitle_view_by_period">ഇടപാടുകൾ എങ്ങനെ ഗ്രൂപ്പ് ചെയ്യണമെന്ന് തിരഞ്ഞെടുക്കുക</string>
+    <string name="desc_view_by_all">സമ്പൂർണ്ണ ലെഡ്ജർ ചരിത്രം</string>
+    <string name="desc_view_by_daily">ദിവസേനയുള്ള വിവരണം</string>
+    <string name="desc_view_by_monthly">പ്രതിമാസ സംഗ്രഹം</string>
+    <string name="desc_view_by_yearly">വാർഷിക സാമ്പത്തിക കാഴ്ച</string>
     <string name="label_welcome_back_comma">വീണ്ടും സ്വാഗതം,</string>
     <string name="msg_welcome_back_subtitle">നിങ്ങളുടെ വർക്ക്‌സ്പേസ് തയ്യാറാണ് — നിർത്തിയിടത്തുനിന്ന് തുടരുക.</string>
     <string name="label_signed_in_as">%1$s ആയി സൈൻ ഇൻ ചെയ്തു</string>

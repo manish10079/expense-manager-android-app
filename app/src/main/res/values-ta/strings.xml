@@ -1939,6 +1939,11 @@
     <string name="label_logged_in_as">அனுப்புபவர்: %1$s</string>
     <string name="msg_feedback_empty">கருத்து காலியாக இருக்கக்கூடாது.</string>
     <string name="title_view_by">பார்வை</string>
+    <string name="subtitle_view_by_period">பரிவர்த்தனைகளை எப்படி குழுவாக்குவது எனத் தேர்ந்தெடுக்கவும்</string>
+    <string name="desc_view_by_all">முழுப் பேரேடு வரலாறு</string>
+    <string name="desc_view_by_daily">நாள் வாரியான விவரம்</string>
+    <string name="desc_view_by_monthly">மாதாந்திரச் சுருக்கம்</string>
+    <string name="desc_view_by_yearly">ஆண்டு நிதிப் பார்வை</string>
     <string name="label_welcome_back_comma">மீண்டும் வருக,</string>
     <string name="msg_welcome_back_subtitle">உங்கள் பணியிடம் தயார் — விட்ட இடத்திலிருந்து தொடருங்கள்.</string>
     <string name="label_signed_in_as">%1$s ஆக உள்நுழைந்துள்ளீர்கள்</string>

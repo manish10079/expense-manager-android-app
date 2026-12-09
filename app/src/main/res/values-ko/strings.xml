@@ -4164,6 +4164,11 @@
     <string name="msg_feedback_empty">피드백은 비울 수 없어.</string>
 
     <string name="title_view_by">보기</string>
+    <string name="subtitle_view_by_period">거래를 그룹화하는 방법을 선택하세요</string>
+    <string name="desc_view_by_all">전체 원장 기록</string>
+    <string name="desc_view_by_daily">일별 상세 내역</string>
+    <string name="desc_view_by_monthly">월별 요약</string>
+    <string name="desc_view_by_yearly">연간 재무 보기</string>
 
     <string name="label_welcome_back_comma">다시 왔어,</string>
 
