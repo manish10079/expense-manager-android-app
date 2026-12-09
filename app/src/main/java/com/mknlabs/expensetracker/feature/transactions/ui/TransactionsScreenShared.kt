@@ -23,7 +23,9 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -32,9 +34,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -116,6 +120,7 @@ import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewFontScale
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
@@ -168,14 +173,20 @@ import com.mknlabs.expensetracker.core.ui.components.rememberBindAddFabToScroll
 import com.mknlabs.expensetracker.core.ui.horizontalSwipe
 import com.mknlabs.expensetracker.core.ui.models.TransactionListItemUi
 import com.mknlabs.expensetracker.core.ui.models.buildTransactionsFeed
+import com.mknlabs.expensetracker.core.ui.adaptive.FontScaleTier
+import com.mknlabs.expensetracker.core.ui.adaptive.LocalFontScaleInfo
+import com.mknlabs.expensetracker.core.ui.components.maxLinesForTier
 import com.mknlabs.expensetracker.core.ui.theme.CardLight
 import com.mknlabs.expensetracker.core.ui.theme.Dimens
 import com.mknlabs.expensetracker.core.ui.theme.ExpenseTrackerTheme
+import com.mknlabs.expensetracker.core.ui.theme.brandGradient
+import com.mknlabs.expensetracker.core.ui.theme.chipSelected
+import com.mknlabs.expensetracker.core.ui.theme.chipSelectedInk
 import com.mknlabs.expensetracker.core.ui.theme.expense
 import com.mknlabs.expensetracker.core.ui.theme.featureGateLock
-import com.mknlabs.expensetracker.core.ui.theme.hairline
 import com.mknlabs.expensetracker.core.ui.theme.income
 import com.mknlabs.expensetracker.core.ui.theme.isDark
+import com.mknlabs.expensetracker.core.ui.theme.onBrandGradient
 
 import com.mknlabs.expensetracker.utils.UiText
 import com.mknlabs.expensetracker.utils.TransactionSwipeAction
@@ -243,13 +254,28 @@ internal fun TransactionDateHeader(
         Text(
             text = dayLabel,
             color = MaterialTheme.colorScheme.secondary,
-            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold)
+            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+            maxLines = maxLinesForTier(compact = 1, large = 2, huge = 2),
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier
+                .weight(1f, fill = false)
+                .padding(end = 8.dp)
         )
-        Text(
-            text = dateLabel,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            style = MaterialTheme.typography.bodyMedium
-        )
+        Box(
+            modifier = Modifier
+                .clip(CircleShape)
+                .background(brush = brandGradient())
+                .padding(horizontal = 10.dp, vertical = 4.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = dateLabel,
+                color = MaterialTheme.colorScheme.onBrandGradient,
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
     }
 }
 
@@ -257,68 +283,159 @@ internal fun TransactionDateHeader(
 internal fun TransactionSummaryCard(
     income: String,
     expense: String,
+    net: String,
     periodLabel: String? = null,
     modifier: Modifier = Modifier
 ) {
-    Box(
+    val isDark = MaterialTheme.colorScheme.isDark
+    val isHugeFont = LocalFontScaleInfo.current.tier == FontScaleTier.Huge
+
+    val incomeDisplay = if (income == SUMMARY_PLACEHOLDER) SUMMARY_PLACEHOLDER else "+$income"
+    val expenseDisplay = if (expense == SUMMARY_PLACEHOLDER) SUMMARY_PLACEHOLDER else "-$expense"
+
+    val neutralContainer = MaterialTheme.colorScheme.surface
+    val neutralBorder = BorderStroke(
+        width = 1.dp,
+        color = if (isDark) {
+            MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f)
+        } else {
+            MaterialTheme.colorScheme.outline
+        }
+    )
+    val netContainer = MaterialTheme.colorScheme.chipSelected
+    val netBorder = BorderStroke(
+        width = 1.dp,
+        color = MaterialTheme.colorScheme.accentInk.copy(alpha = if (isDark) 0.28f else 0.18f)
+    )
+
+    val incomeLabel = stringResource(R.string.label_income_title)
+    val expenseLabel = stringResource(R.string.label_expense_title)
+    val netLabel = stringResource(R.string.label_selection_balance)
+
+    Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = 4.dp),
-        contentAlignment = Alignment.Center
+            .padding(vertical = 2.dp)
     ) {
-        Column(modifier = Modifier.fillMaxWidth()) {
-            HorizontalDivider(
-                color = MaterialTheme.colorScheme.hairline,
-                thickness = 0.8.dp
+        if (!periodLabel.isNullOrBlank()) {
+            Text(
+                text = periodLabel,
+                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                color = MaterialTheme.colorScheme.accentInk,
+                maxLines = maxLinesForTier(compact = 1, large = 2, huge = 2),
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(start = 2.dp, bottom = 6.dp)
             )
+        }
+
+        val incomeTile: @Composable (Modifier) -> Unit = { tileModifier ->
+            SummaryMetricTile(
+                label = incomeLabel,
+                value = incomeDisplay,
+                containerColor = neutralContainer,
+                border = neutralBorder,
+                labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                valueColor = MaterialTheme.colorScheme.income,
+                modifier = tileModifier
+            )
+        }
+        val expenseTile: @Composable (Modifier) -> Unit = { tileModifier ->
+            SummaryMetricTile(
+                label = expenseLabel,
+                value = expenseDisplay,
+                containerColor = neutralContainer,
+                border = neutralBorder,
+                labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                valueColor = MaterialTheme.colorScheme.expense,
+                modifier = tileModifier
+            )
+        }
+        val netTile: @Composable (Modifier) -> Unit = { tileModifier ->
+            SummaryMetricTile(
+                label = netLabel,
+                value = net,
+                containerColor = netContainer,
+                border = netBorder,
+                labelColor = MaterialTheme.colorScheme.chipSelectedInk,
+                valueColor = MaterialTheme.colorScheme.onSurface,
+                emphasizeLabel = true,
+                modifier = tileModifier
+            )
+        }
+
+        if (isHugeFont) {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(IntrinsicSize.Max),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    incomeTile(Modifier.weight(1f).fillMaxHeight())
+                    expenseTile(Modifier.weight(1f).fillMaxHeight())
+                }
+                netTile(Modifier.fillMaxWidth())
+            }
+        } else {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 8.dp, horizontal = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center
+                    .height(IntrinsicSize.Max),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                if (!periodLabel.isNullOrBlank()) {
-                    Text(
-                        text = periodLabel,
-                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.accentInk,
-                        modifier = Modifier.padding(end = 12.dp)
-                    )
-                }
-
-                // Income
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    Text(
-                        text = "+ " + income,
-                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                        color = MaterialTheme.colorScheme.income
-                    )
-                }
-
-                Spacer(modifier = Modifier.width(24.dp))
-
-                // Expense
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-
-                    Text(
-                        text = "- " + expense,
-                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                        color = MaterialTheme.colorScheme.expense
-                    )
-                }
+                incomeTile(Modifier.weight(1f).fillMaxHeight())
+                expenseTile(Modifier.weight(1f).fillMaxHeight())
+                netTile(Modifier.weight(1f).fillMaxHeight())
             }
-            HorizontalDivider(
-                color = MaterialTheme.colorScheme.hairline,
-                thickness = 0.8.dp
-            )
         }
+    }
+}
+
+@Composable
+private fun SummaryMetricTile(
+    label: String,
+    value: String,
+    containerColor: Color,
+    border: BorderStroke,
+    labelColor: Color,
+    valueColor: Color,
+    emphasizeLabel: Boolean = false,
+    modifier: Modifier = Modifier
+) {
+    val tileShape = RoundedCornerShape(16.dp)
+    val labelMaxLines = maxLinesForTier(compact = 1, large = 2, huge = 2)
+
+    Column(
+        modifier = modifier
+            .clip(tileShape)
+            .background(containerColor)
+            .border(border = border, shape = tileShape)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelMedium.copy(
+                fontWeight = if (emphasizeLabel) FontWeight.SemiBold else FontWeight.Medium
+            ),
+            color = labelColor,
+            maxLines = labelMaxLines,
+            overflow = TextOverflow.Ellipsis
+        )
+        Spacer(modifier = Modifier.height(2.dp))
+        Text(
+            text = value,
+            style = MaterialTheme.typography.bodyMedium.copy(
+                fontWeight = FontWeight.Bold,
+                fontFeatureSettings = "tnum"
+            ),
+            color = valueColor,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
     }
 }
 

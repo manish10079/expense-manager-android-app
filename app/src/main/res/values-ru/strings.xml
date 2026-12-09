@@ -1408,6 +1408,8 @@
     <string name="label_val_minutes">%1$s минут</string>
 
     <string name="label_val_selected">%1$s выбрано</string>
+    <string name="label_selection_summary">Выбор</string>
+    <string name="label_selection_balance">Чистый баланс</string>
 
     <string name="label_select_all_in_view">Выбрать все %1$d в этом виде</string>
 

@@ -63,6 +63,9 @@ class TransactionRepository @Inject constructor(
         private const val PAGE_SIZE = 30
         private const val PREFETCH_DISTANCE = 10
         private const val INITIAL_LOAD_SIZE = 60 // 2x page size for faster initial load
+
+        /** SQLite allows ~999 bound parameters per query, so id lists are sent in chunks. */
+        private const val ID_CHUNK_SIZE = 400
     }
 
     // ============================================================================
@@ -151,6 +154,22 @@ class TransactionRepository @Inject constructor(
     override suspend fun getTransactionById(id: String): Transaction? = withContext(Dispatchers.IO) {
         dao.getById(id)?.toDomain()
     }
+
+    override suspend fun getSelectionTotals(ids: List<String>): TransactionTotals =
+        withContext(Dispatchers.IO) {
+            val distinctIds = ids.distinct()
+            var income = 0L
+            var expense = 0L
+            distinctIds.chunked(ID_CHUNK_SIZE).forEach { chunk ->
+                income += dao.sumIncomeMinorByIds(chunk)
+                expense += dao.sumExpenseMinorByIds(chunk)
+            }
+            TransactionTotals(
+                incomeMinor = income,
+                expenseMinor = expense,
+                totalCount = distinctIds.size
+            )
+        }
 
     override suspend fun upsertTransaction(transaction: Transaction): Transaction = withContext(Dispatchers.IO) {
         val now = System.currentTimeMillis()

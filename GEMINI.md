@@ -223,6 +223,11 @@ com.mknlabs.expensetracker/
 5. **UI:** Build the Composable screen and components. Integrate into `MainScreen.kt` navigation.
 6. **Test:** Add unit and integration tests to verify the new functionality.
 
+## 🎬 Brag / marketing renders
+- **One home:** every brag render — video, poster frame, Hyperframes composition project, plan, composition brief, share copy, walkthrough — lives under `brag-output/`. Never create a top-level `brag-output-*` directory and never write brag files at the repo root.
+- **One folder per render:** each new generation gets its own `brag-output/<slug>/` following the contract in `brag-output/README.md` (`brag-plan.md`, `composition-brief.md`, `share-copy.txt`, optional `walkthrough.md`, `composition/`, rendered `brag*.mp4` / `brag*.jpg`), and the render table in that README is updated.
+- **Not committed:** `brag-output*/` is gitignored; renders stay local.
+
 ## ❌ Prohibitions
 - No manual instantiation of repositories or ViewModels.
 - No business logic or database calls directly in Composables.

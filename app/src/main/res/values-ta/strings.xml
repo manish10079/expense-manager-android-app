@@ -635,6 +635,8 @@
     <string name="label_val_items">%1$s உருப்படிகள்</string>
     <string name="label_val_minutes">%1$s நிமிடம்</string>
     <string name="label_val_selected">%1$s தேர்ந்தெடுக்கப்பட்டது</string>
+    <string name="label_selection_summary">தேர்வு</string>
+    <string name="label_selection_balance">நிகர இருப்பு</string>
     <string name="label_select_all_in_view">இந்தப் பார்வையில் %1$d ஐயும் தேர்ந்தெடு</string>
     <string name="label_view_all">அனைத்தையும் பார்</string>
     <string name="label_website">வலைத்தளம்</string>

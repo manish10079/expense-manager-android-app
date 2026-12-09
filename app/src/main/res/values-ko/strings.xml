@@ -1404,6 +1404,8 @@
     <string name="label_val_minutes">%1$s분</string>
 
     <string name="label_val_selected">%1$s개 선택</string>
+    <string name="label_selection_summary">선택</string>
+    <string name="label_selection_balance">순 잔액</string>
 
     <string name="label_select_all_in_view">이 보기에서 %1$d개 모두 선택</string>
 

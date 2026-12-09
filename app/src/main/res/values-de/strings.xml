@@ -1431,6 +1431,8 @@ Probier\'s: %1$s</string>
     <string name="label_val_minutes">%1$s Minuten</string>
 
     <string name="label_val_selected">%1$s ausgewählt</string>
+    <string name="label_selection_summary">Auswahl</string>
+    <string name="label_selection_balance">Nettosaldo</string>
 
     <string name="label_select_all_in_view">Alle %1$d in dieser Ansicht wählen</string>
 

@@ -638,6 +638,8 @@
     <string name="label_val_items">%1$s అంశాలు</string>
     <string name="label_val_minutes">%1$s నిమిషాలు</string>
     <string name="label_val_selected">%1$s ఎంచుకున్నారు</string>
+    <string name="label_selection_summary">ఎంపిక</string>
+    <string name="label_selection_balance">నికర నిల్వ</string>
     <string name="label_select_all_in_view">ఈ వ్యూలోని %1$d అన్నీ ఎంచుకో</string>
     <string name="label_val_val">%1$s (%2$s)</string>
     <string name="label_valx">%1$sX</string>

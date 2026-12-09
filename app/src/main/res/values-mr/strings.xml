@@ -637,6 +637,8 @@
     <string name="label_val_items">%1$s घटक</string>
     <string name="label_val_minutes">%1$s मिनिटे</string>
     <string name="label_val_selected">%1$s निवडलेले</string>
+    <string name="label_selection_summary">निवड</string>
+    <string name="label_selection_balance">निव्वळ शिल्लक</string>
     <string name="label_select_all_in_view">या दृश्यातील सर्व %1$d निवडा</string>
     <string name="label_view_all">सर्व पाहा</string>
     <string name="label_website">वेबसाइट</string>

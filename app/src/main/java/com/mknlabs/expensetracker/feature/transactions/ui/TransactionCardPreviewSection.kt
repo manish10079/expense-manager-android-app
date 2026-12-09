@@ -134,6 +134,7 @@ internal fun TransactionCardPreviewSection(
     previewTransactions: List<Transaction>,
     previewTotalIncome: String,
     previewTotalExpense: String,
+    previewTotalNet: String,
     previewGroups: List<Map.Entry<String, List<Transaction>>>,
     currencyId: Int,
     amountFormatPreferences: AmountFormatPreferences,
@@ -152,17 +153,22 @@ internal fun TransactionCardPreviewSection(
         )
 
         if (localSettings.showTransactionListSummaries) {
-            PreviewTransactionSummaryCard(
+            TransactionSummaryCard(
                 income = previewTotalIncome,
-                expense = previewTotalExpense
+                expense = previewTotalExpense,
+                net = previewTotalNet
             )
         }
 
         if (localSettings.showDateSeparators) {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 previewGroups.forEach { group ->
-                    PreviewDateHeader(
-                        dayLabel = if (previewGroups.indexOf(group) == 0) "Today" else "Yesterday",
+                    TransactionDateHeader(
+                        dayLabel = if (previewGroups.indexOf(group) == 0) {
+                            stringResource(id = R.string.label_today)
+                        } else {
+                            stringResource(id = R.string.label_yesterday)
+                        },
                         dateLabel = group.key
                     )
                     group.value.forEach { transaction ->

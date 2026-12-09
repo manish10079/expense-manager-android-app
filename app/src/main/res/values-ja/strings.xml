@@ -1431,6 +1431,8 @@
     <string name="label_val_minutes">%1$s分</string>
 
     <string name="label_val_selected">%1$s件選択</string>
+    <string name="label_selection_summary">選択</string>
+    <string name="label_selection_balance">純残高</string>
 
     <string name="label_select_all_in_view">この表示の%1$d件をすべて選択</string>
 
