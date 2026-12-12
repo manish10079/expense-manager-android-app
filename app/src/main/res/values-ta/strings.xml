@@ -635,6 +635,8 @@
     <string name="label_val_items">%1$s உருப்படிகள்</string>
     <string name="label_val_minutes">%1$s நிமிடம்</string>
     <string name="label_val_selected">%1$s தேர்ந்தெடுக்கப்பட்டது</string>
+    <string name="label_selection_summary">தேர்வு</string>
+    <string name="label_selection_balance">நிகர இருப்பு</string>
     <string name="label_select_all_in_view">இந்தப் பார்வையில் %1$d ஐயும் தேர்ந்தெடு</string>
     <string name="label_view_all">அனைத்தையும் பார்</string>
     <string name="label_website">வலைத்தளம்</string>
@@ -925,6 +927,14 @@
     <string name="msg_no_category_budget_data">இந்த மாதத்திற்கு இன்னும் வகை பட்ஜெட் தரவு இல்லை.</string>
     <string name="label_history_locked">வரலாறு பூட்டப்பட்டுள்ளது</string>
     <string name="msg_no_recurring_items">இன்னும் தொடர் உருப்படிகள் சேர்க்கப்படவில்லை.</string>
+    <string name="title_recurring_archive">காப்பகம்</string>
+    <string name="format_recurring_archive_count">%1$d காப்பகப்படுத்தப்பட்டது</string>
+    <string name="label_recurring_unarchive">காப்பகத்திலிருந்து நீக்கு</string>
+    <string name="label_recurring_archive_completed">முடிந்தது</string>
+    <string name="label_recurring_archive_turned_off">அணைக்கப்பட்டது</string>
+    <string name="msg_no_archived_recurring">இன்னும் எதுவும் காப்பகப்படுத்தப்படவில்லை. அணைக்கப்பட்ட மற்றும் முடிந்த தொடர் விதிகள் இங்கே தோன்றும்.</string>
+    <string name="title_recurring_archive_completed">ஏற்கனவே முடிந்தது</string>
+    <string name="msg_recurring_archive_completed">இந்த தொடர் விதி ஏற்கனவே முடிந்துவிட்டது, எனவே இயக்க எதுவும் மீதமில்லை. அதை காப்பகத்திலிருந்து நீக்கினாலும் மீண்டும் தொடங்காது, எனவே அது காப்பகத்திலேயே இருக்கும்.</string>
     <string name="label_tab_budgets">பட்ஜெட்டுகள்</string>
     <string name="label_tab_recurring">தொடர்</string>
     <string name="label_sms_inbox_title">கண்டறியப்பட்ட பரிவர்த்தனைகள்</string>
@@ -1937,6 +1947,11 @@
     <string name="label_logged_in_as">அனுப்புபவர்: %1$s</string>
     <string name="msg_feedback_empty">கருத்து காலியாக இருக்கக்கூடாது.</string>
     <string name="title_view_by">பார்வை</string>
+    <string name="subtitle_view_by_period">பரிவர்த்தனைகளை எப்படி குழுவாக்குவது எனத் தேர்ந்தெடுக்கவும்</string>
+    <string name="desc_view_by_all">முழுப் பேரேடு வரலாறு</string>
+    <string name="desc_view_by_daily">நாள் வாரியான விவரம்</string>
+    <string name="desc_view_by_monthly">மாதாந்திரச் சுருக்கம்</string>
+    <string name="desc_view_by_yearly">ஆண்டு நிதிப் பார்வை</string>
     <string name="label_welcome_back_comma">மீண்டும் வருக,</string>
     <string name="msg_welcome_back_subtitle">உங்கள் பணியிடம் தயார் — விட்ட இடத்திலிருந்து தொடருங்கள்.</string>
     <string name="label_signed_in_as">%1$s ஆக உள்நுழைந்துள்ளீர்கள்</string>
@@ -2328,4 +2343,5 @@
     <string name="btn_unlock_all_pro">அனைத்தையும் திற (Pro)</string>
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Pro மூலம் திறக்கவும்</string>
+    <string name="msg_profile_gif_too_large">GIF மிகப் பெரியது. 500 KB அல்லது அதற்குக் குறைவான GIF பயன்படுத்தவும்.</string>
 </resources>

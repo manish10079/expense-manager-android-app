@@ -392,11 +392,13 @@ object SmsNotificationManager {
     }
 
     /**
-     * Cancels the SMS import notification for [notificationId]. Defaults to the
-     * legacy fixed ID for callers that don't carry a per-SMS ID (the Change-sheet
-     * save path); live notifications always pass their unique ID instead.
+     * Cancels the SMS import notification for [notificationId].
+     *
+     * The ID is mandatory and must always be a per-detection child ID: passing the
+     * group summary ID here would cancel EVERY pending card in the group, because
+     * Android tears down a group's children along with its summary.
      */
-    fun cancel(context: Context, notificationId: Int = NotificationHelper.NOTIFICATION_ID_SMS_IMPORT) {
+    fun cancel(context: Context, notificationId: Int) {
         NotificationManagerCompat.from(context).cancel(notificationId)
     }
 
@@ -470,8 +472,12 @@ object SmsNotificationManager {
         Handler(Looper.getMainLooper()).postDelayed(
             {
                 nm.cancel(notificationId)
-                nm.cancel(NotificationHelper.NOTIFICATION_ID_SMS_IMPORT)
-                refreshGroupSummary(appContext)
+                // Deliberately NO cancel of NOTIFICATION_ID_SMS_IMPORT: that ID is the
+                // group summary, and cancelling it makes Android cancel every child in
+                // the group too — i.e. all the other pending detections the user has
+                // not decided on yet. The summary is retired by the refresh below,
+                // which cancels it only once the last child is gone.
+                scheduleGroupSummaryRefresh(appContext)
             },
             FORCE_DISMISS_CANCEL_MS
         )

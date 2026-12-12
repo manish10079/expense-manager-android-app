@@ -250,6 +250,7 @@ fun BudgetAndRecurringScreen(
     onSkipInstallment: (String) -> Unit = {},
     onUndoInstallment: (String) -> Unit = {},
     onBackClick: () -> Unit = {},
+    onArchiveClick: () -> Unit = {},
     isAdsEnabled: Boolean = false,
     isProUser: Boolean = false
 ) {
@@ -302,6 +303,7 @@ fun BudgetAndRecurringScreen(
         onUndoInstallment = onUndoInstallment,
         onBackClick = onBackClick,
         onSelectTab = { budgetViewModel.selectTab(it) },
+        onArchiveClick = onArchiveClick,
         onSelectPeriod = { budgetViewModel.selectPeriod(it) },
         onSelectCustomMonth = { budgetViewModel.selectCustomMonth(it) },
         onSaveBudget = { budgetId, categoryIds, limit, name, period ->
@@ -321,6 +323,7 @@ fun BudgetAndRecurringScreen(
 
 @Composable
 internal fun BudgetAndRecurringContent(
+    onArchiveClick: () -> Unit = {},
     uiState: BudgetAndRecurringScreenUiState,
     fundsCount: Int = 0,
     isAdsEnabled: Boolean,
@@ -370,6 +373,9 @@ internal fun BudgetAndRecurringContent(
     var pendingCopyRequest by remember { mutableStateOf<PendingBudgetCopy?>(null) }
     // IDs currently playing their exit animation before the real delete fires.
     val deletingRecurringIds = remember { mutableStateSetOf<String>() }
+    // IDs currently playing their exit animation after the switch was turned
+    // off; the real disable fires once the card has collapsed to nothing.
+    val archivingRecurringIds = remember { mutableStateSetOf<String>() }
 
 
     val pagerState = rememberPagerState(initialPage = 0, pageCount = { 3 })
@@ -617,6 +623,13 @@ internal fun BudgetAndRecurringContent(
                         }
                     } else {
                         // TAB 2: RECURRING
+                        // Archive card at top just below tab switcher
+                        item(key = "recurring_archive_entry") {
+                            RecurringArchiveEntryCard(
+                                archivedCount = uiState.archivedRecurringExpenses.size,
+                                onClick = onArchiveClick
+                            )
+                        }
                         // No section heading: the tab above is labelled "Recurring" and carries
                         // the count, so a "Recurring Expenses" title directly under it only
                         // repeated the tab and separated nothing. The budget tab's heading stays
@@ -637,8 +650,9 @@ internal fun BudgetAndRecurringContent(
                             uiState.recurringExpenses.forEach { expense ->
                                 item(key = expense.id) {
                                     val isBeingDeleted = expense.id in deletingRecurringIds
+                                    val isBeingArchived = expense.id in archivingRecurringIds
                                     AnimatedVisibility(
-                                        visible = !isBeingDeleted,
+                                        visible = !isBeingDeleted && !isBeingArchived,
                                         modifier = Modifier.animateItem(
                                             fadeInSpec = null,
                                             fadeOutSpec = tween(durationMillis = 300),
@@ -658,9 +672,18 @@ internal fun BudgetAndRecurringContent(
                                         ) + fadeOut(animationSpec = tween(durationMillis = 220))
                                     ) {
                                         RecurringExpenseCard(
-                                            expense = expense,
+                                            // While the card plays its exit, render it in
+                                            // its off state so the switch does not snap
+                                            // back on for the length of the animation.
+                                            expense = if (isBeingArchived) expense.copy(isEnabled = false) else expense,
                                             onEnabledChange = { enabled ->
-                                                onRecurringEnabledChange(expense.id, enabled)
+                                                if (enabled) {
+                                                    onRecurringEnabledChange(expense.id, true)
+                                                } else if (expense.id !in archivingRecurringIds) {
+                                                    // Animate out first; the real turn-off
+                                                    // fires from the LaunchedEffect below.
+                                                    archivingRecurringIds.add(expense.id)
+                                                }
                                             },
                                             onNotificationsEnabledChange = { enabled ->
                                                 if (!enabled && !muteDialogDismissed) {
@@ -689,6 +712,15 @@ internal fun BudgetAndRecurringContent(
                                             deletingRecurringIds.remove(expense.id)
                                         }
                                     }
+                                    // Fire the real turn-off only after the exit animation
+                                    // has played, so the card hides before it archives.
+                                    LaunchedEffect(isBeingArchived) {
+                                        if (isBeingArchived) {
+                                            kotlinx.coroutines.delay(350)
+                                            onRecurringEnabledChange(expense.id, false)
+                                            archivingRecurringIds.remove(expense.id)
+                                        }
+                                    }
                                 }
                                 // Guarded by the flag as well as by AdContainer. A hidden slot does
                                 // collapse to zero height as AdContainer documents, but an emitted
@@ -699,8 +731,9 @@ internal fun BudgetAndRecurringContent(
                                 if (isAdsEnabled) {
                                     item(key = "ad_${expense.id}") {
                                         val isBeingDeleted = expense.id in deletingRecurringIds
+                                        val isBeingArchived = expense.id in archivingRecurringIds
                                         AnimatedVisibility(
-                                            visible = !isBeingDeleted,
+                                            visible = !isBeingDeleted && !isBeingArchived,
                                             exit = shrinkVertically(
                                                 animationSpec = spring(
                                                     dampingRatio = Spring.DampingRatioNoBouncy,

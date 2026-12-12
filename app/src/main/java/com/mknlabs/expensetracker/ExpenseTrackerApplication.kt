@@ -3,8 +3,13 @@ package com.mknlabs.expensetracker
 import android.app.Application
 import android.content.Context
 import android.content.res.Resources
+import android.os.Build
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
+import coil.ImageLoader
+import coil.ImageLoaderFactory
+import coil.decode.GifDecoder
+import coil.decode.ImageDecoderDecoder
 import com.google.firebase.FirebaseApp
 import com.google.firebase.messaging.FirebaseMessaging
 import com.mknlabs.expensetracker.data.repository.BillingManager
@@ -24,7 +29,7 @@ import kotlinx.coroutines.tasks.await
 import javax.inject.Inject
 
 @HiltAndroidApp
-class ExpenseTrackerApplication : Application(), Configuration.Provider {
+class ExpenseTrackerApplication : Application(), Configuration.Provider, ImageLoaderFactory {
 
     @Inject
     lateinit var workerFactory: HiltWorkerFactory
@@ -58,6 +63,18 @@ class ExpenseTrackerApplication : Application(), Configuration.Provider {
         get() = Configuration.Builder()
             .setWorkerFactory(workerFactory)
             .build()
+
+    override fun newImageLoader(): ImageLoader {
+        return ImageLoader.Builder(this)
+            .components {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                    add(ImageDecoderDecoder.Factory())
+                } else {
+                    add(GifDecoder.Factory())
+                }
+            }
+            .build()
+    }
 
     override fun attachBaseContext(base: Context) {
         val languageCode = com.mknlabs.expensetracker.utils.LocalePreferenceSync.getLanguage(base)

@@ -1431,6 +1431,8 @@ Probier\'s: %1$s</string>
     <string name="label_val_minutes">%1$s Minuten</string>
 
     <string name="label_val_selected">%1$s ausgewählt</string>
+    <string name="label_selection_summary">Auswahl</string>
+    <string name="label_selection_balance">Nettosaldo</string>
 
     <string name="label_select_all_in_view">Alle %1$d in dieser Ansicht wählen</string>
 
@@ -2020,6 +2022,14 @@ privat von Haus aus</string>
     <string name="label_history_locked">VERLAUF GESPERRT</string>
 
     <string name="msg_no_recurring_items">Noch keine wiederkehrenden Einträge.</string>
+    <string name="title_recurring_archive">Archiv</string>
+    <string name="format_recurring_archive_count">%1$d archiviert</string>
+    <string name="label_recurring_unarchive">Archivierung aufheben</string>
+    <string name="label_recurring_archive_completed">Abgeschlossen</string>
+    <string name="label_recurring_archive_turned_off">Deaktiviert</string>
+    <string name="msg_no_archived_recurring">Noch nichts archiviert. Deaktivierte und abgeschlossene wiederkehrende Regeln erscheinen hier.</string>
+    <string name="title_recurring_archive_completed">Bereits abgeschlossen</string>
+    <string name="msg_recurring_archive_completed">Diese wiederkehrende Regel ist bereits abgeschlossen, es läuft also nichts mehr. Das Aufheben der Archivierung würde sie nicht neu starten, daher bleibt sie im Archiv.</string>
 
     <string name="label_tab_budgets">Budgets</string>
 
@@ -4191,6 +4201,11 @@ privat von Haus aus</string>
     <string name="msg_feedback_empty">Feedback darf nicht leer sein.</string>
 
     <string name="title_view_by">Ansicht</string>
+    <string name="subtitle_view_by_period">Wählen Sie, wie Buchungen gruppiert werden</string>
+    <string name="desc_view_by_all">Vollständige Kontohistorie</string>
+    <string name="desc_view_by_daily">Tagesgenaue Aufschlüsselung</string>
+    <string name="desc_view_by_monthly">Monatliche Zusammenfassung</string>
+    <string name="desc_view_by_yearly">Jährliche Finanzansicht</string>
 
     <string name="label_welcome_back_comma">Willkommen zurück,</string>
 
@@ -4724,4 +4739,5 @@ privat von Haus aus</string>
     <string name="btn_unlock_all_pro">Alle freischalten (Pro)</string>
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Mit Pro freischalten</string>
+    <string name="msg_profile_gif_too_large">Das GIF ist zu groß. Nimm ein GIF mit höchstens 500 KB.</string>
 </resources>

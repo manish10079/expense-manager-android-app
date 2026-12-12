@@ -1317,6 +1317,8 @@
     <string name="label_val_minutes">%1$s minutes</string>
 
     <string name="label_val_selected">%1$s Selected</string>
+    <string name="label_selection_summary">Selection</string>
+    <string name="label_selection_balance">Net Balance</string>
 
     <string name="label_select_all_in_view">Select all %1$d in this view</string>
 
@@ -1923,6 +1925,14 @@
     <string name="label_history_locked">HISTORY LOCKED</string>
 
     <string name="msg_no_recurring_items">No recurring items added yet.</string>
+    <string name="title_recurring_archive">Archive</string>
+    <string name="format_recurring_archive_count">%1$d archived</string>
+    <string name="label_recurring_unarchive">Unarchive</string>
+    <string name="label_recurring_archive_completed">Completed</string>
+    <string name="label_recurring_archive_turned_off">Turned off</string>
+    <string name="msg_no_archived_recurring">Nothing is archived yet. Turned-off and completed recurring rules will appear here.</string>
+    <string name="title_recurring_archive_completed">Already completed</string>
+    <string name="msg_recurring_archive_completed">This recurring rule is already completed, so there is nothing left to run. Unarchiving it would not restart it, so it stays in Archive.</string>
 
     <string name="label_tab_budgets">Budgets</string>
 
@@ -4369,6 +4379,11 @@
     <string name="msg_feedback_empty">Feedback cannot be empty.</string>
 
     <string name="title_view_by">View by</string>
+    <string name="subtitle_view_by_period">Choose how transactions are grouped</string>
+    <string name="desc_view_by_all">Complete ledger history</string>
+    <string name="desc_view_by_daily">Day-by-day breakdown</string>
+    <string name="desc_view_by_monthly">Month-wise summary</string>
+    <string name="desc_view_by_yearly">Annual financial view</string>
 
     <string name="label_welcome_back_comma">Welcome back,</string>
 
@@ -4848,5 +4863,6 @@
     <string name="btn_unlock_all_pro">Unlock All (Pro)</string>
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Unlock with Pro</string>
+    <string name="msg_profile_gif_too_large">GIF is too large. Use a GIF of 500 KB or less.</string>
 </resources>
 

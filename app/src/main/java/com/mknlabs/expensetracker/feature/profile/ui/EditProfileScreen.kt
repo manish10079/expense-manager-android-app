@@ -170,6 +170,7 @@ internal fun ProfileScreenContent(
     val selectGenderPlaceholder = stringResource(id = R.string.placeholder_select_gender)
     val guestUserPlaceholder = stringResource(id = R.string.placeholder_guest_user)
     val unableToLoadMsg = stringResource(id = R.string.msg_unable_to_load_photo)
+    val gifTooLargeMsg = stringResource(id = R.string.msg_profile_gif_too_large)
 
     var selectedCountryCode by rememberSaveable { mutableStateOf("+91") }
     var localPhoneNumber by rememberSaveable { mutableStateOf("") }
@@ -254,15 +255,21 @@ internal fun ProfileScreenContent(
         coroutineScope.launch {
             isPhotoProcessing = true
             val previousUnsavedPhotoUri = photoUri.takeIf { it != initialPhotoUri }
-            val savedUri = ProfilePhotoManager.localizePhoto(
+            when (val result = ProfilePhotoManager.savePhoto(
                 context = context,
                 sourceUri = selectedUri
-            )
-            if (savedUri != null) {
-                previousUnsavedPhotoUri?.let { ProfilePhotoManager.deleteManagedPhoto(it) }
-                photoUri = savedUri
-            } else {
-                Toast.makeText(
+            )) {
+                is ProfilePhotoManager.SaveResult.Success -> {
+                    previousUnsavedPhotoUri?.let { ProfilePhotoManager.deleteManagedPhoto(it) }
+                    photoUri = result.uri
+                }
+                // A GIF is refused before it is saved, so the old avatar stays.
+                ProfilePhotoManager.SaveResult.GifTooLarge -> Toast.makeText(
+                    context,
+                    gifTooLargeMsg,
+                    Toast.LENGTH_LONG
+                ).show()
+                ProfilePhotoManager.SaveResult.Failed -> Toast.makeText(
                     context,
                     unableToLoadMsg,
                     Toast.LENGTH_SHORT

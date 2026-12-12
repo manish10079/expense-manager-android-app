@@ -180,7 +180,9 @@ import com.mknlabs.expensetracker.core.ui.theme.isDark
 import com.mknlabs.expensetracker.utils.UiText
 import com.mknlabs.expensetracker.utils.TransactionSwipeAction
 import com.mknlabs.expensetracker.utils.defaultAmountFormatPreferences
+import com.mknlabs.expensetracker.utils.formatCurrencyValue
 import com.mknlabs.expensetracker.utils.isRecurringTransaction
+import com.mknlabs.expensetracker.utils.toMajorUnits
 import com.mknlabs.expensetracker.utils.transactionSwipeAction
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -312,6 +314,8 @@ fun TransactionScreen(
         onRetry = { pagingItems.retry() },
         isSummaryLoading = uiState.isSummaryLoading,
         loadedCount = pagingItems.itemCount,
+        currencyId = currencyId,
+        amountFormatPreferences = amountFormatPreferences,
         isAdsEnabled = isAdsEnabled,
         isProUser = isProUser,
         onBackClick = onBackClick,
@@ -366,6 +370,8 @@ internal fun TransactionScreenContent(
     onRetry: () -> Unit = {},
     isSummaryLoading: Boolean = false,
     loadedCount: Int = 0,
+    currencyId: Int = DEFAULT_CURRENCY_ID,
+    amountFormatPreferences: AmountFormatPreferences = defaultAmountFormatPreferences,
     isAdsEnabled: Boolean,
     isProUser: Boolean = false,
     onBackClick: () -> Unit,
@@ -759,13 +765,51 @@ internal fun TransactionScreenContent(
             // area). While the totals are still being computed the same composable
             // renders placeholders, so the card keeps its height and the list below
             // never jumps when the numbers arrive.
-            pinnedSummary?.let { summary ->
+            if (uiState.isSelectionMode) {
+                // The pinned card switches to the picked rows, so the numbers match
+                // what Delete would remove — not the whole period.
+                val selectionIncomeMinor = uiState.selectionIncomeMinor
+                val selectionExpenseMinor = uiState.selectionExpenseMinor
+                val selectionBalanceMinor = selectionIncomeMinor - selectionExpenseMinor
+                val showSelectionTotals = !uiState.isSelectionTotalsLoading
+                val selectionIncomeText = if (showSelectionTotals) {
+                    formatCurrencyValue(
+                        selectionIncomeMinor.toMajorUnits(),
+                        currencyId,
+                        amountFormatPreferences
+                    )
+                } else SUMMARY_PLACEHOLDER
+                val selectionExpenseText = if (showSelectionTotals) {
+                    formatCurrencyValue(
+                        selectionExpenseMinor.toMajorUnits(),
+                        currencyId,
+                        amountFormatPreferences
+                    )
+                } else SUMMARY_PLACEHOLDER
+                val selectionNetText = if (showSelectionTotals) {
+                    formatCurrencyValue(
+                        amount = selectionBalanceMinor.toMajorUnits(),
+                        currencyId = currencyId,
+                        amountFormatPreferences = amountFormatPreferences,
+                        prefix = if (selectionBalanceMinor > 0L) "+" else ""
+                    )
+                } else SUMMARY_PLACEHOLDER
                 Box(Modifier.alpha(enter[2])) {
-                TransactionSummaryCard(
-                    income = if (isSummaryLoading) SUMMARY_PLACEHOLDER else summary.totalIncome,
-                    expense = if (isSummaryLoading) SUMMARY_PLACEHOLDER else summary.totalExpense,
-                    periodLabel = summary.periodLabel
-                )
+                    TransactionSummaryCard(
+                        income = selectionIncomeText,
+                        expense = selectionExpenseText,
+                        net = selectionNetText
+                    )
+                }
+                Spacer(modifier = Modifier.height(Dimens.PaddingMedium))
+            } else pinnedSummary?.let { summary ->
+                Box(Modifier.alpha(enter[2])) {
+                    TransactionSummaryCard(
+                        income = if (isSummaryLoading) SUMMARY_PLACEHOLDER else summary.totalIncome,
+                        expense = if (isSummaryLoading) SUMMARY_PLACEHOLDER else summary.totalExpense,
+                        net = if (isSummaryLoading) SUMMARY_PLACEHOLDER else summary.totalNet,
+                        periodLabel = summary.periodLabel
+                    )
                 }
                 Spacer(modifier = Modifier.height(Dimens.PaddingMedium))
             }
@@ -887,6 +931,7 @@ internal fun TransactionScreenContent(
                                     TransactionSummaryCard(
                                         income = item.totalIncome,
                                         expense = item.totalExpense,
+                                        net = item.totalNet,
                                         periodLabel = item.periodLabel
                                     )
                                 }

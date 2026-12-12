@@ -628,6 +628,8 @@
     <string name="label_val_items">%1$s বস্তু</string>
     <string name="label_val_minutes">%1$s মিনিট</string>
     <string name="label_val_selected">%1$s বাছনি কৰা হৈছে</string>
+    <string name="label_selection_summary">নিৰ্বাচন</string>
+    <string name="label_selection_balance">নিট ব্যালেন্স</string>
     <string name="label_select_all_in_view">এই দৃশ্যত %1$d টা সকলো বাছনি কৰক</string>
     <string name="label_val_val">%1$s (%2$s)</string>
     <string name="label_valx">%1$sX</string>
@@ -921,6 +923,14 @@
     <string name="msg_no_category_budget_data">এই মাহৰ বাবে এতিয়ালৈকে শ্ৰেণী বাজেটৰ তথ্য নাই।</string>
     <string name="label_history_locked">ইতিহাস লক হৈ আছে</string>
     <string name="msg_no_recurring_items">এতিয়ালৈকে কোনো পুনৰাবৃত্তি বস্তু যোগ কৰা নাই।</string>
+    <string name="title_recurring_archive">আৰ্কাইভ</string>
+    <string name="format_recurring_archive_count">%1$d আৰ্কাইভ কৰা</string>
+    <string name="label_recurring_unarchive">আৰ্কাইভ মুক্ত কৰক</string>
+    <string name="label_recurring_archive_completed">সম্পূৰ্ণ</string>
+    <string name="label_recurring_archive_turned_off">বন্ধ কৰা হৈছে</string>
+    <string name="msg_no_archived_recurring">এতিয়ালৈকে একো আৰ্কাইভ হোৱা নাই। বন্ধ কৰা আৰু সম্পূৰ্ণ পুনৰাবৃত্ত নিয়ম ইয়াত দেখা যাব।</string>
+    <string name="title_recurring_archive_completed">ইতিমধ্যে সম্পূৰ্ণ</string>
+    <string name="msg_recurring_archive_completed">এই পুনৰাবৃত্ত নিয়ম ইতিমধ্যে সম্পূৰ্ণ, গতিকে চলাবলৈ একো বাকী নাই। ইয়াক আৰ্কাইভ মুক্ত কৰিলে পুনৰ আৰম্ভ নহয়, গতিকে ই আৰ্কাইভতেই থাকিব।</string>
     <string name="label_tab_budgets">বাজেট</string>
     <string name="label_tab_recurring">পুনৰাবৃত্তি</string>
     <string name="label_sms_inbox_title">চিনাক্ত কৰা লেনদেন</string>
@@ -1925,6 +1935,11 @@
     <string name="label_logged_in_as">পঠিয়াইছে: %1$s</string>
     <string name="msg_feedback_empty">মতামত খালী হ\'ব নোৱাৰে।</string>
     <string name="title_view_by">এইয়াৰ ভিত্তিত চাওক</string>
+    <string name="subtitle_view_by_period">লেনদেনসমূহ কেনেকৈ গোটাব বাছনি কৰক</string>
+    <string name="desc_view_by_all">সম্পূৰ্ণ খতিয়ান ইতিহাস</string>
+    <string name="desc_view_by_daily">দিন অনুসৰি বিশ্লেষণ</string>
+    <string name="desc_view_by_monthly">মাহ অনুসৰি সাৰাংশ</string>
+    <string name="desc_view_by_yearly">বাৰ্ষিক বিত্তীয় দৃশ্য</string>
     <string name="label_welcome_back_comma">পুনৰ স্বাগতম,</string>
     <string name="msg_welcome_back_subtitle">আপোনাৰ ৱৰ্কস্পেচ সাজু — য’ত এৰিছিল তাতেই আৰম্ভ কৰক।</string>
     <string name="label_signed_in_as">%1$s হিচাপে ছাইন ইন</string>
@@ -2317,4 +2332,5 @@
     <string name="btn_unlock_all_pro">সকলো আনলক কৰক (Pro)</string>
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Pro ৰ সৈতে আনলক কৰক</string>
+    <string name="msg_profile_gif_too_large">GIF বহুত ডাঙৰ। ৫০০ KB বা তাতোকৈ সৰু GIF ব্যৱহাৰ কৰক।</string>
 </resources>

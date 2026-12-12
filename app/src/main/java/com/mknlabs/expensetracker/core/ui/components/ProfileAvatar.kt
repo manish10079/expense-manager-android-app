@@ -38,7 +38,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.material3.Surface
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
-import coil.transform.CircleCropTransformation
 import com.adamglin.PhosphorIcons
 import com.adamglin.phosphoricons.Regular
 import com.adamglin.phosphoricons.regular.Crown
@@ -209,7 +208,6 @@ fun ProfileAvatar(
                     model = ImageRequest.Builder(androidx.compose.ui.platform.LocalContext.current)
                         .data(photoUri)
                         .crossfade(true)
-                        .transformations(CircleCropTransformation())
                         .build(),
                     contentDescription = stringResource(R.string.desc_profile_photo),
                     modifier = Modifier

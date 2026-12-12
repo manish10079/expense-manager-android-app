@@ -94,6 +94,22 @@ interface TransactionDao {
     @Query("SELECT * FROM transactions WHERE id = :id LIMIT 1")
     suspend fun getById(id: String): TransactionEntity?
 
+    /** Income sum for an explicit id set (multi-select summary). */
+    @Query("""
+        SELECT COALESCE(SUM(CASE WHEN transaction_type_id = 1 THEN amount_minor ELSE 0 END), 0)
+        FROM transactions
+        WHERE is_deleted = 0 AND id IN (:ids)
+    """)
+    suspend fun sumIncomeMinorByIds(ids: List<String>): Long
+
+    /** Expense sum for an explicit id set (multi-select summary). */
+    @Query("""
+        SELECT COALESCE(SUM(CASE WHEN transaction_type_id = 2 THEN amount_minor ELSE 0 END), 0)
+        FROM transactions
+        WHERE is_deleted = 0 AND id IN (:ids)
+    """)
+    suspend fun sumExpenseMinorByIds(ids: List<String>): Long
+
     /**
      * Every live transaction a recurring rule's schedule generated, oldest
      * occurrence first. Ordered by `created_at`, which is the schedule date the

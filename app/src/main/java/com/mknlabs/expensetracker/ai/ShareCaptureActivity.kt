@@ -3,6 +3,7 @@ package com.mknlabs.expensetracker.ai
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.Arrangement
@@ -50,6 +51,9 @@ class ShareCaptureActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Android 15+ draws every target-35+ window edge-to-edge by default; calling this
+        // keeps the same look on older versions and keeps the transparent bars in step.
+        enableEdgeToEdge()
         intent?.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         val share = intent.toIncomingShare()
         val uri = share?.documentUri

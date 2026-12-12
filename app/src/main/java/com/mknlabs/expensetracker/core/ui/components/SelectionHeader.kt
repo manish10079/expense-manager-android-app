@@ -1,11 +1,13 @@
 package com.mknlabs.expensetracker.core.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
@@ -14,20 +16,23 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.DoneAll
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.mknlabs.expensetracker.core.ui.theme.accentInk
-import com.mknlabs.expensetracker.core.ui.theme.accentSoft
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.mknlabs.expensetracker.R
+import com.mknlabs.expensetracker.core.ui.theme.CardLight
+import com.mknlabs.expensetracker.core.ui.theme.Dimens
+import com.mknlabs.expensetracker.core.ui.theme.accentInk
+import com.mknlabs.expensetracker.core.ui.theme.isDark
 
 @Composable
 fun SelectionHeader(
@@ -36,61 +41,90 @@ fun SelectionHeader(
     onSelectAllClick: () -> Unit,
     onDeleteClick: () -> Unit
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(56.dp)
-            .padding(horizontal = 4.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        IconButton(
-            onClick = onCloseClick,
-            modifier = Modifier.size(36.dp)
+    val neutralCircleFill = if (MaterialTheme.colorScheme.isDark) {
+        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+    } else {
+        CardLight
+    }
+    val deleteCircleFill = if (MaterialTheme.colorScheme.isDark) {
+        MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.35f)
+    } else {
+        MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.7f)
+    }
+    val titleMaxLines = maxLinesForTier(compact = 1, large = 2, huge = 2)
+
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(
-                imageVector = Icons.Rounded.Close,
+            SelectionCircleActionButton(
+                onClick = onCloseClick,
+                icon = Icons.Rounded.Close,
                 contentDescription = stringResource(R.string.desc_exit_selection),
-                tint = MaterialTheme.colorScheme.accentInk
+                containerColor = neutralCircleFill,
+                iconTint = MaterialTheme.colorScheme.onSurface
             )
-        }
 
-        Spacer(modifier = Modifier.width(16.dp))
+            Spacer(modifier = Modifier.width(8.dp))
 
-        Text(
-            text = stringResource(R.string.label_val_selected, selectedCount),
-            style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.onSurface,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f)
-        )
+            Text(
+                text = stringResource(R.string.label_val_selected, selectedCount),
+                style = MaterialTheme.typography.titleLarge.copy(
+                    fontWeight = FontWeight.Bold
+                ),
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = titleMaxLines,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f)
+            )
 
-        IconButton(
-            onClick = onSelectAllClick,
-            modifier = Modifier
-                .size(28.dp)
-                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f), CircleShape)
-        ) {
-            Icon(
-                imageVector = Icons.Rounded.DoneAll,
+            SelectionCircleActionButton(
+                onClick = onSelectAllClick,
+                icon = Icons.Rounded.DoneAll,
                 contentDescription = stringResource(R.string.desc_select_all),
-                tint = MaterialTheme.colorScheme.accentInk,
-                modifier = Modifier.size(18.dp)
+                containerColor = neutralCircleFill,
+                iconTint = MaterialTheme.colorScheme.accentInk
+            )
+
+            Spacer(modifier = Modifier.width(8.dp))
+
+            SelectionCircleActionButton(
+                onClick = onDeleteClick,
+                icon = Icons.Rounded.Delete,
+                contentDescription = stringResource(R.string.desc_delete_selected),
+                containerColor = deleteCircleFill,
+                iconTint = MaterialTheme.colorScheme.error
             )
         }
+        Spacer(modifier = Modifier.height(Dimens.HeaderContentGap))
+    }
+}
 
-        Spacer(modifier = Modifier.width(32.dp))
-
-        IconButton(
-            onClick = onDeleteClick,
+@Composable
+private fun SelectionCircleActionButton(
+    onClick: () -> Unit,
+    icon: ImageVector,
+    contentDescription: String,
+    containerColor: Color,
+    iconTint: Color
+) {
+    Box(
+        modifier = Modifier.size(48.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Box(
             modifier = Modifier
-                .size(28.dp)
-                .background(MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.3f), CircleShape)
+                .size(40.dp)
+                .clip(CircleShape)
+                .background(containerColor)
+                .clickable(onClick = onClick),
+            contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = Icons.Rounded.Delete,
-                contentDescription = stringResource(R.string.desc_delete_selected),
-                tint = MaterialTheme.colorScheme.error,
+                imageVector = icon,
+                contentDescription = contentDescription,
+                tint = iconTint,
                 modifier = Modifier.size(18.dp)
             )
         }

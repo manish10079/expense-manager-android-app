@@ -143,6 +143,13 @@ data class BudgetRecurringExpenseUi(
     val notificationsEnabled: Boolean = true,
     // ── Installment (EMI) plan — defaults keep every REGULAR rule unchanged ──
     val isInstallment: Boolean = false,
+    /**
+     * Derived archive state, copied from the rule: a turned-off or completed rule
+     * lives in Archive, not in the active list.
+     */
+    val isArchived: Boolean = false,
+    /** True once nothing is left to run: a settled EMI plan or a regular rule with no repeats left. */
+    val isCompleted: Boolean = false,
     val recurringType: RecurringType = RecurringType.REGULAR,
     /** Loan principal + interest in major units, for prefilling the editor. */
     val installmentTotalAmount: Double = 0.0,
@@ -173,6 +180,8 @@ data class BudgetAndRecurringScreenUiState(
     val summary: BudgetSummaryUi = BudgetSummaryUi(),
     val categoryBudgets: List<BudgetCategoryBudgetUi> = emptyList(),
     val recurringExpenses: List<BudgetRecurringExpenseUi> = emptyList(),
+    /** Turned-off and completed rules, shown only on the Archive screen. */
+    val archivedRecurringExpenses: List<BudgetRecurringExpenseUi> = emptyList(),
     val categoryTrackedMap: Map<Int, List<String>> = emptyMap(),
     val emptyCategoryMessage: UiText? = null,
     val emptyRecurringMessage: UiText? = null,
@@ -212,6 +221,8 @@ private data class RecurringEntry(
     val nextRunAt: Long = 0L,
     /** The rule's own series anchor: the date it was created, never repointed by edits. */
     val anchorAt: Long = 0L,
+    val remainingCount: Int? = null,
+    val isArchived: Boolean = false,
     val recurringType: RecurringType = RecurringType.REGULAR,
     val installmentTotalMinor: Long? = null,
     val installmentAmountMinor: Long? = null,
@@ -281,6 +292,8 @@ class BudgetAndRecurringViewModel @Inject constructor(
                 notificationsEnabled = rule.notificationsEnabled,
                 nextRunAt = rule.nextRunAt,
                 anchorAt = rule.anchorAt,
+                remainingCount = rule.remainingCount,
+                isArchived = rule.isArchived,
                 recurringType = rule.recurringType,
                 installmentTotalMinor = rule.installmentTotalMinor,
                 installmentAmountMinor = rule.installmentAmountMinor,
@@ -494,7 +507,11 @@ class BudgetAndRecurringViewModel @Inject constructor(
             currencyId = currentCurrencyId,
             amountFormatPreferences = currentAmountFormatPreferences
         )
-        val activeRecurring = allRecurring.filter {
+        // Archive is a derived view, never a stored flag: a rule is archived when
+        // the user turned it off OR when it is completed (a settled EMI plan, or a
+        // regular rule whose repeat count is spent). Active rules are the rest.
+        val archivedRecurring = allRecurring.filter { it.isArchived }
+        val activeRecurring = (allRecurring - archivedRecurring.toSet()).filter {
             it.isInstallment || it.currentInstallment <= it.totalInstallments
         }
 
@@ -528,6 +545,7 @@ class BudgetAndRecurringViewModel @Inject constructor(
                 summary = summary,
                 categoryBudgets = categoryBudgets,
                 recurringExpenses = activeRecurring,
+                archivedRecurringExpenses = archivedRecurring,
                 categoryTrackedMap = categoryTrackedMap,
                 previousMonthLabel = monthFormatter.format(Date(prevMonthStart)),
                 thisMonthChipLabel = shortMonthTitle(currentMonthStart),
@@ -829,6 +847,8 @@ private fun buildRegularExpense(
         nextDueAt = nextDueAt,
         isEnabled = recurringEntry.isEnabled,
         notificationsEnabled = recurringEntry.notificationsEnabled,
+        isArchived = recurringEntry.isArchived,
+        isCompleted = recurringEntry.remainingCount != null && recurringEntry.remainingCount <= 0,
         installmentTotalAmount = transaction.amount * (if (recurringEntry.repeatCount > 0) recurringEntry.repeatCount else 1),
         installmentPerAmount = transaction.amount,
         // An EMI plan built from this rule starts where the SERIES started — the
@@ -939,6 +959,8 @@ private fun buildInstallmentExpense(
         installmentRemainingLabel = remainingLabel,
         installmentProgressFraction = if (totalCount <= 0) 0f
         else (paidCount.toFloat() / totalCount).coerceIn(0f, 1f),
+        isArchived = recurringEntry.isArchived,
+        isCompleted = isDone,
         installmentPlanStatus = if (isDone) InstallmentStatus.COMPLETED else planStatus,
         firstDueAt = occurrences.minOfOrNull { it.dueAt } ?: recurringEntry.nextRunAt,
         slots = occurrences.sortedBy { it.installmentIndex }.map { occurrence ->

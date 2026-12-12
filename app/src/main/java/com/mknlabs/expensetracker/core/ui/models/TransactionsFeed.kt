@@ -65,6 +65,14 @@ fun buildTransactionsFeed(
             amountFormatPreferences = amountFormatPreferences
         )
     }
+    val formatSignedNet = { netMajor: Double ->
+        formatCurrencyValue(
+            amount = netMajor,
+            currencyId = currencyId,
+            amountFormatPreferences = amountFormatPreferences,
+            prefix = if (netMajor > 0.0) "+" else ""
+        )
+    }
 
     val mappedCardItems = transactions.map { transaction ->
         transaction.toTransactionCardItemUi(
@@ -90,6 +98,13 @@ fun buildTransactionsFeed(
     // Formatted once for every pinned-card branch below.
     val pinnedIncome = formatVal(pinnedIncomeMinor.toMajorUnits())
     val pinnedExpense = formatVal(pinnedExpenseMinor.toMajorUnits())
+    val pinnedNetMinor = pinnedIncomeMinor - pinnedExpenseMinor
+    val pinnedNet = formatCurrencyValue(
+        amount = pinnedNetMinor.toMajorUnits(),
+        currencyId = currencyId,
+        amountFormatPreferences = amountFormatPreferences,
+        prefix = if (pinnedNetMinor > 0L) "+" else ""
+    )
 
     if (isFilterActive) {
         // A filter or search is narrowing the list, so the header summary describes
@@ -99,6 +114,7 @@ fun buildTransactionsFeed(
                 id = "summary_filtered_search",
                 totalIncome = pinnedIncome,
                 totalExpense = pinnedExpense,
+                totalNet = pinnedNet,
                 periodLabel = null
             )
         }
@@ -120,6 +136,7 @@ fun buildTransactionsFeed(
                         id = "summary_daily",
                         totalIncome = pinnedIncome,
                         totalExpense = pinnedExpense,
+                        totalNet = pinnedNet,
                         periodLabel = null
                     )
                 }
@@ -141,6 +158,7 @@ fun buildTransactionsFeed(
                         id = "summary_monthly",
                         totalIncome = pinnedIncome,
                         totalExpense = pinnedExpense,
+                        totalNet = pinnedNet,
                         periodLabel = null
                     )
                 }
@@ -162,6 +180,7 @@ fun buildTransactionsFeed(
                         id = "summary_yearly",
                         totalIncome = pinnedIncome,
                         totalExpense = pinnedExpense,
+                        totalNet = pinnedNet,
                         periodLabel = null
                     )
                 }
@@ -196,6 +215,7 @@ fun buildTransactionsFeed(
                                 id = "summary_yearly_month_$monthKey",
                                 totalIncome = formatVal(monthIncome),
                                 totalExpense = formatVal(monthExpense),
+                                totalNet = formatSignedNet(monthIncome - monthExpense),
                                 periodLabel = monthLabel
                             )
                         )

@@ -6,13 +6,18 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
@@ -20,29 +25,35 @@ import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Today
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.mknlabs.expensetracker.core.ui.theme.accentInk
-import com.mknlabs.expensetracker.core.ui.theme.accentSoft
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.mknlabs.expensetracker.R
+import com.mknlabs.expensetracker.core.ui.adaptive.FontScaleTier
+import com.mknlabs.expensetracker.core.ui.adaptive.LocalFontScaleInfo
+import com.mknlabs.expensetracker.core.ui.theme.accentInk
+import com.mknlabs.expensetracker.core.ui.theme.chipSelected
+import com.mknlabs.expensetracker.core.ui.theme.chipSelectedInk
 import com.mknlabs.expensetracker.core.ui.theme.isDark
 
-enum class TransactionPeriodFilter(@StringRes val labelRes: Int) {
-    ALL(R.string.label_all),
-    DAILY(R.string.label_daily),
-    MONTHLY(R.string.label_monthly),
-    YEARLY(R.string.label_yearly)
+enum class TransactionPeriodFilter(
+    @StringRes val labelRes: Int,
+    @StringRes val descriptionRes: Int
+) {
+    ALL(R.string.label_all, R.string.desc_view_by_all),
+    DAILY(R.string.label_daily, R.string.desc_view_by_daily),
+    MONTHLY(R.string.label_monthly, R.string.desc_view_by_monthly),
+    YEARLY(R.string.label_yearly, R.string.desc_view_by_yearly)
 }
 
 fun transactionPeriodFilterOrDefault(name: String?): TransactionPeriodFilter {
@@ -64,106 +75,127 @@ fun TransactionPeriodNavigator(
 ) {
     val colorScheme = MaterialTheme.colorScheme
     val isDark = colorScheme.isDark
+    val isHugeFont = LocalFontScaleInfo.current.tier == FontScaleTier.Huge
 
-    // The strip is where the "view by" changer sits, and it stands on the field rather
-    // than inside a card. In light it becomes one - white on the grey field, held by the
-    // hairline edge - so the pill's secondary surface has something to read against and
-    // the strip stops blending into the field. Dark keeps the outline-only strip it has
-    // always had.
-    val borderColor = if (isDark) {
-        colorScheme.outlineVariant.copy(alpha = 0.65f)
+    val capsuleFill = if (isDark) {
+        colorScheme.surfaceVariant.copy(alpha = 0.75f)
+    } else {
+        colorScheme.surface
+    }
+    val capsuleBorder = if (isDark) {
+        colorScheme.outlineVariant.copy(alpha = 0.6f)
     } else {
         colorScheme.outline
     }
+    val periodPillBorder = colorScheme.accentInk.copy(alpha = if (isDark) 0.25f else 0.16f)
 
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(28.dp))
-            .background(if (isDark) Color.Transparent else colorScheme.surface)
-            .border(
-                width = 1.dp,
-                color = borderColor,
-                shape = RoundedCornerShape(28.dp)
-            )
-            .padding(horizontal = 16.dp, vertical = 10.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        when (selectedFilter) {
-            TransactionPeriodFilter.ALL -> {
-                Text(
-                    text = periodLabel,
-                    color = colorScheme.onSurface,
-                    style = MaterialTheme.typography.titleSmall
-                )
-            }
-
-            TransactionPeriodFilter.DAILY,
-            TransactionPeriodFilter.MONTHLY,
-            TransactionPeriodFilter.YEARLY -> {
+    val stepperCapsule: @Composable (Modifier) -> Unit = { capsuleModifier ->
+        Row(
+            modifier = capsuleModifier
+                .defaultMinSize(minHeight = 44.dp)
+                .clip(CircleShape)
+                .background(capsuleFill)
+                .border(width = 1.dp, color = capsuleBorder, shape = CircleShape)
+                .padding(horizontal = 6.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            if (selectedFilter == TransactionPeriodFilter.ALL) {
                 Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    PeriodArrow(
-                        enabled = true,
-                        onClick = onPreviousClick,
-                        icon = {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
-                                contentDescription = stringResource(R.string.desc_previous_period),
-                                tint = colorScheme.accentInk
-                            )
-                        }
+                    Icon(
+                        imageVector = Icons.Default.DateRange,
+                        contentDescription = null,
+                        tint = colorScheme.accentInk,
+                        modifier = Modifier.size(16.dp)
                     )
-
-                    val isClickable = onLabelClick != null
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = if (isClickable) {
-                            Modifier
-                                .clip(RoundedCornerShape(8.dp))
-                                .clickable { onLabelClick?.invoke() }
-                                .padding(horizontal = 8.dp, vertical = 4.dp)
-                        } else Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                    ) {
-                        Text(
-                            text = periodLabel,
-                            color = colorScheme.onSurface,
-                            style = MaterialTheme.typography.titleSmall,
-                        )
-
-                        Spacer(modifier = Modifier.size(8.dp))
-
-                        Icon(
-                            imageVector = Icons.Default.DateRange,
-                            contentDescription = stringResource(R.string.desc_select_period),
-                            tint = colorScheme.onSurface.copy(alpha = 0.86f),
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
-
-                    PeriodArrow(
-                        enabled = true,
-                        onClick = onNextClick,
-                        icon = {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                                contentDescription = stringResource(R.string.desc_next_period),
-                                tint = colorScheme.accentInk
-                            )
-                        }
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = periodLabel,
+                        color = colorScheme.onSurface,
+                        style = MaterialTheme.typography.titleSmall.copy(
+                            fontWeight = FontWeight.SemiBold
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
+            } else {
+                PeriodArrow(
+                    enabled = true,
+                    onClick = onPreviousClick,
+                    icon = {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                            contentDescription = stringResource(R.string.desc_previous_period),
+                            tint = colorScheme.accentInk,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                )
+
+                val isClickable = onLabelClick != null
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center,
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(CircleShape)
+                        .then(
+                            if (isClickable) {
+                                Modifier.clickable { onLabelClick?.invoke() }
+                            } else {
+                                Modifier
+                            }
+                        )
+                        .padding(horizontal = 6.dp, vertical = 6.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.DateRange,
+                        contentDescription = stringResource(R.string.desc_select_period),
+                        tint = colorScheme.accentInk,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = periodLabel,
+                        color = colorScheme.onSurface,
+                        style = MaterialTheme.typography.titleSmall.copy(
+                            fontWeight = FontWeight.SemiBold
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+
+                PeriodArrow(
+                    enabled = true,
+                    onClick = onNextClick,
+                    icon = {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                            contentDescription = stringResource(R.string.desc_next_period),
+                            tint = colorScheme.accentInk,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                )
             }
         }
+    }
 
+    val periodTrigger: @Composable (Modifier) -> Unit = { triggerModifier ->
         DialogModeSelector(
             options = TransactionPeriodFilter.entries.map { filter ->
                 DialogModeOption(
                     id = filter,
                     label = stringResource(filter.labelRes),
+                    description = stringResource(filter.descriptionRes),
                     icon = when (filter) {
                         TransactionPeriodFilter.ALL -> Icons.AutoMirrored.Filled.List
                         TransactionPeriodFilter.DAILY -> Icons.Filled.Today
@@ -174,8 +206,62 @@ fun TransactionPeriodNavigator(
                 )
             },
             selectedId = selectedFilter,
-            onOptionSelected = onFilterSelected
+            onOptionSelected = onFilterSelected,
+            subtitle = stringResource(R.string.subtitle_view_by_period),
+            modifier = triggerModifier,
+            triggerContent = { selectedOption, onClick ->
+                Row(
+                    modifier = Modifier
+                        .defaultMinSize(minHeight = 44.dp)
+                        .then(if (!isHugeFont) Modifier.fillMaxHeight() else Modifier.fillMaxWidth())
+                        .clip(CircleShape)
+                        .background(colorScheme.chipSelected)
+                        .border(width = 1.dp, color = periodPillBorder, shape = CircleShape)
+                        .clickable(onClick = onClick)
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    Text(
+                        text = selectedOption?.label.orEmpty(),
+                        color = colorScheme.chipSelectedInk,
+                        style = MaterialTheme.typography.labelLarge.copy(
+                            fontWeight = FontWeight.SemiBold
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Icon(
+                        imageVector = Icons.Rounded.KeyboardArrowDown,
+                        contentDescription = stringResource(R.string.title_view_by),
+                        tint = colorScheme.chipSelectedInk,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
         )
+    }
+
+    if (isHugeFont) {
+        Column(
+            modifier = modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            stepperCapsule(Modifier.fillMaxWidth())
+            periodTrigger(Modifier.fillMaxWidth())
+        }
+    } else {
+        Row(
+            modifier = modifier
+                .fillMaxWidth()
+                .height(IntrinsicSize.Max),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            stepperCapsule(Modifier.weight(1f).fillMaxHeight())
+            periodTrigger(Modifier.fillMaxHeight())
+        }
     }
 }
 
@@ -187,7 +273,7 @@ private fun PeriodArrow(
 ) {
     Box(
         modifier = Modifier
-            .size(28.dp)
+            .size(34.dp)
             .alpha(if (enabled) 1f else 0.35f)
             .clip(CircleShape)
             .clickable(enabled = enabled, onClick = onClick),

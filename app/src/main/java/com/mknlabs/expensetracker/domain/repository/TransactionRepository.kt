@@ -55,6 +55,31 @@ interface TransactionRepository {
     suspend fun getTransactionIds(query: TransactionQuery): List<String>
 
     /**
+     * Income and expense totals for an explicit set of transaction ids.
+     *
+     * Backs the multi-select summary, so it must count exactly the rows the user
+     * picked — not every row the current filter matches.
+     *
+     * The default body walks the ids one by one; the Room implementation overrides
+     * it with a single grouped query.
+     */
+    suspend fun getSelectionTotals(ids: List<String>): TransactionTotals {
+        var income = 0L
+        var expense = 0L
+        var count = 0
+        ids.distinct().forEach { id ->
+            val transaction = getTransactionById(id) ?: return@forEach
+            if (transaction.transactionTypeId == INCOME_TRANSACTION_TYPE_ID) {
+                income += transaction.amountMinor
+            } else {
+                expense += transaction.amountMinor
+            }
+            count++
+        }
+        return TransactionTotals(incomeMinor = income, expenseMinor = expense, totalCount = count)
+    }
+
+    /**
      * Income, expense and row count for the whole filtered result set, re-emitted
      * whenever the transactions table changes.
      *
@@ -113,6 +138,9 @@ data class TransactionQuery(
         const val NO_END = Long.MAX_VALUE
     }
 }
+
+/** `transaction_type_id` of an income row; everything else counts as expense. */
+private const val INCOME_TRANSACTION_TYPE_ID = 1
 
 data class TransactionSummary(
     val totalIncomeMinor: Long,

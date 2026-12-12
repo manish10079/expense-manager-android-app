@@ -115,6 +115,10 @@ class SmsRepositoryTest {
         override suspend fun getActiveTransactions(): List<TransactionEntity> = error("unexpected")
         override suspend fun getAllTransactions(): List<TransactionEntity> = error("unexpected")
         override suspend fun getById(id: String): TransactionEntity? = error("unexpected")
+
+        override suspend fun sumIncomeMinorByIds(ids: List<String>): Long = error("unexpected")
+
+        override suspend fun sumExpenseMinorByIds(ids: List<String>): Long = error("unexpected")
         override suspend fun getLiveByRecurringRule(ruleId: String): List<TransactionEntity> = error("unexpected")
         override fun observeHomeSummary(
             currentMonthStartMillis: Long,

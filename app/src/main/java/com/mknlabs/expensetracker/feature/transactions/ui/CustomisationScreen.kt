@@ -352,13 +352,26 @@ internal fun TransactionCardCustomizeContent(
         )
     }
 
-    val previewTotalIncome = remember(previewTransactions, currencyId, amountFormatPreferences) {
-        val amount = previewTransactions.filter { it.transactionTypeId == 1 }.sumOf { it.amount }
-        com.mknlabs.expensetracker.utils.formatCurrencyValue(amount, currencyId, amountFormatPreferences)
+    val previewTotalIncomeAmount = remember(previewTransactions) {
+        previewTransactions.filter { it.transactionTypeId == 1 }.sumOf { it.amount }
     }
-    val previewTotalExpense = remember(previewTransactions, currencyId, amountFormatPreferences) {
-        val amount = previewTransactions.filter { it.transactionTypeId != 1 }.sumOf { it.amount }
-        com.mknlabs.expensetracker.utils.formatCurrencyValue(amount, currencyId, amountFormatPreferences)
+    val previewTotalExpenseAmount = remember(previewTransactions) {
+        previewTransactions.filter { it.transactionTypeId != 1 }.sumOf { it.amount }
+    }
+    val previewTotalIncome = remember(previewTotalIncomeAmount, currencyId, amountFormatPreferences) {
+        com.mknlabs.expensetracker.utils.formatCurrencyValue(previewTotalIncomeAmount, currencyId, amountFormatPreferences)
+    }
+    val previewTotalExpense = remember(previewTotalExpenseAmount, currencyId, amountFormatPreferences) {
+        com.mknlabs.expensetracker.utils.formatCurrencyValue(previewTotalExpenseAmount, currencyId, amountFormatPreferences)
+    }
+    val previewTotalNet = remember(previewTotalIncomeAmount, previewTotalExpenseAmount, currencyId, amountFormatPreferences) {
+        val net = previewTotalIncomeAmount - previewTotalExpenseAmount
+        com.mknlabs.expensetracker.utils.formatCurrencyValue(
+            amount = net,
+            currencyId = currencyId,
+            amountFormatPreferences = amountFormatPreferences,
+            prefix = if (net > 0.0) "+" else ""
+        )
     }
 
     val previewGroups = remember(previewTransactions) {
@@ -403,6 +416,7 @@ internal fun TransactionCardCustomizeContent(
                         previewTransactions = previewTransactions,
                         previewTotalIncome = previewTotalIncome,
                         previewTotalExpense = previewTotalExpense,
+                        previewTotalNet = previewTotalNet,
                         previewGroups = previewGroups,
                         currencyId = currencyId,
                         amountFormatPreferences = amountFormatPreferences,
@@ -459,6 +473,7 @@ internal fun TransactionCardCustomizeContent(
                     previewTransactions = previewTransactions,
                     previewTotalIncome = previewTotalIncome,
                     previewTotalExpense = previewTotalExpense,
+                    previewTotalNet = previewTotalNet,
                     previewGroups = previewGroups,
                     currencyId = currencyId,
                     amountFormatPreferences = amountFormatPreferences,

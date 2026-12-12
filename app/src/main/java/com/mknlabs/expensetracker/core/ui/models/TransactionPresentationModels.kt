@@ -52,6 +52,7 @@ sealed interface TransactionListItemUi {
         val id: String,
         val totalIncome: String,
         val totalExpense: String,
+        val totalNet: String = "",
         val periodLabel: String? = null
     ) : TransactionListItemUi
 

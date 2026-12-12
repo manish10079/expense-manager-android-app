@@ -1431,6 +1431,8 @@ Experimenta: %1$s</string>
     <string name="label_val_minutes">%1$s minutos</string>
 
     <string name="label_val_selected">%1$s selecionados</string>
+    <string name="label_selection_summary">Seleção</string>
+    <string name="label_selection_balance">Saldo líquido</string>
 
     <string name="label_select_all_in_view">Selecionar os %1$d desta vista</string>
 
@@ -2020,6 +2022,14 @@ privado de verdade</string>
     <string name="label_history_locked">HISTÓRICO BLOQUEADO</string>
 
     <string name="msg_no_recurring_items">Ainda não tem recorrente.</string>
+    <string name="title_recurring_archive">Arquivo</string>
+    <string name="format_recurring_archive_count">%1$d arquivado(s)</string>
+    <string name="label_recurring_unarchive">Desarquivar</string>
+    <string name="label_recurring_archive_completed">Concluído</string>
+    <string name="label_recurring_archive_turned_off">Desativado</string>
+    <string name="msg_no_archived_recurring">Nada arquivado ainda. Regras recorrentes desativadas e concluídas aparecerão aqui.</string>
+    <string name="title_recurring_archive_completed">Já concluído</string>
+    <string name="msg_recurring_archive_completed">Esta regra recorrente já está concluída, então não resta nada para executar. Desarquivá-la não a reiniciaria, por isso ela permanece no Arquivo.</string>
 
     <string name="label_tab_budgets">Orçamentos</string>
 
@@ -4193,6 +4203,11 @@ privado de verdade</string>
     <string name="msg_feedback_empty">O feedback não pode ficar vazio.</string>
 
     <string name="title_view_by">Ver por</string>
+    <string name="subtitle_view_by_period">Escolha como agrupar as transações</string>
+    <string name="desc_view_by_all">Histórico completo do livro</string>
+    <string name="desc_view_by_daily">Detalhamento dia a dia</string>
+    <string name="desc_view_by_monthly">Resumo mensal</string>
+    <string name="desc_view_by_yearly">Visão financeira anual</string>
 
     <string name="label_welcome_back_comma">Oi de novo,</string>
 
@@ -4726,4 +4741,5 @@ privado de verdade</string>
     <string name="btn_unlock_all_pro">Desbloquear tudo (Pro)</string>
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Desbloquear com Pro</string>
+    <string name="msg_profile_gif_too_large">O GIF é muito grande. Use um GIF de 500 KB ou menos.</string>
 </resources>

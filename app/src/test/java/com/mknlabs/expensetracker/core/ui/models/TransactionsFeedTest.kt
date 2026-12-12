@@ -160,8 +160,38 @@ class TransactionsFeedTest {
 
         assertEquals(format(650_000L), feed.pinnedSummary?.totalExpense)
         assertEquals(format(400_000L), feed.pinnedSummary?.totalIncome)
+        assertEquals(
+            formatCurrencyValue(
+                amount = -250_000L.toMajorUnits(),
+                currencyId = DEFAULT_CURRENCY_ID,
+                amountFormatPreferences = defaultAmountFormatPreferences
+            ),
+            feed.pinnedSummary?.totalNet
+        )
         // i.e. it is NOT the sum of the loaded rows, which would grow while scrolling.
         assertNotEquals(format(1_000L), feed.pinnedSummary?.totalExpense)
+    }
+
+    @Test
+    fun `pinned card formats positive net with leading plus sign`() {
+        val now = System.currentTimeMillis()
+
+        val feed = buildFeed(
+            transactions = listOf(transaction("t_income", now, 1_000L, typeId = 1)),
+            periodFilter = TransactionPeriodFilter.MONTHLY,
+            pinnedIncomeMinor = 18_500_00L,
+            pinnedExpenseMinor = 4_530_00L
+        )
+
+        assertEquals(
+            formatCurrencyValue(
+                amount = 13_970_00L.toMajorUnits(),
+                currencyId = DEFAULT_CURRENCY_ID,
+                amountFormatPreferences = defaultAmountFormatPreferences,
+                prefix = "+"
+            ),
+            feed.pinnedSummary?.totalNet
+        )
     }
 
     @Test

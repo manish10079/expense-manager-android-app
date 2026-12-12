@@ -50,6 +50,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -104,7 +105,13 @@ data class TransactionsScreenUiState(
     /** Expense total for the whole query — not just the pages loaded in memory. */
     val summaryExpenseMinor: Long = 0,
     /** True while the totals for the current query are still being computed. */
-    val isSummaryLoading: Boolean = true
+    val isSummaryLoading: Boolean = true,
+    /** Income total of the rows picked in multi-select mode. */
+    val selectionIncomeMinor: Long = 0,
+    /** Expense total of the rows picked in multi-select mode. */
+    val selectionExpenseMinor: Long = 0,
+    /** True while the picked rows' totals are being computed. */
+    val isSelectionTotalsLoading: Boolean = false
 )
 
 private const val KEY_CUSTOM_RANGE = "KEY_CUSTOM_RANGE"
@@ -159,6 +166,15 @@ class TransactionsViewModel @Inject constructor(
 
     private val _selectedTransactionIds = MutableStateFlow<Set<String>>(emptySet())
     private val _isSelectionMode = MutableStateFlow(false)
+
+    /** Income/expense totals of the selected rows plus their loading flag. */
+    private data class SelectionTotals(
+        val incomeMinor: Long = 0,
+        val expenseMinor: Long = 0,
+        val isLoading: Boolean = false
+    )
+
+    private val _selectionTotals = MutableStateFlow(SelectionTotals())
 
     private var currentCurrencyId: Int = DEFAULT_CURRENCY_ID
     private var currentAmountFormatPreferences: AmountFormatPreferences = defaultAmountFormatPreferences
@@ -223,11 +239,15 @@ class TransactionsViewModel @Inject constructor(
     val uiState: StateFlow<TransactionsScreenUiState> = combine(
         _baseUiState,
         _selectedTransactionIds,
-        _isSelectionMode
-    ) { base, selectedIds, selectionMode ->
+        _isSelectionMode,
+        _selectionTotals
+    ) { base, selectedIds, selectionMode, selectionTotals ->
         base.copy(
             selectedTransactionIds = selectedIds,
-            isSelectionMode = selectionMode
+            isSelectionMode = selectionMode,
+            selectionIncomeMinor = selectionTotals.incomeMinor,
+            selectionExpenseMinor = selectionTotals.expenseMinor,
+            isSelectionTotalsLoading = selectionTotals.isLoading
         )
     }.stateIn(
         scope = viewModelScope,
@@ -245,7 +265,32 @@ class TransactionsViewModel @Inject constructor(
         publishUiState()
         pagedQuery.value = buildQuery()
         observeSummaryTotals()
+        observeSelectionTotals()
         refreshNavigationFlags()
+    }
+
+    /**
+     * Keeps the multi-select summary in step with the picked rows. The totals are
+     * summed in SQL over the whole id set, so "select all N in this view" reports
+     * the same figure as picking every row by hand.
+     */
+    private fun observeSelectionTotals() {
+        viewModelScope.launch {
+            _selectedTransactionIds
+                .collectLatest { ids ->
+                    if (ids.isEmpty()) {
+                        _selectionTotals.value = SelectionTotals()
+                    } else {
+                        _selectionTotals.value = _selectionTotals.value.copy(isLoading = true)
+                        val totals = transactionRepository.getSelectionTotals(ids.toList())
+                        _selectionTotals.value = SelectionTotals(
+                            incomeMinor = totals.incomeMinor,
+                            expenseMinor = totals.expenseMinor,
+                            isLoading = false
+                        )
+                    }
+                }
+        }
     }
 
     private fun observeDefaultPeriodFilter() {

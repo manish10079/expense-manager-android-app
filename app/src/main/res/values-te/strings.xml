@@ -638,6 +638,8 @@
     <string name="label_val_items">%1$s అంశాలు</string>
     <string name="label_val_minutes">%1$s నిమిషాలు</string>
     <string name="label_val_selected">%1$s ఎంచుకున్నారు</string>
+    <string name="label_selection_summary">ఎంపిక</string>
+    <string name="label_selection_balance">నికర నిల్వ</string>
     <string name="label_select_all_in_view">ఈ వ్యూలోని %1$d అన్నీ ఎంచుకో</string>
     <string name="label_val_val">%1$s (%2$s)</string>
     <string name="label_valx">%1$sX</string>
@@ -1530,6 +1532,14 @@
     <string name="label_net_balance">నికర బ్యాలెన్స్</string>
     <string name="label_history_locked">చరిత్ర లాక్ చేయబడింది</string>
     <string name="msg_no_recurring_items">ఇంకా పునరావృత అంశాలు జోడించలేదు.</string>
+    <string name="title_recurring_archive">ఆర్కైవ్</string>
+    <string name="format_recurring_archive_count">%1$d ఆర్కైవ్ చేయబడింది</string>
+    <string name="label_recurring_unarchive">ఆర్కైవ్ నుండి తీసివేయండి</string>
+    <string name="label_recurring_archive_completed">పూర్తయింది</string>
+    <string name="label_recurring_archive_turned_off">ఆఫ్ చేయబడింది</string>
+    <string name="msg_no_archived_recurring">ఇంకా ఏదీ ఆర్కైవ్ చేయలేదు. ఆఫ్ చేసిన మరియు పూర్తయిన పునరావృత నియమాలు ఇక్కడ కనిపిస్తాయి.</string>
+    <string name="title_recurring_archive_completed">ఇప్పటికే పూర్తయింది</string>
+    <string name="msg_recurring_archive_completed">ఈ పునరావృత నియమం ఇప్పటికే పూర్తయింది, కాబట్టి నడపడానికి ఏమీ మిగలలేదు. దీన్ని ఆర్కైవ్ నుండి తీసివేసినా మళ్లీ ప్రారంభం కాదు, కాబట్టి ఇది ఆర్కైవ్‌లోనే ఉంటుంది.</string>
     <string name="label_tab_budgets">బడ్జెట్‌లు</string>
     <string name="label_tab_recurring">పునరావృతం</string>
     <string name="label_tab_count_short">%1$d</string>
@@ -2067,6 +2077,11 @@
     <string name="label_logged_in_as">పంపుతున్నది: %1$s</string>
     <string name="msg_feedback_empty">అభిప్రాయం ఖాళీగా ఉండకూడదు.</string>
     <string name="title_view_by">దీని ప్రకారం చూడండి</string>
+    <string name="subtitle_view_by_period">లావాదేవీలను ఎలా గ్రూప్ చేయాలో ఎంచుకోండి</string>
+    <string name="desc_view_by_all">పూర్తి ఖాతా చరిత్ర</string>
+    <string name="desc_view_by_daily">రోజువారీ వివరాలు</string>
+    <string name="desc_view_by_monthly">నెలవారీ సారాంశం</string>
+    <string name="desc_view_by_yearly">వార్షిక ఆర్థిక వీక్షణ</string>
     <string name="label_welcome_back_comma">తిరిగి స్వాగతం,</string>
     <string name="msg_welcome_back_subtitle">మీ వర్క్‌స్పేస్ సిద్ధం — ఆపిన చోటు నుంచి కొనసాగించండి.</string>
     <string name="label_signed_in_as">%1$sగా సైన్ ఇన్ అయ్యారు</string>
@@ -2327,4 +2342,5 @@
     <string name="btn_unlock_all_pro">అన్నీ అన్‌లాక్ చేయండి (Pro)</string>
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Pro తో అన్‌లాక్ చేయండి</string>
+    <string name="msg_profile_gif_too_large">GIF చాలా పెద్దది. 500 KB లేదా అంతకంటే చిన్న GIF వాడండి.</string>
 </resources>

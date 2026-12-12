@@ -646,6 +646,8 @@
     <string name="label_val_items">%1$s ਆਈਟਮਾਂ</string>
     <string name="label_val_minutes">%1$s ਮਿੰਟ</string>
     <string name="label_val_selected">%1$s ਚੁਣੇ</string>
+    <string name="label_selection_summary">ਚੋਣ</string>
+    <string name="label_selection_balance">ਸ਼ੁੱਧ ਬੈਲੈਂਸ</string>
     <string name="label_select_all_in_view">ਇਸ ਦ੍ਰਿਸ਼ ਦੇ ਸਾਰੇ %1$d ਚੁਣੋ</string>
     <string name="label_val_val">%1$s (%2$s)</string>
     <string name="label_valx">%1$sX</string>
@@ -951,6 +953,14 @@
     <string name="msg_no_category_budget_data">ਇਸ ਮਹੀਨੇ ਲਈ ਹਾਲੇ ਕੋਈ ਸ਼੍ਰੇਣੀ ਬਜਟ ਡੇਟਾ ਨਹੀਂ।</string>
     <string name="label_history_locked">ਇਤਿਹਾਸ ਲਾਕ ਹੈ</string>
     <string name="msg_no_recurring_items">ਹਾਲੇ ਕੋਈ ਆਵਰਤੀ ਆਈਟਮ ਸ਼ਾਮਲ ਨਹੀਂ।</string>
+    <string name="title_recurring_archive">ਆਰਕਾਈਵ</string>
+    <string name="format_recurring_archive_count">%1$d ਆਰਕਾਈਵ ਕੀਤਾ</string>
+    <string name="label_recurring_unarchive">ਆਰਕਾਈਵ ਤੋਂ ਹਟਾਓ</string>
+    <string name="label_recurring_archive_completed">ਪੂਰਾ</string>
+    <string name="label_recurring_archive_turned_off">ਬੰਦ ਕੀਤਾ</string>
+    <string name="msg_no_archived_recurring">ਅਜੇ ਕੁਝ ਵੀ ਆਰਕਾਈਵ ਨਹੀਂ ਹੈ। ਬੰਦ ਕੀਤੇ ਅਤੇ ਪੂਰੇ ਆਵਰਤੀ ਨਿਯਮ ਇੱਥੇ ਦਿਖਾਈ ਦੇਣਗੇ।</string>
+    <string name="title_recurring_archive_completed">ਪਹਿਲਾਂ ਹੀ ਪੂਰਾ</string>
+    <string name="msg_recurring_archive_completed">ਇਹ ਆਵਰਤੀ ਨਿਯਮ ਪਹਿਲਾਂ ਹੀ ਪੂਰਾ ਹੈ, ਇਸ ਲਈ ਚਲਾਉਣ ਲਈ ਕੁਝ ਬਾਕੀ ਨਹੀਂ ਹੈ। ਇਸ ਨੂੰ ਆਰਕਾਈਵ ਤੋਂ ਹਟਾਉਣ ਨਾਲ ਇਹ ਮੁੜ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਵੇਗਾ, ਇਸ ਲਈ ਇਹ ਆਰਕਾਈਵ ਵਿੱਚ ਹੀ ਰਹੇਗਾ।</string>
     <string name="label_tab_budgets">ਬਜਟ</string>
     <string name="label_tab_recurring">ਆਵਰਤੀ</string>
     <string name="label_tab_count_short">%1$d</string>
@@ -1994,6 +2004,11 @@
     <string name="label_logged_in_as">ਭੇਜ ਰਹੇ ਹੋ: %1$s</string>
     <string name="msg_feedback_empty">ਫੀਡਬੈਕ ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ।</string>
     <string name="title_view_by">ਇਸ ਅਨੁਸਾਰ ਵੇਖੋ</string>
+    <string name="subtitle_view_by_period">ਚੁਣੋ ਕਿ ਲੈਣ-ਦੇਣ ਕਿਵੇਂ ਸਮੂਹ ਕੀਤੇ ਜਾਣ</string>
+    <string name="desc_view_by_all">ਪੂਰਾ ਖਾਤਾ ਇਤਿਹਾਸ</string>
+    <string name="desc_view_by_daily">ਦਿਨ-ਬ-ਦਿਨ ਵੇਰਵਾ</string>
+    <string name="desc_view_by_monthly">ਮਹੀਨਾਵਾਰ ਸਾਰ</string>
+    <string name="desc_view_by_yearly">ਸਾਲਾਨਾ ਵਿੱਤੀ ਦ੍ਰਿਸ਼</string>
     <string name="label_welcome_back_comma">ਮੁੜ ਸਵਾਗਤ,</string>
     <string name="msg_welcome_back_subtitle">ਤੁਹਾਡਾ ਵਰਕਸਪੇਸ ਤਿਆਰ ਹੈ — ਜਿੱਥੇ ਛੱਡਿਆ ਸੀ ਉੱਥੋਂ ਜਾਰੀ ਰੱਖੋ।</string>
     <string name="label_signed_in_as">%1$s ਵਜੋਂ ਸਾਈਨ ਇਨ</string>
@@ -2373,4 +2388,5 @@
     <string name="btn_unlock_all_pro">ਸਭ ਅਣਲਾਕ ਕਰੋ (Pro)</string>
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Pro ਨਾਲ ਅਣਲਾਕ ਕਰੋ</string>
+    <string name="msg_profile_gif_too_large">GIF ਬਹੁਤ ਵੱਡੀ ਹੈ। 500 KB ਜਾਂ ਇਸ ਤੋਂ ਛੋਟੀ GIF ਵਰਤੋ।</string>
 </resources>

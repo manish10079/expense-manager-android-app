@@ -22,6 +22,7 @@ val bottomTabRoutes = bottomNavBarItems.map { it.route }
 val routesRequiringFullTransactions = setOf(
     AppRoute.Analytics,
     AppRoute.Budget,
+    AppRoute.RecurringArchive,
     AppRoute.Calendar,
     AppRoute.Transactions,
     AppRoute.AddTransaction
@@ -92,6 +93,8 @@ fun resolveBackNavigationRoute(
         AppRoute.Paywall -> paywallOriginRoute
         AppRoute.ItemizedCalculator,
         AppRoute.Calculator -> previousRoute
+        // Archive is opened from the Recurring tab, so Back returns there.
+        AppRoute.RecurringArchive -> AppRoute.Budget
         else -> null
     }
 }

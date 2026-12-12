@@ -7,6 +7,7 @@ enum class AppRoute(
     Home("home", true),
     Analytics("analytics", true),
     Budget("budget", true),
+    RecurringArchive("recurring_archive", false),
     Calendar("calendar", true),
     Transactions("transactions", false),
     Settings("settings", true),

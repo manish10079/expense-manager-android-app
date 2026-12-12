@@ -15,6 +15,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.NotificationsOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -72,6 +73,21 @@ internal fun DeleteRecurringDialog(
         headerIcon = Icons.Filled.Delete,
         dismissButtonText = stringResource(id = R.string.label_cancel_1),
         onDismiss = onDismiss
+    )
+}
+
+@Composable
+internal fun CompletedRecurringUnarchiveDialog(
+    onDismiss: () -> Unit
+) {
+    ModernConfirmationDialog(
+        onDismissRequest = onDismiss,
+        title = stringResource(id = R.string.title_recurring_archive_completed),
+        text = stringResource(id = R.string.msg_recurring_archive_completed),
+        confirmButtonText = stringResource(id = R.string.label_ok),
+        onConfirm = onDismiss,
+        headerIcon = Icons.Filled.CheckCircle,
+        showDismissButton = false
     )
 }
 
