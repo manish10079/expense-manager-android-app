@@ -1994,6 +1994,14 @@
     <string name="label_history_locked">CRONOLOGIA BLOCCATA</string>
 
     <string name="msg_no_recurring_items">Nessuna voce ricorrente ancora.</string>
+    <string name="title_recurring_archive">Archivio</string>
+    <string name="format_recurring_archive_count">%1$d archiviati</string>
+    <string name="label_recurring_unarchive">Ripristina dall\'archivio</string>
+    <string name="label_recurring_archive_completed">Completato</string>
+    <string name="label_recurring_archive_turned_off">Disattivato</string>
+    <string name="msg_no_archived_recurring">Ancora niente di archiviato. Le regole ricorrenti disattivate e completate appariranno qui.</string>
+    <string name="title_recurring_archive_completed">Già completato</string>
+    <string name="msg_recurring_archive_completed">Questa regola ricorrente è già completata, quindi non resta nulla da eseguire. Ripristinarla dall\'archivio non la riavvierebbe, perciò resta nell\'Archivio.</string>
 
     <string name="label_tab_budgets">Budget</string>
 

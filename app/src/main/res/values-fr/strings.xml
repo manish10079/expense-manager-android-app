@@ -2021,6 +2021,14 @@ privé par nature</string>
     <string name="label_history_locked">HISTORIQUE VERROUILLÉ</string>
 
     <string name="msg_no_recurring_items">Pas encore de récurrent.</string>
+    <string name="title_recurring_archive">Archives</string>
+    <string name="format_recurring_archive_count">%1$d archivé(s)</string>
+    <string name="label_recurring_unarchive">Désarchiver</string>
+    <string name="label_recurring_archive_completed">Terminé</string>
+    <string name="label_recurring_archive_turned_off">Désactivé</string>
+    <string name="msg_no_archived_recurring">Rien n\'est encore archivé. Les règles récurrentes désactivées et terminées apparaîtront ici.</string>
+    <string name="title_recurring_archive_completed">Déjà terminé</string>
+    <string name="msg_recurring_archive_completed">Cette règle récurrente est déjà terminée, il ne reste donc rien à exécuter. La désarchiver ne la relancerait pas, elle reste donc dans les Archives.</string>
 
     <string name="label_tab_budgets">Budgets</string>
 

@@ -2002,6 +2002,14 @@
     <string name="label_history_locked">ИСТОРИЯ ЗАБЛОКИРОВАНА</string>
 
     <string name="msg_no_recurring_items">Пока нет повторяющихся пунктов.</string>
+    <string name="title_recurring_archive">Архив</string>
+    <string name="format_recurring_archive_count">%1$d в архиве</string>
+    <string name="label_recurring_unarchive">Снять с архива</string>
+    <string name="label_recurring_archive_completed">Завершено</string>
+    <string name="label_recurring_archive_turned_off">Отключено</string>
+    <string name="msg_no_archived_recurring">Пока ничего не заархивировано. Отключённые и завершённые повторяющиеся правила появятся здесь.</string>
+    <string name="title_recurring_archive_completed">Уже завершено</string>
+    <string name="msg_recurring_archive_completed">Это повторяющееся правило уже завершено, поэтому запускать больше нечего. Снятие с архива не перезапустит его, поэтому оно останется в Архиве.</string>
 
     <string name="label_tab_budgets">Бюджеты</string>
 

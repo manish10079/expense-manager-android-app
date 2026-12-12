@@ -2022,6 +2022,14 @@ privado de verdade</string>
     <string name="label_history_locked">HISTÓRICO BLOQUEADO</string>
 
     <string name="msg_no_recurring_items">Ainda não tem recorrente.</string>
+    <string name="title_recurring_archive">Arquivo</string>
+    <string name="format_recurring_archive_count">%1$d arquivado(s)</string>
+    <string name="label_recurring_unarchive">Desarquivar</string>
+    <string name="label_recurring_archive_completed">Concluído</string>
+    <string name="label_recurring_archive_turned_off">Desativado</string>
+    <string name="msg_no_archived_recurring">Nada arquivado ainda. Regras recorrentes desativadas e concluídas aparecerão aqui.</string>
+    <string name="title_recurring_archive_completed">Já concluído</string>
+    <string name="msg_recurring_archive_completed">Esta regra recorrente já está concluída, então não resta nada para executar. Desarquivá-la não a reiniciaria, por isso ela permanece no Arquivo.</string>
 
     <string name="label_tab_budgets">Orçamentos</string>
 

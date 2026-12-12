@@ -2020,6 +2020,14 @@
     <string name="label_history_locked">履歴ロック中</string>
 
     <string name="msg_no_recurring_items">繰り返し項目はまだないよ。</string>
+    <string name="title_recurring_archive">アーカイブ</string>
+    <string name="format_recurring_archive_count">%1$d件アーカイブ済み</string>
+    <string name="label_recurring_unarchive">アーカイブ解除</string>
+    <string name="label_recurring_archive_completed">完了済み</string>
+    <string name="label_recurring_archive_turned_off">オフにしました</string>
+    <string name="msg_no_archived_recurring">まだ何もアーカイブされていません。オフにした定期ルールと完了済みの定期ルールがここに表示されます。</string>
+    <string name="title_recurring_archive_completed">すでに完了済み</string>
+    <string name="msg_recurring_archive_completed">この定期ルールはすでに完了しているため、実行するものは残っていません。アーカイブを解除しても再開しないので、アーカイブに残ります。</string>
 
     <string name="label_tab_budgets">予算</string>
 

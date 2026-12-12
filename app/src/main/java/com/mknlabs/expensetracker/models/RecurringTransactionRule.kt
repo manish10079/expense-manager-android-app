@@ -88,6 +88,18 @@ data class RecurringTransactionRule(
     val syncState: SyncState = SyncState.PENDING_UPLOAD,
     val isDeleted: Boolean = false
 ) {
+    /**
+     * Archive is a VIEW over [isEnabled] and completion, not a separate state:
+     * turning the switch off archives the rule, and a finished rule (a settled
+     * EMI plan, or a regular rule with nothing left to run) is archived too.
+     * Unarchiving therefore just flips [isEnabled] back on — there is no column
+     * to keep in sync, and no migration.
+     */
+    val isArchived: Boolean
+        get() = !isEnabled ||
+            installmentStatus == InstallmentStatus.COMPLETED ||
+            (remainingCount != null && remainingCount <= 0)
+
     /** True when this rule carries an EMI/loan plan. */
     val isInstallment: Boolean get() = recurringType == RecurringType.INSTALLMENT
 }

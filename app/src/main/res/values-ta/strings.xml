@@ -927,6 +927,14 @@
     <string name="msg_no_category_budget_data">இந்த மாதத்திற்கு இன்னும் வகை பட்ஜெட் தரவு இல்லை.</string>
     <string name="label_history_locked">வரலாறு பூட்டப்பட்டுள்ளது</string>
     <string name="msg_no_recurring_items">இன்னும் தொடர் உருப்படிகள் சேர்க்கப்படவில்லை.</string>
+    <string name="title_recurring_archive">காப்பகம்</string>
+    <string name="format_recurring_archive_count">%1$d காப்பகப்படுத்தப்பட்டது</string>
+    <string name="label_recurring_unarchive">காப்பகத்திலிருந்து நீக்கு</string>
+    <string name="label_recurring_archive_completed">முடிந்தது</string>
+    <string name="label_recurring_archive_turned_off">அணைக்கப்பட்டது</string>
+    <string name="msg_no_archived_recurring">இன்னும் எதுவும் காப்பகப்படுத்தப்படவில்லை. அணைக்கப்பட்ட மற்றும் முடிந்த தொடர் விதிகள் இங்கே தோன்றும்.</string>
+    <string name="title_recurring_archive_completed">ஏற்கனவே முடிந்தது</string>
+    <string name="msg_recurring_archive_completed">இந்த தொடர் விதி ஏற்கனவே முடிந்துவிட்டது, எனவே இயக்க எதுவும் மீதமில்லை. அதை காப்பகத்திலிருந்து நீக்கினாலும் மீண்டும் தொடங்காது, எனவே அது காப்பகத்திலேயே இருக்கும்.</string>
     <string name="label_tab_budgets">பட்ஜெட்டுகள்</string>
     <string name="label_tab_recurring">தொடர்</string>
     <string name="label_sms_inbox_title">கண்டறியப்பட்ட பரிவர்த்தனைகள்</string>

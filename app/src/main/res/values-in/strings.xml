@@ -2020,6 +2020,14 @@ privat dari sifat</string>
     <string name="label_history_locked">RIWAYAT TERKUNCI</string>
 
     <string name="msg_no_recurring_items">Belum ada item berulang.</string>
+    <string name="title_recurring_archive">Arsip</string>
+    <string name="format_recurring_archive_count">%1$d diarsipkan</string>
+    <string name="label_recurring_unarchive">Batalkan arsip</string>
+    <string name="label_recurring_archive_completed">Selesai</string>
+    <string name="label_recurring_archive_turned_off">Dimatikan</string>
+    <string name="msg_no_archived_recurring">Belum ada yang diarsipkan. Aturan berulang yang dimatikan dan selesai akan muncul di sini.</string>
+    <string name="title_recurring_archive_completed">Sudah selesai</string>
+    <string name="msg_recurring_archive_completed">Aturan berulang ini sudah selesai, jadi tidak ada lagi yang perlu dijalankan. Membatalkan arsipnya tidak akan memulainya lagi, jadi aturan ini tetap di Arsip.</string>
 
     <string name="label_tab_budgets">Anggaran</string>
 

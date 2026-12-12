@@ -941,6 +941,14 @@
     <string name="msg_no_category_budget_data">ഈ മാസത്തെ വിഭാഗം ബജറ്റ് വിവരങ്ങൾ ഇതുവരെ ലഭ്യമല്ല.</string>
     <string name="label_history_locked">ചരിത്രം ലോക്ക് ചെയ്തു</string>
     <string name="msg_no_recurring_items">ഇതുവരെ ആവർത്തിച്ചുള്ള ഇനങ്ങൾ ചേർത്തിട്ടില്ല.</string>
+    <string name="title_recurring_archive">ആർക്കൈവ്</string>
+    <string name="format_recurring_archive_count">%1$d ആർക്കൈവ് ചെയ്തു</string>
+    <string name="label_recurring_unarchive">ആർക്കൈവിൽ നിന്ന് നീക്കം ചെയ്യുക</string>
+    <string name="label_recurring_archive_completed">പൂർത്തിയായി</string>
+    <string name="label_recurring_archive_turned_off">ഓഫാക്കി</string>
+    <string name="msg_no_archived_recurring">ഇതുവരെ ഒന്നും ആർക്കൈവ് ചെയ്തിട്ടില്ല. ഓഫാക്കിയതും പൂർത്തിയായതുമായ ആവർത്തിക്കുന്ന നിയമങ്ങൾ ഇവിടെ കാണാം.</string>
+    <string name="title_recurring_archive_completed">ഇതിനകം പൂർത്തിയായി</string>
+    <string name="msg_recurring_archive_completed">ഈ ആവർത്തിക്കുന്ന നിയമം ഇതിനകം പൂർത്തിയായതിനാൽ പ്രവർത്തിപ്പിക്കാൻ ഒന്നും ബാക്കിയില്ല. ഇത് ആർക്കൈവിൽ നിന്ന് നീക്കിയാലും വീണ്ടും തുടങ്ങില്ല, അതിനാൽ ഇത് ആർക്കൈവിൽ തന്നെ തുടരും.</string>
     <string name="label_tab_budgets">ബജറ്റുകൾ</string>
     <string name="label_tab_recurring">ആവർത്തിച്ചുള്ളവ</string>
     <string name="label_sms_inbox_title">കണ്ടെത്തിയ ഇടപാടുകൾ</string>

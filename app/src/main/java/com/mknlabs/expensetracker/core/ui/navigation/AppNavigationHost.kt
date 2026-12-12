@@ -39,6 +39,7 @@ import com.mknlabs.expensetracker.ai.cloud.AiParsedReviewItem
 import com.mknlabs.expensetracker.feature.transactions.ui.AddTransactionScreen
 import com.mknlabs.expensetracker.feature.analytics.ui.AnalyticsScreen
 import com.mknlabs.expensetracker.feature.budget.ui.BudgetAndRecurringScreen
+import com.mknlabs.expensetracker.feature.budget.ui.RecurringArchiveScreen
 import com.mknlabs.expensetracker.feature.settings.ui.AddCategoryScreen
 import com.mknlabs.expensetracker.feature.calendar.ui.CalendarScreen
 import com.mknlabs.expensetracker.feature.settings.ui.CategoryManagementScreen
@@ -300,12 +301,16 @@ fun AppNavigationHost(
                         onBackClick = {
                             onBottomBarVisibilityChange(false)
                             onRouteChange(AppRoute.Home)
-                        }
+                        },
                     )
                 }
 
                 AppRoute.Budget -> {
                     BudgetAndRecurringScreen(
+                        onArchiveClick = {
+                            onBottomBarVisibilityChange(false)
+                            onRouteChange(AppRoute.RecurringArchive)
+                        },
                         isAdsEnabled = isAdsEnabled,
                         isProUser = isProUser,
                         currencyId = selectedCurrencyId,
@@ -334,6 +339,22 @@ fun AppNavigationHost(
                             onBottomBarVisibilityChange(false)
                             onRouteChange(AppRoute.Home)
                         }
+                    )
+                }
+
+                AppRoute.RecurringArchive -> {
+                    RecurringArchiveScreen(
+                        onBackClick = {
+                            onBottomBarVisibilityChange(false)
+                            onRouteChange(AppRoute.Budget)
+                        },
+                        onUnarchive = { id -> onRecurringEnabledChange(id, true) },
+                        currencyId = selectedCurrencyId,
+                        transactions = transactions,
+                        categories = categories.filter { !it.isDeleted },
+                        amountFormatPreferences = amountFormatPreferences,
+                        recurringRules = recurringRules,
+                        monthStartDay = appSettings.monthStartDay
                     )
                 }
 

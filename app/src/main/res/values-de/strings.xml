@@ -2022,6 +2022,14 @@ privat von Haus aus</string>
     <string name="label_history_locked">VERLAUF GESPERRT</string>
 
     <string name="msg_no_recurring_items">Noch keine wiederkehrenden Einträge.</string>
+    <string name="title_recurring_archive">Archiv</string>
+    <string name="format_recurring_archive_count">%1$d archiviert</string>
+    <string name="label_recurring_unarchive">Archivierung aufheben</string>
+    <string name="label_recurring_archive_completed">Abgeschlossen</string>
+    <string name="label_recurring_archive_turned_off">Deaktiviert</string>
+    <string name="msg_no_archived_recurring">Noch nichts archiviert. Deaktivierte und abgeschlossene wiederkehrende Regeln erscheinen hier.</string>
+    <string name="title_recurring_archive_completed">Bereits abgeschlossen</string>
+    <string name="msg_recurring_archive_completed">Diese wiederkehrende Regel ist bereits abgeschlossen, es läuft also nichts mehr. Das Aufheben der Archivierung würde sie nicht neu starten, daher bleibt sie im Archiv.</string>
 
     <string name="label_tab_budgets">Budgets</string>
 

@@ -8,6 +8,7 @@ import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.state.updateAppWidgetState
 import androidx.glance.state.PreferencesGlanceStateDefinition
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -27,6 +28,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -83,6 +85,9 @@ class DonutWidgetConfigureActivity : AppCompatActivity() {
             return
         }
 
+        // Android 15+ draws every target-35+ window edge-to-edge by default, so the
+        // card has to stay clear of the system bars explicitly.
+        enableEdgeToEdge()
         setFinishOnTouchOutside(true)
         setContent {
             ExpenseTrackerTheme {
@@ -97,6 +102,7 @@ class DonutWidgetConfigureActivity : AppCompatActivity() {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
+                        .safeDrawingPadding()
                         .clickable(
                             indication = null,
                             interactionSource = remember { MutableInteractionSource() }

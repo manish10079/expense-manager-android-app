@@ -11,6 +11,7 @@ import android.speech.SpeechRecognizer
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -37,6 +38,9 @@ class WidgetOverlayActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Android 15+ draws every target-35+ window edge-to-edge by default. The
+        // ModalBottomSheet below consumes the bar insets itself.
+        enableEdgeToEdge()
         val mode = intent.getStringExtra(EXTRA_OVERLAY_UI_MODE) ?: OverlayUiMode.TEXT
         setContent {
             ExpenseTrackerTheme {

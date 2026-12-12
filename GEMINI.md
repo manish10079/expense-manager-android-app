@@ -80,6 +80,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
   - **Feature Layer Layout (`ui/`, `domain/`, `data/`):** Inside a feature, group code by technical layer — `ui/` for screens, ViewModels and UI state models, `domain/` for feature-specific business rules and use cases, and `data/` for repositories and data sources the feature itself owns. Apply these sub-packages only where the feature genuinely owns that logic; a feature with no feature-specific business rules or data access needs only `ui/`.
   - **Shared Code Stays Shared:** Do NOT duplicate a shared repository, model or utility into a feature to satisfy the layout, and do NOT move a shared repository into a single feature. Shared repositories, models and helpers belong in the top-level `data/`, `domain/`, `models/` and `utils/` packages or in `core/`, even when only one feature currently consumes them.
   - **Forbidden Package Paths:** The legacy layer-first root package `com.mknlabs.expensetracker.ui` is retired. No file may declare a package under it — in particular `ui/screens/` and `ui/viewmodels/` must never be recreated, and no root-level `screens/` or `viewmodels/` package may be introduced. Shared UI belongs in `core/ui/`; feature UI belongs in `feature/<name>/ui/`.
+  - **Recurring Archive:** turned-off and completed recurring rules live on a dedicated `RecurringArchiveScreen` (no tab switcher, no bottom bar), opened from the Archive card at the top of the Recurring list. Archive is a derived view only — `RecurringTransactionRule.isArchived` is true when the rule is disabled, its installment plan is `COMPLETED`, or `remainingCount <= 0`. Never add a DB column or migration for it.
   - **Convention, Not a Mandate:** This layout is this project's chosen convention for maintainability. Google's app architecture guidance recommends a data layer and a UI layer for the app, with the domain layer optional; it does not require a data layer inside every feature. Never restructure correctly-shared layer code on the grounds that a global standard mandates per-feature data layers.
 - **Dependency Injection:** Hilt (Dagger) is mandatory for all dependency management.
 - **UI Framework:** Jetpack Compose with Material Design 3.
@@ -113,7 +114,7 @@ com.mknlabs.expensetracker/
 │   │   └── ui/                         # CalendarScreen, CalendarViewModel
 │   ├── budget/                         # Budgets & Recurring Expenses feature
 │   │   └── ui/                         # BudgetAndRecurringScreen (orchestrator),
-│   │                                   # BudgetAndRecurringViewModel, BudgetCards, editors, pickers, copy-month, EMI ledger
+│   │                                   # BudgetAndRecurringViewModel, BudgetCards, editors, pickers, copy-month, EMI ledger, RecurringArchiveScreen
 │   ├── goals/                          # Savings Goals feature
 │   │   └── ui/                         # GoalsScreen, GoalsViewModel
 │   ├── smsinbox/                       # SMS Detection Inbox feature (Reference implementation)

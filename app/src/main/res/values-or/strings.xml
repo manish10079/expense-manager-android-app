@@ -229,6 +229,14 @@
     <string name="label_weekly">ସାପ୍ତାହିକ</string>
 
     <string name="label_recurring">ପୁନରାବୃତ୍ତ</string>
+    <string name="title_recurring_archive">ଆର୍କାଇଭ୍</string>
+    <string name="format_recurring_archive_count">%1$d ଆର୍କାଇଭ୍</string>
+    <string name="label_recurring_unarchive">ଆର୍କାଇଭ୍‌ରୁ ବାହାର କରନ୍ତୁ</string>
+    <string name="label_recurring_archive_completed">ସମ୍ପୂର୍ଣ୍ଣ</string>
+    <string name="label_recurring_archive_turned_off">ବନ୍ଦ ହୋଇଛି</string>
+    <string name="msg_no_archived_recurring">ଏପର୍ଯ୍ୟନ୍ତ କିଛି ଆର୍କାଇଭ୍ ହୋଇନାହିଁ। ବନ୍ଦ ହୋଇଥିବା ଏବଂ ସମ୍ପୂର୍ଣ୍ଣ ପୁନରାବୃତ୍ତି ନିୟମ ଏଠାରେ ଦେଖାଯିବ।</string>
+    <string name="title_recurring_archive_completed">ପୂର୍ବରୁ ସମ୍ପୂର୍ଣ୍ଣ</string>
+    <string name="msg_recurring_archive_completed">ଏହି ପୁନରାବୃତ୍ତି ନିୟମ ପୂର୍ବରୁ ସମ୍ପୂର୍ଣ୍ଣ, ତେଣୁ ଚଲାଇବାକୁ କିଛି ବାକି ନାହିଁ। ଏହାକୁ ଆର୍କାଇଭ୍‌ରୁ ବାହାର କଲେ ପୁଣି ଆରମ୍ଭ ହେବ ନାହିଁ, ତେଣୁ ଏହା ଆର୍କାଇଭ୍‌ରେ ରହିବ।</string>
 
     <string name="label_save_note">ନୋଟ ସେଭ କର</string>
 

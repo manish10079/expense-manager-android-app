@@ -953,6 +953,14 @@
     <string name="msg_no_category_budget_data">આ મહિના માટે હજી કોઈ શ્રેણી બજેટ ડેટા ઉપલબ્ધ નથી.</string>
     <string name="label_history_locked">ઇતિહાસ લોક</string>
     <string name="msg_no_recurring_items">હજી કોઈ પુનરાવર્તિત આઇટમ ઉમેરી નથી.</string>
+    <string name="title_recurring_archive">આર્કાઇવ</string>
+    <string name="format_recurring_archive_count">%1$d આર્કાઇવ કર્યું</string>
+    <string name="label_recurring_unarchive">આર્કાઇવમાંથી બહાર કાઢો</string>
+    <string name="label_recurring_archive_completed">પૂર્ણ</string>
+    <string name="label_recurring_archive_turned_off">બંધ કર્યું છે</string>
+    <string name="msg_no_archived_recurring">હજી કંઈ આર્કાઇવ થયું નથી. બંધ કરેલા અને પૂર્ણ પુનરાવર્તિત નિયમો અહીં દેખાશે.</string>
+    <string name="title_recurring_archive_completed">પહેલેથી પૂર્ણ</string>
+    <string name="msg_recurring_archive_completed">આ પુનરાવર્તિત નિયમ પહેલેથી પૂર્ણ છે, તેથી ચલાવવા માટે કંઈ બાકી નથી. તેને આર્કાઇવમાંથી બહાર કાઢવાથી તે ફરી શરૂ થશે નહીં, તેથી તે આર્કાઇવમાં જ રહેશે.</string>
     <string name="label_tab_budgets">બજેટ</string>
     <string name="label_tab_recurring">પુનરાવર્તિત</string>
     <string name="label_tab_count_short">%1$d</string>

@@ -1925,6 +1925,14 @@
     <string name="label_history_locked">HISTORY LOCKED</string>
 
     <string name="msg_no_recurring_items">No recurring items added yet.</string>
+    <string name="title_recurring_archive">Archive</string>
+    <string name="format_recurring_archive_count">%1$d archived</string>
+    <string name="label_recurring_unarchive">Unarchive</string>
+    <string name="label_recurring_archive_completed">Completed</string>
+    <string name="label_recurring_archive_turned_off">Turned off</string>
+    <string name="msg_no_archived_recurring">Nothing is archived yet. Turned-off and completed recurring rules will appear here.</string>
+    <string name="title_recurring_archive_completed">Already completed</string>
+    <string name="msg_recurring_archive_completed">This recurring rule is already completed, so there is nothing left to run. Unarchiving it would not restart it, so it stays in Archive.</string>
 
     <string name="label_tab_budgets">Budgets</string>
 

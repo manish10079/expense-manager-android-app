@@ -931,6 +931,14 @@
     <string name="msg_no_category_budget_data">এই মাসের জন্য এখনও কোনো ক্যাটাগরির বাজেট তথ্য নেই।</string>
     <string name="label_history_locked">ইতিহাস লক করা</string>
     <string name="msg_no_recurring_items">এখনও কোনো পুনরাবৃত্ত আইটেম যোগ করা হয়নি।</string>
+    <string name="title_recurring_archive">আর্কাইভ</string>
+    <string name="format_recurring_archive_count">%1$d আর্কাইভ করা</string>
+    <string name="label_recurring_unarchive">আনআর্কাইভ</string>
+    <string name="label_recurring_archive_completed">সম্পন্ন</string>
+    <string name="label_recurring_archive_turned_off">বন্ধ করা</string>
+    <string name="msg_no_archived_recurring">এখনো কিছু আর্কাইভ করা হয়নি। বন্ধ করা এবং সম্পন্ন পুনরাবৃত্ত নিয়ম এখানে দেখা যাবে।</string>
+    <string name="title_recurring_archive_completed">ইতিমধ্যে সম্পন্ন</string>
+    <string name="msg_recurring_archive_completed">এই পুনরাবৃত্ত নিয়ম ইতিমধ্যে সম্পন্ন, তাই চালানোর মতো কিছু বাকি নেই। এটিকে আনআর্কাইভ করলে পুনরায় শুরু হবে না, তাই এটি আর্কাইভেই থাকবে।</string>
     <string name="label_tab_budgets">বাজেট</string>
     <string name="label_tab_recurring">পুনরাবৃত্ত</string>
     <string name="label_sms_inbox_title">শনাক্ত লেনদেন</string>

@@ -923,6 +923,14 @@
     <string name="msg_no_category_budget_data">এই মাহৰ বাবে এতিয়ালৈকে শ্ৰেণী বাজেটৰ তথ্য নাই।</string>
     <string name="label_history_locked">ইতিহাস লক হৈ আছে</string>
     <string name="msg_no_recurring_items">এতিয়ালৈকে কোনো পুনৰাবৃত্তি বস্তু যোগ কৰা নাই।</string>
+    <string name="title_recurring_archive">আৰ্কাইভ</string>
+    <string name="format_recurring_archive_count">%1$d আৰ্কাইভ কৰা</string>
+    <string name="label_recurring_unarchive">আৰ্কাইভ মুক্ত কৰক</string>
+    <string name="label_recurring_archive_completed">সম্পূৰ্ণ</string>
+    <string name="label_recurring_archive_turned_off">বন্ধ কৰা হৈছে</string>
+    <string name="msg_no_archived_recurring">এতিয়ালৈকে একো আৰ্কাইভ হোৱা নাই। বন্ধ কৰা আৰু সম্পূৰ্ণ পুনৰাবৃত্ত নিয়ম ইয়াত দেখা যাব।</string>
+    <string name="title_recurring_archive_completed">ইতিমধ্যে সম্পূৰ্ণ</string>
+    <string name="msg_recurring_archive_completed">এই পুনৰাবৃত্ত নিয়ম ইতিমধ্যে সম্পূৰ্ণ, গতিকে চলাবলৈ একো বাকী নাই। ইয়াক আৰ্কাইভ মুক্ত কৰিলে পুনৰ আৰম্ভ নহয়, গতিকে ই আৰ্কাইভতেই থাকিব।</string>
     <string name="label_tab_budgets">বাজেট</string>
     <string name="label_tab_recurring">পুনৰাবৃত্তি</string>
     <string name="label_sms_inbox_title">চিনাক্ত কৰা লেনদেন</string>

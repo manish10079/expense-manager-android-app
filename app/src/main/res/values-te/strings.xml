@@ -1532,6 +1532,14 @@
     <string name="label_net_balance">నికర బ్యాలెన్స్</string>
     <string name="label_history_locked">చరిత్ర లాక్ చేయబడింది</string>
     <string name="msg_no_recurring_items">ఇంకా పునరావృత అంశాలు జోడించలేదు.</string>
+    <string name="title_recurring_archive">ఆర్కైవ్</string>
+    <string name="format_recurring_archive_count">%1$d ఆర్కైవ్ చేయబడింది</string>
+    <string name="label_recurring_unarchive">ఆర్కైవ్ నుండి తీసివేయండి</string>
+    <string name="label_recurring_archive_completed">పూర్తయింది</string>
+    <string name="label_recurring_archive_turned_off">ఆఫ్ చేయబడింది</string>
+    <string name="msg_no_archived_recurring">ఇంకా ఏదీ ఆర్కైవ్ చేయలేదు. ఆఫ్ చేసిన మరియు పూర్తయిన పునరావృత నియమాలు ఇక్కడ కనిపిస్తాయి.</string>
+    <string name="title_recurring_archive_completed">ఇప్పటికే పూర్తయింది</string>
+    <string name="msg_recurring_archive_completed">ఈ పునరావృత నియమం ఇప్పటికే పూర్తయింది, కాబట్టి నడపడానికి ఏమీ మిగలలేదు. దీన్ని ఆర్కైవ్ నుండి తీసివేసినా మళ్లీ ప్రారంభం కాదు, కాబట్టి ఇది ఆర్కైవ్‌లోనే ఉంటుంది.</string>
     <string name="label_tab_budgets">బడ్జెట్‌లు</string>
     <string name="label_tab_recurring">పునరావృతం</string>
     <string name="label_tab_count_short">%1$d</string>

@@ -953,6 +953,14 @@
     <string name="msg_no_category_budget_data">ਇਸ ਮਹੀਨੇ ਲਈ ਹਾਲੇ ਕੋਈ ਸ਼੍ਰੇਣੀ ਬਜਟ ਡੇਟਾ ਨਹੀਂ।</string>
     <string name="label_history_locked">ਇਤਿਹਾਸ ਲਾਕ ਹੈ</string>
     <string name="msg_no_recurring_items">ਹਾਲੇ ਕੋਈ ਆਵਰਤੀ ਆਈਟਮ ਸ਼ਾਮਲ ਨਹੀਂ।</string>
+    <string name="title_recurring_archive">ਆਰਕਾਈਵ</string>
+    <string name="format_recurring_archive_count">%1$d ਆਰਕਾਈਵ ਕੀਤਾ</string>
+    <string name="label_recurring_unarchive">ਆਰਕਾਈਵ ਤੋਂ ਹਟਾਓ</string>
+    <string name="label_recurring_archive_completed">ਪੂਰਾ</string>
+    <string name="label_recurring_archive_turned_off">ਬੰਦ ਕੀਤਾ</string>
+    <string name="msg_no_archived_recurring">ਅਜੇ ਕੁਝ ਵੀ ਆਰਕਾਈਵ ਨਹੀਂ ਹੈ। ਬੰਦ ਕੀਤੇ ਅਤੇ ਪੂਰੇ ਆਵਰਤੀ ਨਿਯਮ ਇੱਥੇ ਦਿਖਾਈ ਦੇਣਗੇ।</string>
+    <string name="title_recurring_archive_completed">ਪਹਿਲਾਂ ਹੀ ਪੂਰਾ</string>
+    <string name="msg_recurring_archive_completed">ਇਹ ਆਵਰਤੀ ਨਿਯਮ ਪਹਿਲਾਂ ਹੀ ਪੂਰਾ ਹੈ, ਇਸ ਲਈ ਚਲਾਉਣ ਲਈ ਕੁਝ ਬਾਕੀ ਨਹੀਂ ਹੈ। ਇਸ ਨੂੰ ਆਰਕਾਈਵ ਤੋਂ ਹਟਾਉਣ ਨਾਲ ਇਹ ਮੁੜ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਵੇਗਾ, ਇਸ ਲਈ ਇਹ ਆਰਕਾਈਵ ਵਿੱਚ ਹੀ ਰਹੇਗਾ।</string>
     <string name="label_tab_budgets">ਬਜਟ</string>
     <string name="label_tab_recurring">ਆਵਰਤੀ</string>
     <string name="label_tab_count_short">%1$d</string>

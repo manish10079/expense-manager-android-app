@@ -1563,6 +1563,14 @@
     <string name="label_history_locked">हिस्ट्री लॉक है</string>
 
     <string name="msg_no_recurring_items">अभी कोई बार-बार होने वाला खर्च नहीं जोड़ा गया।</string>
+    <string name="title_recurring_archive">आर्काइव</string>
+    <string name="format_recurring_archive_count">%1$d आर्काइव किया</string>
+    <string name="label_recurring_unarchive">आर्काइव से निकालें</string>
+    <string name="label_recurring_archive_completed">पूरा</string>
+    <string name="label_recurring_archive_turned_off">बंद किया</string>
+    <string name="msg_no_archived_recurring">अभी कुछ भी आर्काइव नहीं है। बंद किए गए और पूरे बार-बार नियम यहाँ दिखेंगे।</string>
+    <string name="title_recurring_archive_completed">पहले से पूरा</string>
+    <string name="msg_recurring_archive_completed">यह बार-बार नियम पहले से पूरा है, इसलिए चलाने के लिए कुछ बचा नहीं है। इसे आर्काइव से निकालने पर यह फिर शुरू नहीं होगा, इसलिए यह आर्काइव में ही रहेगा।</string>
 
     <string name="label_tab_budgets">बजट</string>
 

@@ -969,6 +969,14 @@
     <string name="msg_no_category_budget_data">ಈ ತಿಂಗಳಿಗೆ ಇನ್ನೂ ವರ್ಗ ಬಜೆಟ್ ಮಾಹಿತಿ ಇಲ್ಲ.</string>
     <string name="label_history_locked">ಇತಿಹಾಸ ಲಾಕ್ ಆಗಿದೆ</string>
     <string name="msg_no_recurring_items">ಇನ್ನೂ ಪುನರಾವರ್ತಿತ ಐಟಂ ಸೇರಿಸಿಲ್ಲ.</string>
+    <string name="title_recurring_archive">ಆರ್ಕೈವ್</string>
+    <string name="format_recurring_archive_count">%1$d ಆರ್ಕೈವ್ ಮಾಡಲಾಗಿದೆ</string>
+    <string name="label_recurring_unarchive">ಆರ್ಕೈವ್‌ನಿಂದ ತೆಗೆಯಿರಿ</string>
+    <string name="label_recurring_archive_completed">ಪೂರ್ಣಗೊಂಡಿದೆ</string>
+    <string name="label_recurring_archive_turned_off">ಆಫ್ ಮಾಡಲಾಗಿದೆ</string>
+    <string name="msg_no_archived_recurring">ಇನ್ನೂ ಏನೂ ಆರ್ಕೈವ್ ಆಗಿಲ್ಲ. ಆಫ್ ಮಾಡಿದ ಮತ್ತು ಪೂರ್ಣಗೊಂಡ ಪುನರಾವರ್ತಿತ ನಿಯಮಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.</string>
+    <string name="title_recurring_archive_completed">ಈಗಾಗಲೇ ಪೂರ್ಣಗೊಂಡಿದೆ</string>
+    <string name="msg_recurring_archive_completed">ಈ ಪುನರಾವರ್ತಿತ ನಿಯಮವು ಈಗಾಗಲೇ ಪೂರ್ಣಗೊಂಡಿದೆ, ಆದ್ದರಿಂದ ಚಲಾಯಿಸಲು ಏನೂ ಉಳಿದಿಲ್ಲ. ಇದನ್ನು ಆರ್ಕೈವ್‌ನಿಂದ ತೆಗೆಯುವುದರಿಂದ ಮತ್ತೆ ಪ್ರಾರಂಭವಾಗುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಇದು ಆರ್ಕೈವ್‌ನಲ್ಲಿಯೇ ಇರುತ್ತದೆ.</string>
     <string name="label_tab_budgets">ಬಜೆಟ್‌ಗಳು</string>
     <string name="label_tab_recurring">ಪುನರಾವರ್ತಿತ</string>
     <string name="label_sms_inbox_title">ಕಂಡುಬಂದ ವಹಿವಾಟುಗಳು</string>

@@ -931,6 +931,14 @@
     <string name="msg_no_category_budget_data">या महिन्यासाठी अजून कोणत्याही श्रेणीची बजेट माहिती नाही.</string>
     <string name="label_history_locked">इतिहास लॉक आहे</string>
     <string name="msg_no_recurring_items">अजून कोणतेही नियमित घटक जोडले नाहीत.</string>
+    <string name="title_recurring_archive">आर्काइव</string>
+    <string name="format_recurring_archive_count">%1$d आर्काइव केले</string>
+    <string name="label_recurring_unarchive">आर्काइवमधून काढा</string>
+    <string name="label_recurring_archive_completed">पूर्ण</string>
+    <string name="label_recurring_archive_turned_off">बंद केले</string>
+    <string name="msg_no_archived_recurring">अजून काहीही आर्काइव केले नाही. बंद केलेले आणि पूर्ण आवर्ती नियम येथे दिसतील.</string>
+    <string name="title_recurring_archive_completed">आधीच पूर्ण</string>
+    <string name="msg_recurring_archive_completed">हा आवर्ती नियम आधीच पूर्ण आहे, त्यामुळे चालवण्यासाठी काही शिल्लक नाही. तो आर्काइवमधून काढल्याने तो पुन्हा सुरू होणार नाही, म्हणून तो आर्काइवमध्ये राहील.</string>
     <string name="label_tab_budgets">बजेट</string>
     <string name="label_tab_recurring">नियमित</string>
     <string name="label_sms_inbox_title">ओळखलेले व्यवहार</string>

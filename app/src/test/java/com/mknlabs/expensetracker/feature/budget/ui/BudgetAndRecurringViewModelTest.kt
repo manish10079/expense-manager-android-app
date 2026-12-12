@@ -292,7 +292,7 @@ class BudgetAndRecurringViewModelTest {
             monthStartDay = 1
         )
 
-        val card = viewModel.uiState.value.recurringExpenses.single()
+        val card = viewModel.uiState.value.archivedRecurringExpenses.single()
 
         assertEquals(
             "a fully settled plan must not advertise a next due date",
@@ -338,6 +338,76 @@ class BudgetAndRecurringViewModelTest {
             created,
             card.firstDueAt
         )
+    }
+
+    @Test
+    fun `turned off and completed rules go to archive, active rules stay`() = runTest {
+        val now = System.currentTimeMillis()
+        val active = RecurringTransactionRule(
+            id = "active-1", transactionId = "tx-active", frequency = RecurringFrequency.Monthly,
+            repeatCount = 6, isEnabled = true, remainingCount = 4,
+            anchorAt = now - 30L * DAY_MILLIS, nextRunAt = now + 5L * DAY_MILLIS
+        )
+        val turnedOff = active.copy(id = "off-1", transactionId = "tx-off", isEnabled = false)
+        val completedRegular = active.copy(
+            id = "done-1", transactionId = "tx-done", remainingCount = 0
+        )
+        val completedEmi = active.copy(
+            id = "emi-1", transactionId = "tx-emi", recurringType = RecurringType.INSTALLMENT,
+            installmentStatus = InstallmentStatus.COMPLETED, remainingCount = 0,
+            installmentTotalMinor = 30_000L, installmentAmountMinor = 10_000L, installmentTotalCount = 3
+        )
+        val tx = { id: String, note: String ->
+            templateTransaction().copy(id = id, note = note)
+        }
+        viewModel.updateInputs(
+            transactions = listOf(tx("tx-active", "Active"), tx("tx-off", "Off"), tx("tx-done", "Done"), tx("tx-emi", "Emi")),
+            categories = listOf(category()),
+            currencyId = DEFAULT_CURRENCY_ID,
+            amountFormatPreferences = defaultAmountFormatPreferences,
+            recurringRules = listOf(active, turnedOff, completedRegular, completedEmi),
+            monthStartDay = 1
+        )
+        val state = viewModel.uiState.value
+        assertEquals(listOf("active-1"), state.recurringExpenses.map { it.id })
+        assertEquals(setOf("off-1", "done-1", "emi-1"), state.archivedRecurringExpenses.map { it.id }.toSet())
+        val byId = state.archivedRecurringExpenses.associateBy { it.id }
+        assertFalse(byId.getValue("off-1").isCompleted)
+        assertTrue(byId.getValue("done-1").isCompleted)
+        assertTrue(byId.getValue("emi-1").isCompleted)
+        assertTrue(state.archivedRecurringExpenses.all { it.isArchived })
+    }
+
+    @Test
+    fun `the settled-plan test rule is archived once its plan completes`() = runTest {
+        val now = System.currentTimeMillis()
+        val paidDue = now - 90L * DAY_MILLIS
+        val skippedDue = now - 60L * DAY_MILLIS
+        val rule = RecurringTransactionRule(
+            id = RULE_ID, transactionId = TEMPLATE_ID, frequency = RecurringFrequency.Monthly,
+            repeatCount = 2, isEnabled = false, remainingCount = 0,
+            anchorAt = paidDue, nextRunAt = skippedDue,
+            recurringType = RecurringType.INSTALLMENT,
+            installmentTotalMinor = 20_000L, installmentAmountMinor = 10_000L,
+            installmentTotalCount = 2, installmentStatus = InstallmentStatus.ACTIVE
+        )
+        fakeOccurrences.value = listOf(
+            occurrence("1", paidDue, InstallmentOccurrenceStatus.PAID, paidAt = paidDue),
+            occurrence("2", skippedDue, InstallmentOccurrenceStatus.SKIPPED)
+        )
+        viewModel.updateInputs(
+            transactions = listOf(templateTransaction()),
+            categories = listOf(category()),
+            currencyId = DEFAULT_CURRENCY_ID,
+            amountFormatPreferences = defaultAmountFormatPreferences,
+            recurringRules = listOf(rule),
+            monthStartDay = 1
+        )
+        val state = viewModel.uiState.value
+        assertTrue(state.recurringExpenses.isEmpty())
+        val archived = state.archivedRecurringExpenses.single()
+        assertEquals(InstallmentStatus.COMPLETED, archived.installmentPlanStatus)
+        assertTrue(archived.isCompleted)
     }
 
     private fun occurrence(
