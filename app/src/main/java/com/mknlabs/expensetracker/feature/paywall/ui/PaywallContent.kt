@@ -78,7 +78,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
@@ -524,10 +523,8 @@ private fun PaywallHero(dark: Boolean) {
         Spacer(Modifier.height(8.dp))
         Text(
             text = stringResource(R.string.label_upgrade_to_pro),
-            style = TextStyle(
-                fontSize = 26.sp,
-                fontWeight = FontWeight.ExtraBold,
-                fontFamily = FontFamily.SansSerif,
+            style = MaterialTheme.typography.headlineMedium.copy(
+                fontWeight = FontWeight.Bold,
                 // Mockup title gradient: slate-900 → violet-800 → indigo-900 in light,
                 // white → violet-100 → indigo-200 in dark.
                 brush = if (dark) {

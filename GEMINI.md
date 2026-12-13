@@ -160,6 +160,7 @@ com.mknlabs.expensetracker/
 - **Kotlin Conventions:** Use `val` for immutable variables, data classes for state models, and sealed types for results.
 - **Coroutines:** Use `viewModelScope` in ViewModels and `Dispatchers.IO` for database operations.
 - **Theme Awareness:** All UI components MUST be strictly theme-aware. Use `MaterialTheme.colorScheme` for all colors and `MaterialTheme.typography` for all text styles. Components must respond seamlessly to Light/Dark mode transitions.
+- **Single Font Source:** Every component MUST take its font from `MaterialTheme.typography`, which `resolveTypography()` builds from the user's `FontMode` (`APP` = Google Sans for display/headline/title/label and bundled Roboto for body, `SYSTEM` = device font, `CUSTOM` = imported file). Never set `fontFamily = FontFamily.Monospace`, `FontFamily.SansSerif`, `FontFamily.Serif` or a raw `fontFamily` on text, and never override a text style with a hard-coded `TextStyle(...)` font. To change weight, copy the theme style (`MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold)`) and keep the family. Google Sans ships only 400/500/700, so use Bold, not ExtraBold.
 - **Cloud Sync Naming:** All keys in Firestore documents MUST use `camelCase`. This includes Transactions, Profiles, and metadata. Standardizing on camelCase ensures that Firestore keys map 1:1 to Kotlin/Room property names, preventing issues during automated deserialization (`toObject()`).
 
 ### 5. Internationalization (i18n)

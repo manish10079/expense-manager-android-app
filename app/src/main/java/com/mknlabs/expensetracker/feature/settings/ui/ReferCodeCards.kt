@@ -63,7 +63,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import kotlinx.coroutines.launch
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -164,8 +163,7 @@ internal fun CodeCard(code: String, onCopy: () -> Unit, onShare: () -> Unit) {
             Text(
                 text = code.ifBlank { "••••••••" },
                 style = MaterialTheme.typography.headlineSmall,
-                fontFamily = FontFamily.Monospace,
-                fontWeight = FontWeight.ExtraBold,
+                fontWeight = FontWeight.Bold,
                 modifier = Modifier.weight(1f)
             )
             TextButton(
