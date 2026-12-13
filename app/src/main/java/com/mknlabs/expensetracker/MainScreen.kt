@@ -50,6 +50,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -101,6 +103,7 @@ import com.mknlabs.expensetracker.core.ui.navigation.AppRoute
 import com.mknlabs.expensetracker.core.ui.navigation.AppLockFlow
 import com.mknlabs.expensetracker.core.ui.navigation.rememberMainNavigationState
 import com.mknlabs.expensetracker.core.ui.navigation.routesKeepingTransactionsWarm
+import com.mknlabs.expensetracker.notifications.InAppNotificationBus
 import com.mknlabs.expensetracker.notifications.NotificationHelper
 import com.mknlabs.expensetracker.notifications.NotificationScheduler
 import com.mknlabs.expensetracker.sms.ParsedSms
@@ -177,6 +180,14 @@ fun MainScreen(
     }
     val lifecycleOwner = LocalLifecycleOwner.current
     val coroutineScope = rememberCoroutineScope()
+    val inAppSnackbarHostState = remember { SnackbarHostState() }
+    LaunchedEffect(Unit) {
+        InAppNotificationBus.events.collect { event ->
+            inAppSnackbarHostState.showSnackbar(
+                message = "${event.title}\n${event.message}"
+            )
+        }
+    }
     val monetizationViewModel: MonetizationViewModel = hiltViewModel()
     val isAdsEnabled by monetizationViewModel.isAdsEnabled.collectAsStateWithLifecycle()
     val isAdLoading by monetizationViewModel.isAdLoading.collectAsStateWithLifecycle()
@@ -1264,6 +1275,7 @@ fun MainScreen(
                         onPrepareForExternalActivity = { AppLockPreferences.setLockSuppressed(true) },
                         onQuickVoiceClick = { navigationState.updateShowVoiceInputSheet(true) }
                     )
+                    SnackbarHost(hostState = inAppSnackbarHostState)
                 }
             }
         }

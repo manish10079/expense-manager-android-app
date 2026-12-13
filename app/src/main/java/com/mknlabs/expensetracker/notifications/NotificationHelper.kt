@@ -377,19 +377,29 @@ object NotificationHelper {
             .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_ALL)
             .setDeleteIntent(dismissPendingIntent(context, notificationId, NotificationAnalytics.TYPE_BUDGET_ALERT))
 
-        with(NotificationManagerCompat.from(context)) {
-            try {
-                // Replacing a lower tier (e.g. the 75% warning when 90% is
-                // crossed) removes the stale one so the shade never holds two
-                // budget alerts for the same category.
+        if (InAppNotificationBus.isAppInForeground()) {
+            InAppNotificationBus.emit(
+                InAppNotificationBus.Event(
+                    title = context.getString(R.string.notification_title_budget_alert),
+                    message = message,
+                    type = NotificationAnalytics.TYPE_BUDGET_ALERT
+                )
+            )
+        } else {
+            with(NotificationManagerCompat.from(context)) {
+                try {
+                    // Replacing a lower tier (e.g. the 75% warning when 90% is
+                    // crossed) removes the stale one so the shade never holds two
+                    // budget alerts for the same category.
 
-                cancelLowerBudgetTiers(this, categoryId, tier)
-                notify(notificationId, builder.build())
-                NotificationAnalytics.logShown(context, NotificationAnalytics.TYPE_BUDGET_ALERT, notificationId)
-                // Keep the group summary's category list in sync with the newly
-                // posted/updated child.
-                refreshBudgetGroupSummary(context)
-            } catch (e: SecurityException) { }
+                    cancelLowerBudgetTiers(this, categoryId, tier)
+                    notify(notificationId, builder.build())
+                    NotificationAnalytics.logShown(context, NotificationAnalytics.TYPE_BUDGET_ALERT, notificationId)
+                    // Keep the group summary's category list in sync with the newly
+                    // posted/updated child.
+                    refreshBudgetGroupSummary(context)
+                } catch (e: SecurityException) { }
+            }
         }
     }
 
@@ -583,7 +593,17 @@ object NotificationHelper {
             .setAutoCancel(true)
             .setDeleteIntent(dismissPendingIntent(context, notificationId, NotificationAnalytics.TYPE_GENERIC))
 
-        postNotification(context, notificationId, builder, NotificationAnalytics.TYPE_GENERIC)
+        if (InAppNotificationBus.isAppInForeground()) {
+            InAppNotificationBus.emit(
+                InAppNotificationBus.Event(
+                    title = title,
+                    message = message,
+                    type = NotificationAnalytics.TYPE_GENERIC
+                )
+            )
+        } else {
+            postNotification(context, notificationId, builder, NotificationAnalytics.TYPE_GENERIC)
+        }
     }
 
     /**
@@ -622,7 +642,17 @@ object NotificationHelper {
             .setAutoCancel(true)
             .setDeleteIntent(dismissPendingIntent(context, NOTIFICATION_ID_LARGE_TRANSACTION, NotificationAnalytics.TYPE_LARGE_TRANSACTION))
 
-        postNotification(context, NOTIFICATION_ID_LARGE_TRANSACTION, builder, NotificationAnalytics.TYPE_LARGE_TRANSACTION)
+        if (InAppNotificationBus.isAppInForeground()) {
+            InAppNotificationBus.emit(
+                InAppNotificationBus.Event(
+                    title = context.getString(R.string.notification_title_large_transaction),
+                    message = message,
+                    type = NotificationAnalytics.TYPE_LARGE_TRANSACTION
+                )
+            )
+        } else {
+            postNotification(context, NOTIFICATION_ID_LARGE_TRANSACTION, builder, NotificationAnalytics.TYPE_LARGE_TRANSACTION)
+        }
     }
 
     /**
@@ -652,7 +682,17 @@ object NotificationHelper {
             .setAutoCancel(true)
             .setDeleteIntent(dismissPendingIntent(context, NOTIFICATION_ID_WEEKLY_SUMMARY, NotificationAnalytics.TYPE_WEEKLY_SUMMARY))
 
-        postNotification(context, NOTIFICATION_ID_WEEKLY_SUMMARY, builder, NotificationAnalytics.TYPE_WEEKLY_SUMMARY)
+        if (InAppNotificationBus.isAppInForeground()) {
+            InAppNotificationBus.emit(
+                InAppNotificationBus.Event(
+                    title = context.getString(R.string.notification_title_weekly_summary),
+                    message = message,
+                    type = NotificationAnalytics.TYPE_WEEKLY_SUMMARY
+                )
+            )
+        } else {
+            postNotification(context, NOTIFICATION_ID_WEEKLY_SUMMARY, builder, NotificationAnalytics.TYPE_WEEKLY_SUMMARY)
+        }
     }
 
     /**
@@ -698,14 +738,24 @@ object NotificationHelper {
             .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_ALL)
             .setDeleteIntent(dismissPendingIntent(context, notificationId, NotificationAnalytics.TYPE_GOAL_MILESTONE))
 
-        with(NotificationManagerCompat.from(context)) {
-            try {
-                notify(notificationId, builder.build())
-                NotificationAnalytics.logShown(context, NotificationAnalytics.TYPE_GOAL_MILESTONE, notificationId)
-                // Keep the group summary's goal list in sync with the newly
-                // posted/updated child.
-                refreshGoalMilestoneGroupSummary(context)
-            } catch (e: SecurityException) { }
+        if (InAppNotificationBus.isAppInForeground()) {
+            InAppNotificationBus.emit(
+                InAppNotificationBus.Event(
+                    title = title,
+                    message = message,
+                    type = NotificationAnalytics.TYPE_GOAL_MILESTONE
+                )
+            )
+        } else {
+            with(NotificationManagerCompat.from(context)) {
+                try {
+                    notify(notificationId, builder.build())
+                    NotificationAnalytics.logShown(context, NotificationAnalytics.TYPE_GOAL_MILESTONE, notificationId)
+                    // Keep the group summary's goal list in sync with the newly
+                    // posted/updated child.
+                    refreshGoalMilestoneGroupSummary(context)
+                } catch (e: SecurityException) { }
+            }
         }
     }
 
@@ -837,18 +887,28 @@ object NotificationHelper {
             .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_ALL)
             .setDeleteIntent(dismissPendingIntent(context, notificationId, NotificationAnalytics.TYPE_RECURRING_BILL))
 
-        with(NotificationManagerCompat.from(context)) {
-            try {
-                // A closer window replaces the earlier one for the same bill.
-                for (offset in 0 until windowOffset) {
-                    cancel(recurringBillIdFor(ruleId, offset))
-                }
-                notify(notificationId, builder.build())
-                NotificationAnalytics.logShown(context, NotificationAnalytics.TYPE_RECURRING_BILL, notificationId)
-                // Keep the group summary's bill list in sync with the newly
-                // posted/updated child.
-                refreshRecurringBillGroupSummary(context)
-            } catch (e: SecurityException) { }
+        if (InAppNotificationBus.isAppInForeground()) {
+            InAppNotificationBus.emit(
+                InAppNotificationBus.Event(
+                    title = context.getString(R.string.notification_title_upcoming_bill),
+                    message = message,
+                    type = NotificationAnalytics.TYPE_RECURRING_BILL
+                )
+            )
+        } else {
+            with(NotificationManagerCompat.from(context)) {
+                try {
+                    // A closer window replaces the earlier one for the same bill.
+                    for (offset in 0 until windowOffset) {
+                        cancel(recurringBillIdFor(ruleId, offset))
+                    }
+                    notify(notificationId, builder.build())
+                    NotificationAnalytics.logShown(context, NotificationAnalytics.TYPE_RECURRING_BILL, notificationId)
+                    // Keep the group summary's bill list in sync with the newly
+                    // posted/updated child.
+                    refreshRecurringBillGroupSummary(context)
+                } catch (e: SecurityException) { }
+            }
         }
     }
 
@@ -990,7 +1050,17 @@ object NotificationHelper {
             .setAutoCancel(true)
             .setDeleteIntent(dismissPendingIntent(context, NOTIFICATION_ID_AUTO_BACKUP_FAILED, NotificationAnalytics.TYPE_CLOUD_SECURITY))
 
-        postNotification(context, NOTIFICATION_ID_AUTO_BACKUP_FAILED, builder, NotificationAnalytics.TYPE_CLOUD_SECURITY)
+        if (InAppNotificationBus.isAppInForeground()) {
+            InAppNotificationBus.emit(
+                InAppNotificationBus.Event(
+                    title = context.getString(R.string.notification_title_auto_backup_failed),
+                    message = context.getString(R.string.notification_desc_auto_backup_failed),
+                    type = NotificationAnalytics.TYPE_CLOUD_SECURITY
+                )
+            )
+        } else {
+            postNotification(context, NOTIFICATION_ID_AUTO_BACKUP_FAILED, builder, NotificationAnalytics.TYPE_CLOUD_SECURITY)
+        }
     }
 
     fun showSyncInProgressNotification(context: Context) {
@@ -1052,7 +1122,17 @@ object NotificationHelper {
             .setAutoCancel(true)
             .setDeleteIntent(dismissPendingIntent(context, NOTIFICATION_ID_SYNC_FAILED, NotificationAnalytics.TYPE_CLOUD_SECURITY))
 
-        postNotification(context, NOTIFICATION_ID_SYNC_FAILED, builder, NotificationAnalytics.TYPE_CLOUD_SECURITY)
+        if (InAppNotificationBus.isAppInForeground()) {
+            InAppNotificationBus.emit(
+                InAppNotificationBus.Event(
+                    title = context.getString(R.string.notification_title_sync_failed),
+                    message = context.getString(R.string.notification_desc_sync_failed),
+                    type = NotificationAnalytics.TYPE_CLOUD_SECURITY
+                )
+            )
+        } else {
+            postNotification(context, NOTIFICATION_ID_SYNC_FAILED, builder, NotificationAnalytics.TYPE_CLOUD_SECURITY)
+        }
     }
 
     fun showSyncPendingNotification(context: Context) {
@@ -1118,7 +1198,17 @@ object NotificationHelper {
             .setAutoCancel(true)
             .setDeleteIntent(dismissPendingIntent(context, fcmType.notificationId, fcmType.analyticsType))
 
-        postNotification(context, fcmType.notificationId, builder, fcmType.analyticsType)
+        if (fcmType == FcmType.FinancialInsight && InAppNotificationBus.isAppInForeground()) {
+            InAppNotificationBus.emit(
+                InAppNotificationBus.Event(
+                    title = title ?: context.getString(R.string.app_name),
+                    message = body ?: "",
+                    type = NotificationAnalytics.TYPE_FINANCIAL_INSIGHT
+                )
+            )
+        } else {
+            postNotification(context, fcmType.notificationId, builder, fcmType.analyticsType)
+        }
     }
 
     /** Per-type routing for FCM pushes (channel, fixed ID, deep-link, analytics label, priority). */
