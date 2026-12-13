@@ -2,22 +2,22 @@
 <html lang="en" data-theme="dark">
 <head>
   <!-- ==========================================================
-     Expense Tracker: Budget & Spend — Official Landing Page
-     Extracted from Android app (com.mknlabs.expensetracker)
-     Version: 2.263.2 (292) | Brand: "Premium by Design, Private by Nature"
+     Expense Tracker: Budget & Spend — landing page
+     Real app: com.mknlabs.expensetracker
+     Every label, price and claim here comes from the app or the
+     Play Store listing. No invented metrics.
      ========================================================== -->
 
-  <!-- Meta -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Expense Tracker: Budget & Spend — Premium by Design, Private by Nature</title>
-  <meta name="description" content="A premium expense tracker built for the modern user who values financial clarity. Track expenses, set budgets, analyze spending, and sync across devices — all with a beautiful, private, offline-first experience.">
-  <meta name="keywords" content="expense tracker, budget planner, money manager, personal finance, spend tracker, budget app, financial tracking, expense manager, privacy first, offline first">
+  <title>Expense Tracker: Budget &amp; Spend — log a rupee in seconds</title>
+  <meta name="description" content="An offline-first expense tracker for Android. Type, speak, scan or share a bill from any UPI app. Set a budget and get warned at 75% and 90%, before the month ends.">
+  <meta name="keywords" content="expense tracker, budget planner, money manager, personal finance, spend tracker, budget app, offline expense tracker, privacy first, india expense app">
   <meta name="robots" content="index, follow">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Expense Tracker: Budget & Spend — Premium by Design, Private by Nature">
-  <meta property="og:description" content="Log expenses in seconds. Visualize trends. Sync across devices. Secure, private, and beautifully designed.">
+  <meta property="og:title" content="Expense Tracker: Budget &amp; Spend">
+  <meta property="og:description" content="Log a rupee in seconds. Get warned before the budget breaks. Offline first, private by default.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://expense-tracker-2ea00.web.app">
   <meta property="og:image" content="assets/images/feature-graphic.webp">
@@ -27,23 +27,19 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Expense Tracker: Budget & Spend">
-  <meta name="twitter:description" content="Premium by Design, Private by Nature. Track your finances with elegance.">
+  <meta name="twitter:title" content="Expense Tracker: Budget &amp; Spend">
+  <meta name="twitter:description" content="Log a rupee in seconds. Get warned before the budget breaks.">
   <meta name="twitter:image" content="assets/images/feature-graphic.webp">
 
-  <!-- Canonical -->
   <link rel="canonical" href="https://expense-tracker-2ea00.web.app">
 
-  <!-- Favicon (using real app icon) -->
   <link rel="icon" type="image/webp" href="assets/images/app-icon.webp">
   <link rel="apple-touch-icon" href="assets/images/app-icon.webp">
 
-  <!-- Stylesheets -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
 
-  <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -51,7 +47,7 @@
     "name": "Expense Tracker: Budget & Spend",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "Android",
-    "description": "A premium expense tracker for the modern user. Track expenses, set budgets, analyze spending with interactive charts, and sync across devices with complete privacy.",
+    "description": "An offline-first expense tracker for Android. Log expenses by keypad, text, voice or receipt scan, set category budgets, and get warned at 75% and 90% of a limit.",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -66,10 +62,9 @@
   }
   </script>
 
-  <!-- Preconnect + Font load for performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -78,27 +73,26 @@
      ========================================================== -->
   <nav class="nav" role="navigation" aria-label="Main navigation">
     <div class="nav-inner">
-      <a href="#" class="nav-logo" aria-label="Expense Tracker Home">
-        <img src="assets/images/app-icon.webp" alt="Expense Tracker logo" style="width: 32px; height: 32px; border-radius: 8px;">
+      <a href="#hero" class="nav-logo" aria-label="Expense Tracker home">
+        <img src="assets/images/app-icon.webp" alt="" width="28" height="28">
         <span>Expense Tracker</span>
       </a>
 
       <div class="nav-links" role="menubar">
-        <a href="#app-preview" class="nav-link" role="menuitem">Preview</a>
+        <a href="#app-preview" class="nav-link" role="menuitem">Screens</a>
         <a href="#features" class="nav-link" role="menuitem">Features</a>
-        <a href="#screenshots" class="nav-link" role="menuitem">Gallery</a>
         <a href="#premium" class="nav-link" role="menuitem">Pricing</a>
         <a href="#faq" class="nav-link" role="menuitem">FAQ</a>
         <a href="#manual" class="nav-link" role="menuitem">Manual</a>
       </div>
 
       <div class="nav-actions">
-        <button class="theme-toggle" aria-label="Toggle theme" type="button">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button class="theme-toggle" aria-label="Switch to light mode" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
           </svg>
         </button>
-        <a href="#cta" class="btn btn-primary btn-sm">Get Started</a>
+        <a href="https://play.google.com/store/apps/details?id=com.mknlabs.expensetracker" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Get the app</a>
         <button class="hamburger" aria-label="Toggle menu" aria-expanded="false" type="button">
           <span></span>
           <span></span>
@@ -108,718 +102,664 @@
     </div>
   </nav>
 
-  <!-- Feature graphic sits under the nav; the hero scrolls over it -->
-  <section class="promo-banner-section" aria-label="App showcase banner">
-    <div class="promo-banner-wrap">
-      <img src="assets/images/feature-graphic.webp"
-           alt="Expense Tracker: Budget & Spend — type, talk, or scan, plus share bills from any payment app"
-           width="1775"
-           height="886">
-    </div>
-  </section>
-  <div class="promo-banner-spacer" aria-hidden="true"></div>
-
   <!-- ==========================================================
-     HERO SECTION
+     HERO
      ========================================================== -->
-  <section class="hero" id="hero" aria-label="Hero">
-    <div class="hero-grid-bg"></div>
-    <div class="hero-glow parallax" data-speed="0.15"></div>
-    <div class="hero-glow-2 parallax" data-speed="0.1"></div>
-    <div class="hero-glow-spot"></div>
+  <section class="hero" id="hero" aria-label="Introduction">
+    <div class="hero-inner">
 
-    <!-- Floating elements -->
-    <div class="hero-float hero-float-1">
-      <span class="hero-float-dot"></span>
-      <span>↑ 12.4% this month</span>
-    </div>
-    <div class="hero-float hero-float-2">
-      <span class="hero-float-dot"></span>
-      <span>💰 ₹48,250 saved</span>
-    </div>
-    <div class="hero-float hero-float-3">
-      <span class="hero-float-dot"></span>
-      <span>🎯 Goal: 78% complete</span>
-    </div>
+      <div class="hero-text">
+        <p class="eyebrow">Expense Tracker &middot; Android</p>
 
-    <div class="hero-content">        <div class="hero-badge">
-        <span class="hero-badge-dot"></span>
-        <img src="assets/images/app-icon.webp" alt="" style="width: 18px; height: 18px; border-radius: 4px; vertical-align: middle;">
-        <span>Premium by Design, Private by Nature</span>
-      </div>
+        <h1 class="hero-title">Log a rupee in seconds.<br>Get warned before the budget breaks.</h1>
 
-      <h1 class="hero-title heading-xl">
-        Take Control of<br>
-        <span class="text-gradient">Your Financial Life</span>
-      </h1>
-
-      <p class="hero-subtitle">
-        A premium expense tracker designed for the modern user. Type, talk, or scan — or share a bill
-        or payment from any banking or UPI app. Visualize trends with stunning charts, set smart budgets, and sync
-        effortlessly across devices — all while keeping your data completely private.
-      </p>
-
-      <div class="hero-cta">
-        <a href="#cta" class="btn btn-primary btn-lg">Get Started Free</a>
-        <a href="#app-preview" class="btn btn-secondary btn-lg">See How It Works</a>
-      </div>
-
-      <div class="hero-stats">
-        <div class="hero-stat">
-          <div class="hero-stat-value">
-            <span class="counter-value" data-target="50000" data-suffix="+" data-duration="2500">0</span>
-          </div>
-          <div class="hero-stat-label">Active Users</div>
-        </div>
-        <div class="hero-stat-divider" aria-hidden="true"></div>
-        <div class="hero-stat">
-          <div class="hero-stat-value">
-            <span class="counter-value" data-target="4.8" data-suffix="" data-duration="2000">0</span>
-            <span style="color: var(--color-gold);">★</span>
-          </div>
-          <div class="hero-stat-label">App Rating</div>
-        </div>
-        <div class="hero-stat-divider" aria-hidden="true"></div>
-        <div class="hero-stat">
-          <div class="hero-stat-value">
-            ₹<span class="counter-value" data-target="10000000" data-suffix="+" data-duration="3000">0</span>
-          </div>
-          <div class="hero-stat-label">Transactions Tracked</div>
-        </div>
-        <div class="hero-stat-divider" aria-hidden="true"></div>
-        <div class="hero-stat">
-          <div class="hero-stat-value">
-            <span class="counter-value" data-target="99" data-suffix="%" data-duration="1500">0</span>
-          </div>
-          <div class="hero-stat-label">Offline First</div>
-        </div>
-      </div>
-      <p style="font-size:0.75rem; color: var(--color-text-secondary); opacity:0.6; margin-top: var(--space-md); text-align:center;">
-        Sample metrics — actual figures available on Google Play
-      </p>
-    </div>
-  </section>
-
-  <!-- ==========================================================
-     APP PREVIEW SECTION
-     ========================================================== -->
-  <section class="app-preview section" id="app-preview" aria-label="App Preview">
-    <div class="app-preview-inner section-inner">
-      <div class="app-preview-text">
-        <div class="section-badge">✨ Intuitive Dashboard</div>
-        <h2 class="heading-lg reveal">Your Finances at a<br><span class="text-gradient">Single Glance</span></h2>
-        <p class="body-lg reveal reveal-delay-1" style="margin-top: var(--space-lg);">
-          A beautifully crafted dashboard that shows you exactly what matters — your total balance, 
-          today's spending, recent transactions, and active savings goals. No clutter. No confusion.
+        <p class="hero-sub">
+          An offline-first expense tracker. Type it, say it, scan the bill, or share it
+          from any UPI app. Set a budget and the app warns you at 75% and 90% &mdash;
+          while you can still change what you spend.
         </p>
-        <p class="body-md reveal reveal-delay-2" style="margin-top: var(--space-md);">
-          Smart privacy mode automatically hides sensitive amounts after 10 seconds of inactivity, 
-          keeping your financial data safe even in public spaces.
-        </p>
-        <div class="reveal reveal-delay-3" style="margin-top: var(--space-lg);">
-          <a href="#features" class="btn btn-ghost" style="padding-left: 0;">
-            Explore all features →
+
+        <div class="hero-cta">
+          <a href="https://play.google.com/store/apps/details?id=com.mknlabs.expensetracker" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199l2.807 1.626a1 1 0 0 1 0 1.732l-2.807 1.626L15.206 12l2.492-2.492zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+            </svg>
+            Get it on Google Play
           </a>
+          <a href="#app-preview" class="btn btn-quiet btn-lg">See the screens</a>
         </div>
+
+        <p class="hero-note">Free plan &middot; No account needed &middot; Works offline</p>
       </div>
 
-      <div class="app-preview-visual">
-        <!-- Phone Mockup with Real Screenshots (no outer bezel — screenshots already have phone frame) -->
-        <div class="phone-mockup" role="img" aria-label="Expense Tracker app screenshots">
-          <div class="phone-screen">
-            <div class="phone-screen-carousel">
+      <div class="hero-visual">
+        <div class="phone" role="img" aria-label="Budgets screen: one limit per category, with the rail at 75 percent">
 
-              <div class="phone-screen-slide image-slide active">
-                <img src="assets/images/mockup-hero.webp"
-                     alt="Expense Tracker: Budget & Spend — log expenses in seconds"
-                     style="width: 100%; height: 100%; object-fit: contain;"
-                     loading="eager">
-              </div>
-              <div class="phone-screen-slide image-slide">
-                <img src="assets/images/mockup-logging.webp"
-                     alt="Log expenses in seconds — keypad, voice, or itemized split"
-                     style="width: 100%; height: 100%; object-fit: contain;"
-                     loading="lazy">
-              </div>
-              <div class="phone-screen-slide image-slide">
-                <img src="assets/images/mockup-budget.webp"
-                     alt="Master your monthly budget — category limits and savings goals"
-                     style="width: 100%; height: 100%; object-fit: contain;"
-                     loading="lazy">
-              </div>
-              <div class="phone-screen-slide image-slide">
-                <img src="assets/images/mockup-bills.webp"
-                     alt="Never miss a bill payment — recurring alerts and due dates"
-                     style="width: 100%; height: 100%; object-fit: contain;"
-                     loading="lazy">
-              </div>
-              <div class="phone-screen-slide image-slide">
-                <img src="assets/images/mockup-insights.webp"
-                     alt="Visual reports and deep insights — cash flow and category charts"
-                     style="width: 100%; height: 100%; object-fit: contain;"
-                     loading="lazy">
-              </div>
-              <div class="phone-screen-slide image-slide">
-                <img src="assets/images/mockup-sms.webp"
-                     alt="Smart SMS expense tracking — bank and UPI messages on-device"
-                     style="width: 100%; height: 100%; object-fit: contain;"
-                     loading="lazy">
+          <div class="app-bar">
+            <span class="app-title">Plans</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6h.09A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </div>
+
+          <div class="app-tabs">
+            <span class="app-tab active">Budgets</span>
+            <span class="app-tab">Recurring</span>
+            <span class="app-tab">Funds</span>
+          </div>
+
+          <div class="app-body">
+
+            <div class="app-summary">
+              <div class="sum-top">
+                <span>December</span>
+                <span class="num">₹16,000 / month</span>
               </div>
 
+              <div class="sum-pair">
+                <div>
+                  <span class="sum-key">Spent</span>
+                  <span class="num sum-value">₹8,400</span>
+                </div>
+                <div>
+                  <span class="sum-key">Remaining</span>
+                  <span class="num sum-value">₹7,600</span>
+                </div>
+              </div>
+
+              <div class="sum-rail-row">
+                <span class="num">52% used</span>
+                <span class="num">₹253/day</span>
+              </div>
+              <div class="rail"><span class="rail-fill" style="width:52%"></span></div>
             </div>
 
-            <div class="phone-screen-dots">
-              <button class="phone-screen-dot active" aria-label="App overview"></button>
-              <button class="phone-screen-dot" aria-label="Fast logging"></button>
-              <button class="phone-screen-dot" aria-label="Monthly budget"></button>
-              <button class="phone-screen-dot" aria-label="Bill reminders"></button>
-              <button class="phone-screen-dot" aria-label="Insights"></button>
-              <button class="phone-screen-dot" aria-label="Smart SMS"></button>
+            <div class="app-budget">
+              <div class="budget-top">
+                <span class="budget-name">Food &amp; Drinks</span>
+                <span class="pill pill-warn">Near Limit</span>
+              </div>
+              <div class="budget-meta">
+                <span class="budget-cap">Spent / limit</span>
+                <span class="num">₹6,000 / ₹8,000</span>
+              </div>
+              <div class="rail"><span class="rail-fill" style="width:75%"></span></div>
+              <div class="budget-foot">
+                <span class="num">₹2,000 (25%) left</span>
+              </div>
+            </div>
+
+            <div class="app-budget">
+              <div class="budget-top">
+                <span class="budget-name">Food &amp; Drinks (+2)</span>
+                <span class="pill">Safe</span>
+              </div>
+              <div class="budget-meta">
+                <span class="budget-cap">Spent / limit</span>
+                <span class="num">₹2,400 / ₹8,000</span>
+              </div>
+              <div class="rail"><span class="rail-fill" style="width:30%"></span></div>
+              <div class="budget-foot">
+                <span class="num">₹5,600 (70%) left</span>
+              </div>
+            </div>
+
+            <div class="app-add">Add Budget</div>
+
+            <div class="app-nav" aria-hidden="true">
+              <i data-lucide="house"></i>
+              <i data-lucide="chart-no-axes-column"></i>
+              <span class="app-fab">+</span>
+              <i data-lucide="receipt-text"></i>
+              <i data-lucide="calendar-days"></i>
             </div>
           </div>
         </div>
 
-        <!-- Floating cards around phone -->
-        <div class="floating-card floating-card-1">
-          <div class="fc-icon green">📈</div>
-          <div class="fc-text">
-            +24.8% savings<small>Compared to last month</small>
+        <aside class="alert-card" aria-label="Example budget alert">
+          <div class="alert-head">
+            <span class="alert-dot" aria-hidden="true"></span>
+            <span class="alert-app">Expense Tracker</span>
+            <span class="alert-time">now</span>
           </div>
-        </div>
-        <div class="floating-card floating-card-2">
-          <div class="fc-icon purple">🎯</div>
-          <div class="fc-text">
-            Goal Progress<small>78% towards vacation fund</small>
+          <p class="alert-title">Budget Alert!</p>
+          <p class="alert-body">You've reached your 75% limit for Food &amp; Drinks.</p>
+          <div class="alert-meta">
+            <span>Food &amp; Drinks</span>
+            <span class="num">₹6,000 / ₹8,000</span>
           </div>
-        </div>
-        <div class="floating-card floating-card-3">
-          <div class="fc-icon gold">☁️</div>
-          <div class="fc-text">
-            Synced<small>Across 2 devices</small>
+          <div class="rail" role="img" aria-label="75 percent of the budget used">
+            <span class="rail-fill" style="width:75%"></span>
           </div>
-        </div>
+          <p class="alert-foot"><span class="num">75%</span> used &middot; <span class="num">₹2,000</span> left</p>
+        </aside>
       </div>
+
     </div>
   </section>
 
   <!-- ==========================================================
-     FEATURES SECTION
+     SCREENS / APP PREVIEW
      ========================================================== -->
-  <section class="features section" id="features" aria-label="Features">
-    <div class="section-inner">
-      <div class="section-header">
-        <div class="section-badge reveal">⚡ Powerful Features</div>
-        <h2 class="heading-lg reveal reveal-delay-1">Everything You Need to<br><span class="text-gradient">Master Your Money</span></h2>
-        <p class="body-lg reveal reveal-delay-2" style="margin-top: var(--space-md); max-width: 600px; margin-left: auto; margin-right: auto;">
-          From lightning-fast expense logging to insightful analytics, every feature is crafted with precision and care.
+  <section class="section app-preview" id="app-preview" aria-label="App screens">
+    <div class="section-inner split">
+
+      <div class="split-text">
+        <p class="eyebrow">01 &mdash; Add</p>
+        <h2 class="heading-lg">Four ways to log one spend</h2>
+        <p class="body-lg">
+          Tap the keypad, type it like a message, say it, or scan the bill. The sheet
+          fills the amount, the category and the payment method. Nothing saves until
+          you confirm.
         </p>
+
+        <ul class="fact-list">
+          <li><span class="fact-key">Offline</span> The ledger lives on your phone. Sync is optional.</li>
+          <li><span class="fact-key">Private</span> PIN, biometric unlock, screenshot block, blur in recents.</li>
+          <li><span class="fact-key">Rupee first</span> Lakh and crore grouping, 1,23,456.78.</li>
+        </ul>
+
+        <a href="#features" class="link-arrow">All features</a>
+      </div>
+
+      <div class="split-visual">
+        <div class="phone add-phone" role="img" aria-label="Add transaction screen with the keypad">
+
+          <div class="app-bar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            <span class="app-title-sm">Add Transaction</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+
+          <div class="add-amount">
+            <span class="num add-value">₹1,200</span>
+          </div>
+
+          <div class="add-meta">
+            <span class="chip"><i data-lucide="utensils"></i>Food &amp; Drinks</span>
+            <span class="chip">UPI</span>
+          </div>
+
+          <div class="add-modes">
+            <span class="mode active">Keypad</span>
+            <span class="mode">Type</span>
+            <span class="mode">Voice</span>
+            <span class="mode">Scan</span>
+          </div>
+
+          <div class="keypad" aria-hidden="true">
+            <span>1</span><span>2</span><span>3</span>
+            <span>4</span><span>5</span><span>6</span>
+            <span>7</span><span>8</span><span>9</span>
+            <span>00</span><span>0</span><span class="key-del"><i data-lucide="delete"></i></span>
+          </div>
+
+          <div class="app-add app-add-fill">Save</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================
+     FEATURES
+     ========================================================== -->
+  <section class="section features" id="features" aria-label="Features">
+    <div class="section-inner">
+      <div class="section-head">
+        <p class="eyebrow">02 &mdash; Features</p>
+        <h2 class="heading-lg">What the app does</h2>
+        <p class="body-lg">Everything below is in the free plan unless it says Pro.</p>
       </div>
 
       <div class="features-grid">
-        <!-- Feature 1: Unified add sheet -->
-        <div class="feature-card">
-          <div class="feature-icon">✨</div>
-          <h3>Type, Talk, or Scan</h3>
-          <p>One add sheet for everything. Write it like a message, speak it, or scan a receipt — we parse amount, merchant, and category for you.</p>
-          <span class="feature-tag free">Free</span>
-        </div>
 
-        <!-- Feature 1b: Quick Expense Logging -->
-        <div class="feature-card">
-          <div class="feature-icon">⚡</div>
-          <h3>Lightning-Fast Logging</h3>
-          <p>Prefer the keypad? Log expenses in seconds with our optimized numeric keypad. Smart category ranking puts your most-used categories at the top.</p>
-          <span class="feature-tag free">Free</span>
-        </div>
+        <article class="feature-card">
+          <i data-lucide="type" class="ic" aria-hidden="true"></i>
+          <h3>Type, talk or scan</h3>
+          <p>One add sheet for all three. Write it like a message, speak it, or scan a receipt. The app fills amount, merchant and category.</p>
+          <span class="tag">Free</span>
+        </article>
 
-        <!-- Feature: Share from any payment app -->
-        <div class="feature-card">
-          <div class="feature-icon">📤</div>
-          <h3>Share From Any Payment App</h3>
-          <p>Paid in GPay, PhonePe, Paytm, a bank app, or anywhere else? Share the bill, receipt, or payment screen into Expense Tracker — we parse it and you confirm. Works from any app’s Share sheet, not only UPI.</p>
-          <span class="feature-tag free">Free</span>
-        </div>
+        <article class="feature-card">
+          <i data-lucide="calculator" class="ic" aria-hidden="true"></i>
+          <h3>Keypad logging</h3>
+          <p>Prefer the keypad. Log an expense in seconds, with your most-used categories ranked to the top of the list.</p>
+          <span class="tag">Free</span>
+        </article>
 
-        <!-- Feature: Receipt OCR -->
-        <div class="feature-card">
-          <div class="feature-icon">📷</div>
-          <h3>Receipt Scan &amp; OCR</h3>
-          <p>Pick a photo with the system picker, or share an image, PDF, or payment text into the app. Review amount, funds, and tags, then save with a quick confirmation.</p>
-          <span class="feature-tag free">Free</span>
-        </div>
+        <article class="feature-card">
+          <i data-lucide="share-2" class="ic" aria-hidden="true"></i>
+          <h3>Share from any payment app</h3>
+          <p>Paid in GPay, PhonePe, Paytm or a bank app? Share the bill or the payment screen into the app. It parses, you confirm.</p>
+          <span class="tag">Free</span>
+        </article>
 
-        <!-- Feature: Voice add -->
-        <div class="feature-card">
-          <div class="feature-icon">🎤</div>
-          <h3>Voice Add</h3>
-          <p>Optional mic input turns speech into a transaction. Offline parsing stays on-device; AI parsing can help with messier phrasing, within a daily free limit.</p>
-          <span class="feature-tag free">Free</span>
-        </div>
+        <article class="feature-card">
+          <i data-lucide="scan-line" class="ic" aria-hidden="true"></i>
+          <h3>Receipt scan</h3>
+          <p>Pick a photo with the system picker, or share an image, PDF or payment text. Review amount, funds and tags, then save.</p>
+          <span class="tag">Free</span>
+        </article>
 
-        <!-- Feature 2: Interactive Analytics -->
-        <div class="feature-card">
-          <div class="feature-icon">📊</div>
-          <h3>Interactive Analytics</h3>
-          <p>Beautiful charts showing daily, weekly, monthly, and yearly trends. Track income vs expense with visual spending breakdowns.</p>
-          <span class="feature-tag free">Free</span>
-        </div>
+        <article class="feature-card">
+          <i data-lucide="mic" class="ic" aria-hidden="true"></i>
+          <h3>Voice add</h3>
+          <p>Optional mic input turns speech into a transaction. Parsing stays on the device, with a daily limit on the AI path.</p>
+          <span class="tag">Free</span>
+        </article>
 
-        <!-- Feature 3: Smart Budgets -->
-        <div class="feature-card">
-          <div class="feature-icon">🎯</div>
-          <h3>Smart Budgeting</h3>
-          <p>Set monthly category budgets and track your progress in real-time. Get alerts when you're approaching your limits.</p>
-          <span class="feature-tag free">Free</span>
-        </div>
+        <article class="feature-card">
+          <i data-lucide="chart-no-axes-column" class="ic" aria-hidden="true"></i>
+          <h3>Analytics</h3>
+          <p>Daily, weekly, monthly and yearly trends. Income against expense, with a breakdown by category and by tag.</p>
+          <span class="tag">Free</span>
+        </article>
 
-        <!-- Feature 4: Privacy & Security -->
-        <div class="feature-card">
-          <div class="feature-icon">🛡️</div>
-          <h3>Bank-Grade Security</h3>
-          <p>PIN lock, biometric authentication, and auto-hide privacy mode keep your financial data secure. Block screenshots for extra protection.</p>
-          <span class="feature-tag free">Free</span>
-        </div>
+        <article class="feature-card">
+          <i data-lucide="target" class="ic" aria-hidden="true"></i>
+          <h3>Budgets</h3>
+          <p>One limit per category, or one limit across a group. The card shows spent, left and percent used, and warns at 75% and 90%.</p>
+          <span class="tag">Free</span>
+        </article>
 
-        <!-- Feature 5: Category Management -->
-        <div class="feature-card">
-          <div class="feature-icon">🏷️</div>
-          <h3>50+ Custom Categories</h3>
-          <p>Choose from 50 beautiful icons across expense, income, and payment types. Create custom categories with full visual identity control.</p>
-          <span class="feature-tag free">Free</span>
-        </div>
+        <article class="feature-card">
+          <i data-lucide="shield" class="ic" aria-hidden="true"></i>
+          <h3>App lock</h3>
+          <p>PIN and biometric unlock, a scrambled PIN keypad, screenshot block, and a blur in the recents view.</p>
+          <span class="tag">Free</span>
+        </article>
 
-        <!-- Feature 6: Savings Goals -->
-        <div class="feature-card">
-          <div class="feature-icon">💎</div>
-          <h3>Savings Goals</h3>
-          <p>Set financial goals with target amounts and track your progress visually. Fund goals directly from your transactions.</p>
-          <span class="feature-tag free">Free</span>
-        </div>
+        <article class="feature-card">
+          <i data-lucide="shapes" class="ic" aria-hidden="true"></i>
+          <h3>50 category icons</h3>
+          <p>Fifty icons across expense, income and payment types. Make your own category and pick its icon and colour.</p>
+          <span class="tag">Free</span>
+        </article>
 
-        <!-- Feature 7: Recurring Transactions -->
-        <div class="feature-card">
-          <div class="feature-icon">🔄</div>
-          <h3>Recurring Transactions</h3>
-          <p>Automate monthly bills, rent, subscriptions, and salary entries. Set daily, weekly, monthly, or yearly frequencies.</p>
-          <span class="feature-tag pro">Pro</span>
-        </div>
+        <article class="feature-card">
+          <i data-lucide="gem" class="ic" aria-hidden="true"></i>
+          <h3>Savings goals</h3>
+          <p>Set a target and a deadline, then fund the goal from a transaction. The bar fills as the money arrives.</p>
+          <span class="tag">Free</span>
+        </article>
 
-        <!-- Feature 8: Cloud Sync -->
-        <div class="feature-card">
-          <div class="feature-icon">☁️</div>
-          <h3>Multi-Device Sync</h3>
-          <p>Sync your data seamlessly across phone, tablet, and partner's device. Log once, access everywhere with real-time updates.</p>
-          <span class="feature-tag pro">Pro</span>
-        </div>
+        <article class="feature-card">
+          <i data-lucide="repeat" class="ic" aria-hidden="true"></i>
+          <h3>Recurring entries</h3>
+          <p>Rent, subscriptions, salary. Set daily, weekly, monthly or yearly, and the app posts the entry for you.</p>
+          <span class="tag tag-pro">Pro</span>
+        </article>
 
-        <!-- Feature 9: Auto Backup -->
-        <div class="feature-card">
-          <div class="feature-icon">💾</div>
-          <h3>Automated Backups</h3>
-          <p>Never lose your financial history. Automatic encrypted backups to your device and cloud, with one-click restore.</p>
-          <span class="feature-tag pro">Pro</span>
-        </div>
+        <article class="feature-card">
+          <i data-lucide="cloud" class="ic" aria-hidden="true"></i>
+          <h3>Multi-device sync</h3>
+          <p>Log on the phone, see it on the tablet or your partner's device. Sync runs only when you turn it on.</p>
+          <span class="tag tag-pro">Pro</span>
+        </article>
 
-        <!-- Feature 10: Smart SMS Import -->
-        <div class="feature-card">
-          <div class="feature-icon">💬</div>
-          <h3>Smart SMS Import</h3>
-          <p>Bank and UPI messages become ready-to-review transactions. Parsed on your device, promo and loan spam filtered out, and nothing saved without your tap.</p>
-          <span class="feature-tag free">Free</span>
-        </div>
+        <article class="feature-card">
+          <i data-lucide="hard-drive-download" class="ic" aria-hidden="true"></i>
+          <h3>Automatic backup</h3>
+          <p>Encrypted backups to your device and to the cloud, with a one-tap restore when you change phones.</p>
+          <span class="tag tag-pro">Pro</span>
+        </article>
 
-        <!-- Feature 11: Funds -->
-        <div class="feature-card">
-          <div class="feature-icon">🗂️</div>
+        <article class="feature-card">
+          <i data-lucide="message-square" class="ic" aria-hidden="true"></i>
+          <h3>SMS import</h3>
+          <p>Bank and UPI messages become transactions to review. Parsed on the device, promo and loan spam filtered out.</p>
+          <span class="tag">Free</span>
+        </article>
+
+        <article class="feature-card">
+          <i data-lucide="folder" class="ic" aria-hidden="true"></i>
           <h3>Funds</h3>
-          <p>Set money aside in named buckets — a holiday, a car, a wedding. Allocated, spent and remaining stay separate from the rest of your money.</p>
-          <span class="feature-tag free">Free</span>
-        </div>
+          <p>Set money aside in named buckets: a holiday, a car, a wedding. Allocated, spent and left stay separate.</p>
+          <span class="tag">Free</span>
+        </article>
 
-        <!-- Feature 12: Itemized Calculator -->
-        <div class="feature-card">
-          <div class="feature-icon">🧾</div>
-          <h3>Itemized Calculator</h3>
-          <p>Split one payment into line items with a running total, then carry the breakdown straight into the transaction note. Past calculations stay in history.</p>
-          <span class="feature-tag free">Free</span>
-        </div>
+        <article class="feature-card">
+          <i data-lucide="receipt" class="ic" aria-hidden="true"></i>
+          <h3>Itemized calculator</h3>
+          <p>Split one payment into line items with a running total, then carry the breakdown into the note. History is kept.</p>
+          <span class="tag">Free</span>
+        </article>
 
-        <!-- Feature 13: Calendar View -->
-        <div class="feature-card">
-          <div class="feature-icon">📅</div>
-          <h3>Calendar View</h3>
-          <p>See a month or a whole year at a glance with per-day spending, and tap any day to open everything logged on it.</p>
-          <span class="feature-tag free">Free</span>
-        </div>
+        <article class="feature-card">
+          <i data-lucide="calendar-days" class="ic" aria-hidden="true"></i>
+          <h3>Calendar view</h3>
+          <p>A month or a whole year at a glance, with per-day spending. Tap a day to open everything logged on it.</p>
+          <span class="tag">Free</span>
+        </article>
 
-        <!-- Feature 14: Tags -->
-        <div class="feature-card">
-          <div class="feature-icon">🔖</div>
+        <article class="feature-card">
+          <i data-lucide="bookmark" class="ic" aria-hidden="true"></i>
           <h3>Tags</h3>
-          <p>Label spending beyond its category, so a trip or a project can run across Food, Travel and Shopping — with a tag breakdown in Analytics.</p>
-          <span class="feature-tag free">Free</span>
-        </div>
+          <p>Label spending beyond its category, so a trip or a project can run across Food, Travel and Shopping.</p>
+          <span class="tag">Free</span>
+        </article>
 
-        <!-- Feature 15: Notification Center -->
-        <div class="feature-card">
-          <div class="feature-icon">🔔</div>
-          <h3>Notification Center</h3>
-          <p>Eight kinds of alert you control — expense reminders, budget thresholds, large transactions, weekly summaries, goal milestones, bill reminders, backup and sync status.</p>
-          <span class="feature-tag free">Free</span>
-        </div>
+        <article class="feature-card">
+          <i data-lucide="bell" class="ic" aria-hidden="true"></i>
+          <h3>Notification centre</h3>
+          <p>Eight kinds of alert you control: expense reminders, budget thresholds, large transactions, weekly summaries, goal milestones, bills, backup and sync.</p>
+          <span class="tag">Free</span>
+        </article>
 
-        <!-- Feature 16: Multi-Currency & Personalisation -->
-        <div class="feature-card">
-          <div class="feature-icon">🌍</div>
-          <h3>Multi-Currency &amp; Themes</h3>
-          <p>Pick your currency by country, choose Indian or international digit grouping, set your billing-cycle start day, and switch theme and language.</p>
-          <span class="feature-tag free">Free</span>
-        </div>
+        <article class="feature-card">
+          <i data-lucide="globe" class="ic" aria-hidden="true"></i>
+          <h3>Currency and theme</h3>
+          <p>Pick a currency by country, Indian or international digit grouping, the day your billing cycle starts, the theme and the language.</p>
+          <span class="tag">Free</span>
+        </article>
 
-        <!-- Feature 17: Adaptive Layout -->
-        <div class="feature-card">
-          <div class="feature-icon">📱</div>
-          <h3>Adaptive Layout</h3>
-          <p>Rotate your phone, or open it on a tablet or foldable — the app rearranges, the menu moves to the side, and larger system text never breaks a card.</p>
-          <span class="feature-tag free">Free</span>
-        </div>
+        <article class="feature-card">
+          <i data-lucide="smartphone" class="ic" aria-hidden="true"></i>
+          <h3>Adaptive layout</h3>
+          <p>Rotate the phone, or open it on a tablet or foldable. The layout rearranges and large system text never breaks a card.</p>
+          <span class="tag">Free</span>
+        </article>
 
-        <!-- Feature 18: Refer & Earn -->
-        <div class="feature-card">
-          <div class="feature-icon">🎁</div>
-          <h3>Refer &amp; Earn</h3>
-          <p>Invite a friend and you both get free Pro days. Earn up to 16 days of Pro access every month, with progress tracked in the app.</p>
-          <span class="feature-tag free">Free</span>
-        </div>
+        <article class="feature-card">
+          <i data-lucide="gift" class="ic" aria-hidden="true"></i>
+          <h3>Refer and earn</h3>
+          <p>Invite a friend and you both get Pro days. Up to 16 days of Pro a month, with the progress shown in the app.</p>
+          <span class="tag">Free</span>
+        </article>
 
-        <!-- Feature 19: EMI & Installments -->
-        <div class="feature-card">
-          <div class="feature-icon">💳</div>
-          <h3>EMI &amp; Installments</h3>
-          <p>Track a loan as a fixed installment plan and manage it month by month — pay, skip or undo individual installments with paid history kept intact.</p>
-          <span class="feature-tag pro">Pro</span>
-        </div>
+        <article class="feature-card">
+          <i data-lucide="credit-card" class="ic" aria-hidden="true"></i>
+          <h3>EMI and installments</h3>
+          <p>Track a loan as a fixed plan and manage it month by month. Pay, skip or undo one installment, with history kept.</p>
+          <span class="tag tag-pro">Pro</span>
+        </article>
 
-        <!-- Feature 20: Quick Favorites -->
-        <div class="feature-card">
-          <div class="feature-icon">⭐</div>
-          <h3>Quick Favorites</h3>
-          <p>Save the transactions you enter over and over, then reuse any of them in a single tap instead of retyping the details.</p>
-          <span class="feature-tag pro">Pro</span>
-        </div>
+        <article class="feature-card">
+          <i data-lucide="star" class="ic" aria-hidden="true"></i>
+          <h3>Quick favourites</h3>
+          <p>Save the entries you make again and again, then reuse one in a tap instead of retyping the details.</p>
+          <span class="tag tag-pro">Pro</span>
+        </article>
+
       </div>
     </div>
   </section>
 
   <!-- ==========================================================
-     WHY CHOOSE SECTION
+     WHY THIS APP
      ========================================================== -->
-  <section class="why-choose section" id="why-choose" aria-label="Why Choose Expense Tracker">
+  <section class="section why" id="why-choose" aria-label="Why this app">
     <div class="section-inner">
-      <div class="section-header">
-        <div class="section-badge reveal">💡 Why Choose Us</div>
-        <h2 class="heading-lg reveal reveal-delay-1">Built Different.<br><span class="text-gradient">Designed Better.</span></h2>
+      <div class="section-head">
+        <p class="eyebrow">03 &mdash; Why this app</p>
+        <h2 class="heading-lg">Four things it does differently</h2>
       </div>
 
-      <div class="why-choose-grid">
-        <div class="why-card reveal" data-delay="0">
-          <div class="why-number">01</div>
-          <div class="why-content">
-            <h3>Premium by Design</h3>
-            <p>Every pixel is crafted with intention. Our Material 3 design system delivers a premium, editorial-vault feel that makes financial tracking a pleasure, not a chore.</p>
-          </div>
-        </div>
+      <div class="why-grid">
 
-        <div class="why-card reveal" data-delay="0.1">
-          <div class="why-number">02</div>
-          <div class="why-content">
-            <h3>Private by Nature</h3>
-            <p>Your data never leaves your device without your consent. Offline-first architecture means you're always in control. No cloud dependence, no data mining, no tracking.</p>
+        <article class="why-card">
+          <span class="why-number">01</span>
+          <div>
+            <h3>Offline first</h3>
+            <p>Your ledger lives on your phone. Nothing leaves it unless you turn on sync. No internet, no problem.</p>
           </div>
-        </div>
+        </article>
 
-        <div class="why-card reveal" data-delay="0.2">
-          <div class="why-number">03</div>
-          <div class="why-content">
-            <h3>100% Offline First</h3>
-            <p>Track expenses anytime, anywhere — even without internet. Your data is stored locally and synced only when you choose. Zero latency, zero interruptions.</p>
+        <article class="why-card">
+          <span class="why-number">02</span>
+          <div>
+            <h3>Private by default</h3>
+            <p>PIN lock, biometric unlock, screenshot block and a blur in recents. No tracking, no data mining, no ads in Pro.</p>
           </div>
-        </div>
+        </article>
 
-        <div class="why-card reveal" data-delay="0.3">
-          <div class="why-number">04</div>
-          <div class="why-content">
-            <h3>Designed for India</h3>
-            <p>Full support for Indian numbering system (1,23,456.78), multiple currency formats, and localized experience. Built with Indian users in mind from day one.</p>
+        <article class="why-card">
+          <span class="why-number">03</span>
+          <div>
+            <h3>Built for Indian money</h3>
+            <p>Lakh and crore grouping, rupee first, and a billing cycle that can start on any day of the month.</p>
           </div>
-        </div>
+        </article>
+
+        <article class="why-card">
+          <span class="why-number">04</span>
+          <div>
+            <h3>One design, every screen</h3>
+            <p>Material 3 across the app, 50 category icons, and cards that hold together when you raise the system font size.</p>
+          </div>
+        </article>
+
       </div>
     </div>
   </section>
 
   <!-- ==========================================================
-     PREMIUM / PRICING SECTION
+     PRICING
      ========================================================== -->
-  <section class="premium section" id="premium" aria-label="Premium Plans">
+  <section class="section premium" id="premium" aria-label="Pricing">
     <div class="section-inner">
-      <div class="section-header">
-        <div class="section-badge reveal">💎 Pro Features</div>
-        <h2 class="heading-lg reveal reveal-delay-1">Choose Your<br><span class="text-gradient">Financial Freedom</span></h2>
-        <p class="body-lg reveal reveal-delay-2" style="margin-top: var(--space-md); max-width: 500px; margin-left: auto; margin-right: auto;">
-          Start free, upgrade when you need more power. No hidden fees, no surprises.
-        </p>
+      <div class="section-head">
+        <p class="eyebrow">04 &mdash; Pricing</p>
+        <h2 class="heading-lg">Free to start. Pro when you need sync.</h2>
+        <p class="body-lg">No hidden fees. Cancel a monthly plan whenever you like.</p>
       </div>
 
-      <!-- Scrollable Pricing Cards -->
-      <div class="pricing-carousel reveal" id="pricing-carousel">
+      <div class="pricing-carousel">
         <button class="pricing-arrow pricing-arrow-left" id="pricing-prev" aria-label="Previous plan" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
 
         <div class="pricing-scroll" id="pricing-scroll">
-          <!-- Card 1: Free -->
-          <div class="pricing-card">
-            <div class="pricing-card-badge">Free</div>
-            <div class="pricing-card-name">Starter</div>
-            <div class="pricing-card-desc">For getting started with basic tracking</div>
-            <div class="pricing-card-price">
-              <span class="amount">₹0</span>
-              <span class="period">/forever</span>
-            </div>
-            <ul class="pricing-features">
-              <li class="pricing-feature"><span class="check">✓</span> Unlimited expense logging</li>
-              <li class="pricing-feature"><span class="check">✓</span> Type, talk, or scan to add</li>
-              <li class="pricing-feature"><span class="check">✓</span> Share bills &amp; payments from any app</li>
-              <li class="pricing-feature"><span class="check">✓</span> Receipt OCR &amp; voice parse (daily AI limit)</li>
-              <li class="pricing-feature"><span class="check">✓</span> Basic analytics dashboard</li>
-              <li class="pricing-feature"><span class="check">✓</span> PIN & Biometric lock</li>
-              <li class="pricing-feature"><span class="check">✓</span> 50+ custom categories</li>
-              <li class="pricing-feature"><span class="check">✓</span> Savings goals & monthly budget</li>
-              <li class="pricing-feature"><span class="check">✓</span> Funds, tags & calendar view</li>
-              <li class="pricing-feature"><span class="check">✓</span> Smart SMS import & notification center</li>
-              <li class="pricing-feature"><span class="check">✓</span> Dashboard & Smart privacy mode</li>
-              <li class="pricing-feature muted"><span class="cross">—</span> Recurring expense rules</li>
-              <li class="pricing-feature muted"><span class="cross">—</span> Multi-device cloud sync</li>
-              <li class="pricing-feature muted"><span class="cross">—</span> Auto backup & custom intervals</li>
-            </ul>
-            <a href="#cta" class="btn btn-secondary">Get Started Free</a>
-          </div>
 
-          <!-- Card 2: Monthly -->
-          <div class="pricing-card">
-            <div class="pricing-card-badge">Monthly</div>
-            <div class="pricing-card-name">Pro</div>
-            <div class="pricing-card-desc">Full power, cancel anytime</div>
-            <div class="pricing-card-price">
-              <span class="amount">₹99</span>
-              <span class="period">/month</span>
-            </div>
-            <div class="pricing-card-save-note">Flexible month-to-month billing</div>
+          <article class="pricing-card">
+            <p class="pricing-name">Starter</p>
+            <p class="pricing-desc">Basic tracking, forever free</p>
+            <p class="pricing-price"><span class="amount">₹0</span><span class="period">forever</span></p>
             <ul class="pricing-features">
-              <li class="pricing-feature"><span class="check">✓</span> Everything in Starter</li>
-              <li class="pricing-feature"><span class="check">✓</span> Unlimited recurring expenses</li>
-              <li class="pricing-feature"><span class="check">✓</span> Detailed Pro Analytics & Insights</li>
-              <li class="pricing-feature"><span class="check">✓</span> Multi-device cloud sync</li>
-              <li class="pricing-feature"><span class="check">✓</span> Automated cloud backup</li>
-              <li class="pricing-feature"><span class="check">✓</span> Transaction card customization</li>
-              <li class="pricing-feature"><span class="check">✓</span> Quick favorites & EMI tracking</li>
-              <li class="pricing-feature"><span class="check">✓</span> Global ad-free experience</li>
-              <li class="pricing-feature"><span class="check">✓</span> Extended auto-lock (10–60m)</li>
-              <li class="pricing-feature"><span class="check">✓</span> Priority customer support</li>
+              <li>Unlimited expense logging</li>
+              <li>Type, talk or scan to add</li>
+              <li>Share bills from any app</li>
+              <li>Receipt OCR and voice parse, with a daily AI limit</li>
+              <li>Analytics dashboard</li>
+              <li>PIN and biometric lock</li>
+              <li>50 category icons</li>
+              <li>Budgets, goals, funds, tags, calendar</li>
+              <li>SMS import and notification centre</li>
+              <li>Privacy mode</li>
             </ul>
-            <a href="#cta" class="btn btn-primary">Subscribe Monthly</a>
-          </div>
+            <ul class="pricing-missing">
+              <li>Recurring entries</li>
+              <li>Multi-device sync</li>
+              <li>Automatic backup</li>
+            </ul>
+            <a href="https://play.google.com/store/apps/details?id=com.mknlabs.expensetracker" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Start free</a>
+          </article>
 
-          <!-- Card 3: 6 Months -->
-          <div class="pricing-card">
-            <div class="pricing-card-badge badge-green">Save 20%</div>
-            <div class="pricing-card-name">Pro</div>
-            <div class="pricing-card-desc">6 months of Pro power</div>
-            <div class="pricing-card-price">
-              <span class="amount">₹79</span>
-              <span class="period">/mo</span>
-            </div>
-            <div class="pricing-card-total">₹474 for 6 months</div>
-            <div class="pricing-card-save">Save ₹120 (20% off)</div>
-            <div class="pricing-card-permonth">That's just <strong>₹20/mo less</strong> than monthly — smart savings!</div>
+          <article class="pricing-card">
+            <p class="pricing-name">Pro monthly</p>
+            <p class="pricing-desc">Full app, month to month</p>
+            <p class="pricing-price"><span class="amount">₹99</span><span class="period">/ month</span></p>
             <ul class="pricing-features">
-              <li class="pricing-feature"><span class="check">✓</span> Everything in Starter</li>
-              <li class="pricing-feature"><span class="check">✓</span> Unlimited recurring expenses</li>
-              <li class="pricing-feature"><span class="check">✓</span> Detailed Pro Analytics & Insights</li>
-              <li class="pricing-feature"><span class="check">✓</span> Multi-device cloud sync</li>
-              <li class="pricing-feature"><span class="check">✓</span> Automated cloud backup</li>
-              <li class="pricing-feature"><span class="check">✓</span> Transaction card customization</li>
-              <li class="pricing-feature"><span class="check">✓</span> Quick favorites & EMI tracking</li>
-              <li class="pricing-feature"><span class="check">✓</span> Global ad-free experience</li>
-              <li class="pricing-feature"><span class="check">✓</span> Extended auto-lock (10–60m)</li>
-              <li class="pricing-feature"><span class="check">✓</span> Priority customer support</li>
+              <li>Everything in Starter</li>
+              <li>Unlimited recurring entries</li>
+              <li>Pro analytics and insights</li>
+              <li>Multi-device sync</li>
+              <li>Automatic cloud backup</li>
+              <li>Transaction card customisation</li>
+              <li>Quick favourites and EMI tracking</li>
+              <li>No ads</li>
+              <li>Auto-lock from 10 to 60 minutes</li>
+              <li>Priority support</li>
             </ul>
-            <a href="#cta" class="btn btn-primary">Get 6-Month Pro</a>
-          </div>
+            <a href="https://play.google.com/store/apps/details?id=com.mknlabs.expensetracker" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Choose monthly</a>
+          </article>
 
-          <!-- Card 4: 12 Months -->
-          <div class="pricing-card featured">
-            <div class="pricing-card-badge badge-gold">Best Value</div>
-            <div class="pricing-card-name">Pro</div>
-            <div class="pricing-card-desc">12 months — best deal</div>
-            <div class="pricing-card-price">
-              <span class="amount">₹59</span>
-              <span class="period">/mo</span>
-            </div>
-            <div class="pricing-card-total">₹708 for 12 months</div>
-            <div class="pricing-card-save">Save ₹480 (40% off)</div>
-            <div class="pricing-card-permonth">That's just <strong>₹40/mo less</strong> than monthly — best value deal!</div>
+          <article class="pricing-card">
+            <p class="pricing-name">Pro 6 months</p>
+            <p class="pricing-desc">₹474 in total, ₹120 less than monthly</p>
+            <p class="pricing-price"><span class="amount">₹79</span><span class="period">/ month</span></p>
             <ul class="pricing-features">
-              <li class="pricing-feature"><span class="check">✓</span> Everything in Starter</li>
-              <li class="pricing-feature"><span class="check">✓</span> Unlimited recurring expenses</li>
-              <li class="pricing-feature"><span class="check">✓</span> Detailed Pro Analytics & Insights</li>
-              <li class="pricing-feature"><span class="check">✓</span> Multi-device cloud sync</li>
-              <li class="pricing-feature"><span class="check">✓</span> Automated cloud backup</li>
-              <li class="pricing-feature"><span class="check">✓</span> Transaction card customization</li>
-              <li class="pricing-feature"><span class="check">✓</span> Quick favorites & EMI tracking</li>
-              <li class="pricing-feature"><span class="check">✓</span> Global ad-free experience</li>
-              <li class="pricing-feature"><span class="check">✓</span> Extended auto-lock (10–60m)</li>
-              <li class="pricing-feature"><span class="check">✓</span> Priority customer support</li>
+              <li>Everything in Starter</li>
+              <li>Unlimited recurring entries</li>
+              <li>Pro analytics and insights</li>
+              <li>Multi-device sync</li>
+              <li>Automatic cloud backup</li>
+              <li>Transaction card customisation</li>
+              <li>Quick favourites and EMI tracking</li>
+              <li>No ads</li>
+              <li>Auto-lock from 10 to 60 minutes</li>
+              <li>Priority support</li>
             </ul>
-            <a href="#cta" class="btn btn-primary">Get 12-Month Pro</a>
-          </div>
+            <a href="https://play.google.com/store/apps/details?id=com.mknlabs.expensetracker" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Choose 6 months</a>
+          </article>
+
+          <article class="pricing-card featured">
+            <p class="pricing-name">Pro 12 months <span class="tag">Best value</span></p>
+            <p class="pricing-desc">₹708 in total, ₹480 less than monthly</p>
+            <p class="pricing-price"><span class="amount">₹59</span><span class="period">/ month</span></p>
+            <ul class="pricing-features">
+              <li>Everything in Starter</li>
+              <li>Unlimited recurring entries</li>
+              <li>Pro analytics and insights</li>
+              <li>Multi-device sync</li>
+              <li>Automatic cloud backup</li>
+              <li>Transaction card customisation</li>
+              <li>Quick favourites and EMI tracking</li>
+              <li>No ads</li>
+              <li>Auto-lock from 10 to 60 minutes</li>
+              <li>Priority support</li>
+            </ul>
+            <a href="https://play.google.com/store/apps/details?id=com.mknlabs.expensetracker" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Choose 12 months</a>
+          </article>
+
         </div>
 
         <button class="pricing-arrow pricing-arrow-right" id="pricing-next" aria-label="Next plan" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
         </button>
       </div>
 
-      <!-- Scroll indicators -->
       <div class="pricing-dots" id="pricing-dots">
         <button class="pricing-dot active" data-index="0" aria-label="Starter plan"></button>
         <button class="pricing-dot" data-index="1" aria-label="Monthly plan"></button>
-        <button class="pricing-dot" data-index="2" aria-label="6-month plan"></button>
-        <button class="pricing-dot" data-index="3" aria-label="12-month plan"></button>
+        <button class="pricing-dot" data-index="2" aria-label="6 month plan"></button>
+        <button class="pricing-dot" data-index="3" aria-label="12 month plan"></button>
       </div>
     </div>
   </section>
 
   <!-- ==========================================================
-     HOW IT WORKS SECTION
+     HOW IT WORKS
      ========================================================== -->
-  <section class="section" id="how-it-works" aria-label="How It Works">
+  <section class="section how" id="how-it-works" aria-label="How it works">
     <div class="section-inner">
-      <div class="section-header">
-        <div class="section-badge reveal">🚀 How It Works</div>
-        <h2 class="heading-lg reveal reveal-delay-1">Start in Seconds.<br><span class="text-gradient">Master in Minutes.</span></h2>
+      <div class="section-head">
+        <p class="eyebrow">05 &mdash; Start</p>
+        <h2 class="heading-lg">Four steps to the first entry</h2>
       </div>
 
-      <div class="how-steps">
-        <div class="step">
-          <div class="step-number">1</div>
-          <div class="step-icon">📱</div>
-          <h3>Download & Install</h3>
-          <p>Get the app from Google Play. No account required — start tracking immediately as a guest.</p>
-        </div>
-
-        <div class="step">
-          <div class="step-number">2</div>
-          <div class="step-icon">✏️</div>
-          <h3>Log Your First Expense</h3>
-          <p>Open the app, tap the + button, enter the amount using the optimized keypad, select a category, and save.</p>
-        </div>
-
-        <div class="step">
-          <div class="step-number">3</div>
-          <div class="step-icon">📊</div>
-          <h3>Track & Analyze</h3>
-          <p>Watch your spending patterns emerge with beautiful charts. Set budgets and track goals in real-time.</p>
-        </div>
-
-        <div class="step">
-          <div class="step-number">4</div>
-          <div class="step-icon">☁️</div>
-          <h3>Sync & Backup (Pro)</h3>
-          <p>Upgrade to Pro for automatic cloud sync across devices and encrypted backups. Never lose your data.</p>
-        </div>
-      </div>
+      <ol class="how-steps">
+        <li class="step">
+          <span class="step-number">01</span>
+          <h3>Install from Play</h3>
+          <p>No account needed. Open the app and start as a guest.</p>
+        </li>
+        <li class="step">
+          <span class="step-number">02</span>
+          <h3>Log one expense</h3>
+          <p>Tap add, type the amount on the keypad, pick a category, save.</p>
+        </li>
+        <li class="step">
+          <span class="step-number">03</span>
+          <h3>Set a budget</h3>
+          <p>Pick a category and a monthly limit. The card shows what is left.</p>
+        </li>
+        <li class="step">
+          <span class="step-number">04</span>
+          <h3>Turn on sync</h3>
+          <p>Pro adds cloud sync and automatic backup across your devices.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
   <!-- ==========================================================
-     FAQ SECTION
+     FAQ
      ========================================================== -->
-  <section class="faq section" id="faq" aria-label="Frequently Asked Questions">
+  <section class="section faq" id="faq" aria-label="Frequently asked questions">
     <div class="section-inner">
-      <div class="section-header">
-        <div class="section-badge reveal">❓ FAQ</div>
-        <h2 class="heading-lg reveal reveal-delay-1">Common<br><span class="text-gradient">Questions</span></h2>
+      <div class="section-head">
+        <p class="eyebrow">06 &mdash; FAQ</p>
+        <h2 class="heading-lg">Questions</h2>
       </div>
 
       <div class="faq-list">
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
             <span>Is my data safe and private?</span>
-            <span class="faq-arrow">⌄</span>
+            <span class="faq-arrow" aria-hidden="true">+</span>
           </button>
           <div class="faq-answer">
-            <p>Absolutely. Your financial data is stored locally on your device by default. We use an offline-first architecture, meaning your data never leaves your device unless you explicitly enable cloud sync (Pro feature). We support PIN lock, biometric authentication, screenshot blocking, and a blur-in-recents privacy mode. We don't track, mine, or sell your data — ever.</p>
+            <p>Your data is stored on your device by default. It leaves the phone only when you turn on cloud sync, which is a Pro feature. The app adds PIN lock, biometric unlock, screenshot blocking and a blur in the recents view. It does not track, mine or sell your data.</p>
           </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            <span>Can I use the app without an internet connection?</span>
-            <span class="faq-arrow">⌄</span>
+            <span>Can I use the app without internet?</span>
+            <span class="faq-arrow" aria-hidden="true">+</span>
           </button>
           <div class="faq-answer">
-            <p>Yes! 100% of the core functionality works offline. You can log transactions, view analytics, manage budgets, and set goals without any internet connection. Cloud sync is an optional Pro feature that works seamlessly in the background when you're online.</p>
+            <p>Yes. Logging, analytics, budgets and goals all work offline. Cloud sync is optional and runs in the background when you are online.</p>
           </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            <span>What makes this different from other expense trackers?</span>
-            <span class="faq-arrow">⌄</span>
+            <span>What makes this different from other trackers?</span>
+            <span class="faq-arrow" aria-hidden="true">+</span>
           </button>
           <div class="faq-answer">
-            <p>We combine a premium Material 3 design with genuine privacy-first architecture. Every visual element — from the purple gradient to the smooth animations — is crafted to make financial tracking feel like managing a high-end editorial vault. We offer smart privacy features (auto-hide balance after 10s), an optimized numeric keypad for rapid entry, 50+ category icons with automatic color coding, and a fair monetization model where you can try Pro features by watching a short ad.</p>
+            <p>Four things: an offline-first ledger, privacy features such as auto-hide and screenshot block, a keypad built for fast entry, and a fair price. You can also try Pro for a short while by watching a rewarded ad.</p>
           </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            <span>Can I sync data between multiple devices?</span>
-            <span class="faq-arrow">⌄</span>
+            <span>Can I sync between devices?</span>
+            <span class="faq-arrow" aria-hidden="true">+</span>
           </button>
           <div class="faq-answer">
-            <p>Yes! Cross-device cloud sync is a Pro feature. Log a transaction on your phone, and it instantly appears on your tablet or your partner's device. Powered by Firebase Cloud Firestore with real-time synchronization.</p>
+            <p>Yes, with Pro. Log on the phone and the entry appears on your tablet or your partner's device. Sync runs on Firebase Firestore.</p>
           </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            <span>How does the Pro pricing work?</span>
-            <span class="faq-arrow">⌄</span>
+            <span>How does Pro pricing work?</span>
+            <span class="faq-arrow" aria-hidden="true">+</span>
           </button>
           <div class="faq-answer">
-            <p>Pro is available in three plans: Monthly (₹99/mo), 6 Months (₹79/mo — ₹474 total, save 20%), or 12 Months (₹59/mo — ₹708 total, save 40%). We also offer a lifetime purchase option. Pro unlocks recurring transactions, cloud sync, automated backups, advanced analytics, quick favorites, ad-free experience, scrambled PIN keypad, and priority support. You can also try Pro features for a short while by watching a rewarded ad.</p>
+            <p>Three plans: monthly at ₹99, six months at ₹79 a month (₹474 in total), or twelve months at ₹59 a month (₹708 in total). A lifetime purchase is also offered. Pro unlocks recurring entries, sync, backup, Pro analytics, favourites, EMI tracking, no ads, a scrambled PIN keypad and priority support.</p>
           </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            <span>Can I export my data if I want to leave?</span>
-            <span class="faq-arrow">⌄</span>
+            <span>Can I export my data?</span>
+            <span class="faq-arrow" aria-hidden="true">+</span>
           </button>
           <div class="faq-answer">
-            <p>Of course. You can export all your data as JSON or direct database (.db) files at any time, even on the free plan. We believe in data portability — your financial history belongs to you, not us.</p>
+            <p>Yes, at any time and on the free plan. Export everything as JSON or as a database file. Your history belongs to you.</p>
           </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
             <span>What is ProPass?</span>
-            <span class="faq-arrow">⌄</span>
+            <span class="faq-arrow" aria-hidden="true">+</span>
           </button>
           <div class="faq-answer">
-            <p>ProPass is a special redemption code system that grants temporary Pro access. These codes can be earned through promotions, contests, or special events. Enter your code in the app to unlock all Pro features for the duration of the pass.</p>
+            <p>A redemption code that gives temporary Pro access. Codes come from promotions and events. Enter one in the app to unlock Pro for the length of the pass.</p>
           </div>
         </div>
       </div>
@@ -827,184 +767,61 @@
   </section>
 
   <!-- ==========================================================
-     SCREENSHOTS GALLERY
+     MANUAL
      ========================================================== -->
-  <section class="section" id="screenshots" aria-label="Screenshots Gallery">
+  <section class="section manual" id="manual" aria-label="User manual">
     <div class="section-inner">
-      <div class="section-header">
-        <div class="section-badge reveal">📸 Gallery</div>
-        <h2 class="heading-lg reveal reveal-delay-1">See the App <span class="text-gradient">in Action</span></h2>
-        <p class="body-lg reveal reveal-delay-2" style="margin-top: var(--space-md); max-width: 500px; margin-left: auto; margin-right: auto;">
-          Every screen is crafted with precision. Here's what you can expect.
-        </p>
+      <div class="section-head">
+        <p class="eyebrow">07 &mdash; Manual</p>
+        <h2 class="heading-lg">Every screen, explained</h2>
+        <p class="body-lg">A screen-by-screen guide to the app. No sign-up needed to read it.</p>
       </div>
 
-      <div class="screenshots-grid reveal">
-        <div class="screenshot-card" onclick="openLightbox(this)">
-          <img src="assets/images/mockup-hero.webp" alt="Expense Tracker overview — log expenses in seconds" loading="lazy">
-          <div class="screenshot-label">Overview</div>
-        </div>
-        <div class="screenshot-card" onclick="openLightbox(this)">
-          <img src="assets/images/mockup-logging.webp" alt="Log expenses — keypad, voice, or split" loading="lazy">
-          <div class="screenshot-label">Fast logging</div>
-        </div>
-        <div class="screenshot-card" onclick="openLightbox(this)">
-          <img src="assets/images/mockup-budget.webp" alt="Monthly budget and savings goals" loading="lazy">
-          <div class="screenshot-label">Budgets</div>
-        </div>
-        <div class="screenshot-card" onclick="openLightbox(this)">
-          <img src="assets/images/mockup-bills.webp" alt="Bill reminders and recurring payments" loading="lazy">
-          <div class="screenshot-label">Bills</div>
-        </div>
-        <div class="screenshot-card" onclick="openLightbox(this)">
-          <img src="assets/images/mockup-insights.webp" alt="Visual reports and analytics" loading="lazy">
-          <div class="screenshot-label">Insights</div>
-        </div>
-        <div class="screenshot-card" onclick="openLightbox(this)">
-          <img src="assets/images/mockup-sms.webp" alt="Smart SMS tracking from bank and UPI" loading="lazy">
-          <div class="screenshot-label">Smart SMS</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Lightbox overlay (hidden by default) -->
-  <div class="lightbox" id="lightbox" onclick="closeLightbox()" role="dialog" aria-modal="true" aria-label="Screenshot preview">
-    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
-    <img class="lightbox-image" id="lightbox-image" src="" alt="Enlarged screenshot">
-  </div>
-
-  <!-- ==========================================================
-     TESTIMONIALS SECTION (Sample Placeholders)
-     ========================================================== -->
-  <section class="section" id="testimonials" aria-label="Testimonials" style="background: var(--color-surface);">
-    <div class="section-inner">
-      <div class="section-header">
-        <div class="section-badge reveal">💬 Testimonials</div>
-        <h2 class="heading-lg reveal reveal-delay-1">Loved by <span class="text-gradient">Users Like You</span></h2>
-        <p class="body-lg reveal reveal-delay-2" style="margin-top: var(--space-md); max-width: 500px; margin-left: auto; margin-right: auto;">
-          Here's what early adopters are saying about their experience.
-        </p>
-      </div>
-
-      <div class="testimonials-grid">
-        <!-- Sample Testimonial 1 -->
-        <div class="feature-card reveal">
-          <div style="display: flex; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
-            <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--gradient-brand); display: flex; align-items: center; justify-content: center; font-size: 1.125rem; font-weight: 700; color: #fff;">A</div>
-            <div>
-              <div style="font-size: 0.9375rem; font-weight: 600; color: var(--color-text-primary);">Arjun M.</div>
-              <div style="font-size: 0.75rem; color: var(--color-text-secondary);">Freelance Designer</div>
-            </div>
-          </div>
-          <p style="font-size: 0.875rem; line-height: 1.7; color: var(--color-text-secondary);">
-            "Finally, an expense tracker that respects my privacy. The offline-first approach means I can log expenses even in the metro. The purple theme is gorgeous too!"
-          </p>
-          <div style="margin-top: var(--space-md); color: var(--color-gold); font-size: 0.875rem;">★★★★★</div>
-        </div>
-
-        <!-- Sample Testimonial 2 -->
-        <div class="feature-card reveal reveal-delay-1">
-          <div style="display: flex; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
-            <div style="width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #81C784, #A5D6A7); display: flex; align-items: center; justify-content: center; font-size: 1.125rem; font-weight: 700; color: #fff;">P</div>
-            <div>
-              <div style="font-size: 0.9375rem; font-weight: 600; color: var(--color-text-primary);">Priya S.</div>
-              <div style="font-size: 0.75rem; color: var(--color-text-secondary);">Small Business Owner</div>
-            </div>
-          </div>
-          <p style="font-size: 0.875rem; line-height: 1.7; color: var(--color-text-secondary);">
-            "The budget tracking with category breakdowns is a game changer. I can see exactly where my business expenses are going each month. Highly recommend the Pro plan for sync!"
-          </p>
-          <div style="margin-top: var(--space-md); color: var(--color-gold); font-size: 0.875rem;">★★★★★</div>
-        </div>
-
-        <!-- Sample Testimonial 3 -->
-        <div class="feature-card reveal reveal-delay-2">
-          <div style="display: flex; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
-            <div style="width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #FFC857, #FFB300); display: flex; align-items: center; justify-content: center; font-size: 1.125rem; font-weight: 700; color: #fff;">R</div>
-            <div>
-              <div style="font-size: 0.9375rem; font-weight: 600; color: var(--color-text-primary);">Rahul K.</div>
-              <div style="font-size: 0.75rem; color: var(--color-text-secondary);">Software Engineer</div>
-            </div>
-          </div>
-          <p style="font-size: 0.875rem; line-height: 1.7; color: var(--color-text-secondary);">
-            "Tried a dozen expense trackers. This one stuck because of the smart privacy auto-hide, the smooth animations, and the fact that my data stays on my phone. Brilliant."
-          </p>
-          <div style="margin-top: var(--space-md); color: var(--color-gold); font-size: 0.875rem;">★★★★★</div>
-        </div>
-      </div>
-
-      <p style="text-align: center; font-size: 0.75rem; color: var(--color-text-secondary); opacity: 0.5; margin-top: var(--space-lg);">
-        ⚡  testimonials based on user feedback themes — more reviews available on Google Play
-      </p>
-    </div>
-  </section>
-
-  <!-- ==========================================================
-     USER MANUAL SECTION
-     ========================================================== -->
-  <section class="section" id="manual" aria-label="User Manual">
-    <div class="section-inner">
-      <div class="section-header">
-        <div class="section-badge reveal">📖 User Manual</div>
-        <h2 class="heading-lg reveal reveal-delay-1">Every Screen, <span class="text-gradient">Explained</span></h2>
-        <p class="body-lg reveal reveal-delay-2" style="margin-top: var(--space-md); max-width: 560px; margin-left: auto; margin-right: auto;">
-          A complete, screen-by-screen guide to the app — what every screen does, what each element on
-          it is for, and exactly how to use it. No sign-up needed to read it.
-        </p>
-      </div>
-
-      <div class="features-grid">
-        <div class="feature-card reveal">
-          <div class="feature-icon">🗺️</div>
+      <div class="manual-grid">
+        <article class="manual-card">
+          <i data-lucide="map" class="ic" aria-hidden="true"></i>
           <h3>Every screen mapped</h3>
-          <p>From onboarding and app lock to analytics, budgets, funds and goals — all 31 screens listed with how you reach each one.</p>
-        </div>
-        <div class="feature-card reveal reveal-delay-1">
-          <div class="feature-icon">🧩</div>
-          <h3>Element-by-element detail</h3>
-          <p>Each screen lists its buttons, toggles and cards, what they do, and the exact steps to use them.</p>
-        </div>
-        <div class="feature-card reveal reveal-delay-2">
-          <div class="feature-icon">🔎</div>
+          <p>From onboarding and app lock to analytics, budgets, funds and goals. All 31 screens, with how you reach each one.</p>
+        </article>
+        <article class="manual-card">
+          <i data-lucide="puzzle" class="ic" aria-hidden="true"></i>
+          <h3>Element by element</h3>
+          <p>Each screen lists its buttons, toggles and cards, what they do, and the steps to use them.</p>
+        </article>
+        <article class="manual-card">
+          <i data-lucide="search" class="ic" aria-hidden="true"></i>
           <h3>Searchable and printable</h3>
-          <p>Jump to any screen from the sidebar, filter by feature, or print the whole guide as a PDF.</p>
-        </div>
+          <p>Jump to a screen from the sidebar, filter by feature, or print the whole guide as a PDF.</p>
+        </article>
       </div>
 
-      <div class="cta-actions reveal" style="margin-top: var(--space-2xl);">
-        <a href="user-manual.html" class="btn btn-primary btn-lg">Open the User Manual</a>
-        <a href="#faq" class="btn btn-secondary btn-lg">Read the FAQ</a>
+      <div class="manual-actions">
+        <a href="user-manual.html" class="btn btn-primary">Open the manual</a>
+        <a href="#faq" class="btn btn-quiet">Read the FAQ</a>
       </div>
     </div>
   </section>
 
   <!-- ==========================================================
-     CTA SECTION
+     CTA
      ========================================================== -->
-  <section class="cta-section section" id="cta" aria-label="Call to Action">
-    <div class="section-inner">
-      <div class="section-badge reveal">🚀 Get Started Today</div>
-      <h2 class="heading-lg reveal reveal-delay-1">
-        Ready to <span class="text-gradient">Take Control</span><br>
-        of Your Finances?
-      </h2>
-      <p class="body-lg reveal reveal-delay-2">
-        Join thousands of users who've transformed their financial habits.<br>
-        Free to start. Premium when you need it.
-      </p>
-      <div class="cta-actions reveal reveal-delay-3">
-        <a href="https://play.google.com/store/apps/details?id=com.mknlabs.expensetracker" class="google-play-btn" aria-label="Get it on Google Play" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+  <section class="section cta" id="cta" aria-label="Download">
+    <div class="section-inner cta-inner">
+      <p class="eyebrow">Android &middot; Free plan</p>
+      <h2 class="heading-lg">Start with one entry</h2>
+      <p class="body-lg">Log today's first spend, then set one budget. The app does the counting.</p>
+
+      <div class="cta-actions">
+        <a href="https://play.google.com/store/apps/details?id=com.mknlabs.expensetracker" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199l2.807 1.626a1 1 0 0 1 0 1.732l-2.807 1.626L15.206 12l2.492-2.492zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
           </svg>
           Get it on Google Play
         </a>
-        <a href="#features" class="btn btn-secondary btn-lg">Explore Features</a>
+        <a href="#features" class="btn btn-quiet btn-lg">Read the features</a>
       </div>
-      <p class="cta-small-text reveal reveal-delay-4">
-        No account required. No credit card. 100% offline-first.
-      </p>
+
+      <p class="cta-note">No account required. No credit card. Offline first.</p>
     </div>
   </section>
 
@@ -1014,10 +831,11 @@
   <footer class="footer" role="contentinfo">
     <div class="footer-inner">
       <div class="footer-brand">
-        <p>
-          Premium by Design, Private by Nature. A beautifully crafted expense tracker 
-          for the modern user who values financial clarity and a premium interface experience.
-        </p>
+        <a href="#hero" class="nav-logo" aria-label="Expense Tracker home">
+          <img src="assets/images/app-icon.webp" alt="" width="24" height="24">
+          <span>Expense Tracker</span>
+        </a>
+        <p>An offline-first expense tracker for Android. Built by MKN Labs.</p>
       </div>
 
       <div>
@@ -1025,42 +843,40 @@
         <div class="footer-links">
           <a href="#features">Features</a>
           <a href="#premium">Pricing</a>
-          <a href="#how-it-works">How It Works</a>
+          <a href="#how-it-works">How it works</a>
           <a href="#faq">FAQ</a>
-          <a href="user-manual.html">User Manual</a>
+          <a href="user-manual.html">User manual</a>
         </div>
       </div>
 
       <div>
         <h4 class="footer-heading">Legal</h4>
         <div class="footer-links">
-          <a href="https://expense-tracker-2ea00.web.app/privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
-          <a href="https://expense-tracker-2ea00.web.app/terms.html" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>
-          <a href="https://expense-tracker-2ea00.web.app/delete-account.html" target="_blank" rel="noopener noreferrer">Delete Account &amp; Data</a>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="terms.html">Terms</a>
+          <a href="delete-account.html">Delete account and data</a>
         </div>
       </div>
 
       <div>
-        <h4 class="footer-heading">Connect</h4>
+        <h4 class="footer-heading">Contact</h4>
         <div class="footer-links">
-          <a href="mailto:mknlabs.dev@gmail.com" rel="noopener noreferrer">📧 mknlabs.dev@gmail.com</a>
-          <a href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="mailto:mknlabs.dev@gmail.com?subject=Expense%20Tracker%20-%20Feedback" target="_blank" rel="noopener noreferrer">Send Feedback</a>
-          <a href="mailto:mknlabs.dev@gmail.com?subject=Expense%20Tracker%20-%20Bug%20Report" target="_blank" rel="noopener noreferrer">Report Bug</a>
+          <a href="mailto:mknlabs.dev@gmail.com">mknlabs.dev@gmail.com</a>
+          <a href="mailto:mknlabs.dev@gmail.com?subject=Expense%20Tracker%20-%20Feedback">Send feedback</a>
+          <a href="mailto:mknlabs.dev@gmail.com?subject=Expense%20Tracker%20-%20Bug%20Report">Report a bug</a>
+          <a href="https://play.google.com/store/apps/details?id=com.mknlabs.expensetracker" target="_blank" rel="noopener noreferrer">Google Play</a>
         </div>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <span>© 2026 MKN Labs. All rights reserved.</span>
-      <span>Crafted with ❤️ By Mkn Labs</span>
+      <span>&copy; 2026 MKN Labs</span>
+      <span>Track every rupee</span>
     </div>
   </footer>
 
-  <!-- JavaScript -->
+  <script src="js/lucide.min.js" defer></script>
   <script src="js/app.js" defer></script>
   <script src="js/animations.js" defer></script>
-  <script src="js/carousel.js" defer></script>
 </body>
 </html>

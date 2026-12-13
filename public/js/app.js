@@ -443,55 +443,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Add active style for nav
-  const style = document.createElement('style');
-  style.textContent = `
-    .nav-link.active {
-      color: var(--color-primary);
-    }
-    .nav-link.active::after {
-      transform: scaleX(1);
-    }
-  `;
-  document.head.appendChild(style);
-
   window.addEventListener('scroll', updateActiveSection, { passive: true });
   updateActiveSection();
 
   // ==========================================================
-  // 12. Parallax effect on hero
-  // ==========================================================
-  const heroSection = document.querySelector('.hero');
-  let ticking = false;
-
-  function handleParallax() {
-    if (!heroSection) return;
-
-    const scrollY = window.scrollY;
-    const heroHeight = heroSection.offsetHeight;
-
-    // Only apply when hero is visible
-    if (scrollY < heroHeight) {
-      const parallaxElements = heroSection.querySelectorAll('.parallax');
-      parallaxElements.forEach(el => {
-        const speed = parseFloat(el.getAttribute('data-speed') || '0.3');
-        el.style.transform = `translateY(${scrollY * speed}px)`;
-      });
-    }
-  }
-
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      window.requestAnimationFrame(() => {
-        handleParallax();
-        ticking = false;
-      });
-      ticking = true;
-    }
-  }, { passive: true });
-
-  // ==========================================================
-  // 13. Keyboard accessibility
+  // 12. Keyboard accessibility
   // ==========================================================
   // Make interactive elements focusable where needed
   document.querySelectorAll('.feature-card, .why-card').forEach(card => {
@@ -537,6 +493,5 @@ document.addEventListener('DOMContentLoaded', () => {
   window.openLightbox = openLightbox;
   window.closeLightbox = closeLightbox;
 
-  console.log('🚀 Expense Tracker: Budget & Spend — Landing Page loaded');
-  console.log('📱 Premium by Design, Private by Nature');
+  console.log('Expense Tracker: Budget & Spend — landing page loaded');
 });
