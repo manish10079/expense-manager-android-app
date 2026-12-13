@@ -225,6 +225,26 @@ class RecurringTransactionWorker @AssistedInject constructor(
         var currentRule = rule
         val originalTransaction = transactionRepository.getTransactionById(rule.transactionId) ?: return
 
+        // An old or cloud-restored rule can carry no remaining count. The loop
+        // below treats a null count as one repeat and never writes it back, so
+        // such a series ran forever. Derive the count once from the schedule and
+        // persist it, so it closes like any other rule.
+        if (currentRule.remainingCount == null && !currentRule.isInstallment) {
+            currentRule = currentRule.copy(
+                remainingCount = RecurringScheduleCalculator.remainingOccurrences(
+                    repeatCount = currentRule.repeatCount,
+                    anchorAt = currentRule.anchorAt,
+                    nextRunAt = currentRule.nextRunAt,
+                    frequency = currentRule.frequency
+                )
+            )
+            recurringRuleRepository.upsertRule(currentRule)
+            if (currentRule.remainingCount == 0) {
+                recurringRuleRepository.setEnabled(currentRule.id, false)
+                return
+            }
+        }
+
         // We process as long as nextRunAt is in the past and we have remaining installments
         while (currentRule.nextRunAt <= referenceTime && (currentRule.remainingCount ?: 1) > 0) {
 

@@ -99,6 +99,32 @@ object RecurringScheduleCalculator {
         return dates
     }
 
+    /**
+     * How many occurrences are still to run, from the schedule alone: the series
+     * starts at [anchorAt], and every occurrence before [nextRunAt] already ran.
+     *
+     * Used to repair a rule that carries no stored remaining count — an old row,
+     * or a rule restored from a cloud doc written before the column existed — so
+     * such a rule still closes when its repeats are spent instead of repeating
+     * forever.
+     */
+    fun remainingOccurrences(
+        repeatCount: Int,
+        anchorAt: Long,
+        nextRunAt: Long,
+        frequency: RecurringFrequency
+    ): Int {
+        if (repeatCount <= 0) return 0
+        val anchor = if (anchorAt > 0L) anchorAt else nextRunAt
+        var done = 0
+        var current = anchor
+        while (done < repeatCount && current < nextRunAt) {
+            done++
+            current = nextOccurrence(current, frequency, anchor)
+        }
+        return (repeatCount - done).coerceAtLeast(0)
+    }
+
     private fun calendarAt(millis: Long): Calendar =
         Calendar.getInstance().apply { timeInMillis = millis }
 

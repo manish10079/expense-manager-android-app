@@ -21,6 +21,7 @@ import com.mknlabs.expensetracker.models.RecurringFrequency
 import com.mknlabs.expensetracker.models.RecurringTransactionRule
 import com.mknlabs.expensetracker.models.RecurringType
 import com.mknlabs.expensetracker.models.Transaction
+import com.mknlabs.expensetracker.utils.RecurringScheduleCalculator
 import com.mknlabs.expensetracker.utils.UiText
 import com.mknlabs.expensetracker.utils.defaultAmountFormatPreferences
 import com.mknlabs.expensetracker.utils.formatCurrencyValue
@@ -292,7 +293,20 @@ class BudgetAndRecurringViewModel @Inject constructor(
                 notificationsEnabled = rule.notificationsEnabled,
                 nextRunAt = rule.nextRunAt,
                 anchorAt = rule.anchorAt,
-                remainingCount = rule.remainingCount,
+                // An old or cloud-restored rule can carry no remaining count.
+                // Derive it from the schedule so the card and the list filter can
+                // still see the series finish instead of running forever. An EMI
+                // rule's count comes from its slot ledger, never from here.
+                remainingCount = rule.remainingCount ?: if (rule.isInstallment) {
+                    null
+                } else {
+                    RecurringScheduleCalculator.remainingOccurrences(
+                        repeatCount = rule.repeatCount,
+                        anchorAt = rule.anchorAt,
+                        nextRunAt = rule.nextRunAt,
+                        frequency = rule.frequency
+                    )
+                },
                 isArchived = rule.isArchived,
                 recurringType = rule.recurringType,
                 installmentTotalMinor = rule.installmentTotalMinor,
@@ -510,10 +524,12 @@ class BudgetAndRecurringViewModel @Inject constructor(
         // Archive is a derived view, never a stored flag: a rule is archived when
         // the user turned it off OR when it is completed (a settled EMI plan, or a
         // regular rule whose repeat count is spent). Active rules are the rest.
+        // Every rule lands in exactly one list: the card builders mark a rule
+        // archived when it is turned off OR finished, so a spent series can no
+        // longer fall out of both lists (it used to be dropped from the active
+        // list by a progress check that the archive never applied).
         val archivedRecurring = allRecurring.filter { it.isArchived }
-        val activeRecurring = (allRecurring - archivedRecurring.toSet()).filter {
-            it.isInstallment || it.currentInstallment <= it.totalInstallments
-        }
+        val activeRecurring = allRecurring.filterNot { it.isArchived }
 
         val categoryTrackedMap = mutableMapOf<Int, MutableList<String>>()
         monthlyBudgets.forEach { budgetEntry ->
@@ -818,12 +834,21 @@ private fun buildRegularExpense(
     )
     val nextDueAt = recurringEntry.nextRunAt.takeIf { it > 0L } ?: anchorDerived.first
     val nextIndex = anchorDerived.second
-    val accent = recurringAccent(
-        isEnabled = recurringEntry.isEnabled,
-        frequency = recurringEntry.frequency,
-        nextDueAt = nextDueAt,
-        referenceTime = referenceTime
-    )
+    // The same finish rule the archive and the list filter use: a regular series
+    // is done once no repeat is left. Its card then reads ALL SETTLED, like a
+    // settled EMI plan, instead of advertising the last (past) due date.
+    val remaining = recurringEntry.remainingCount ?: (recurringEntry.repeatCount - nextIndex)
+    val isDone = remaining <= 0
+    val accent = when {
+        !recurringEntry.isEnabled -> BudgetAccent.Disabled
+        isDone -> BudgetAccent.Primary
+        else -> recurringAccent(
+            isEnabled = true,
+            frequency = recurringEntry.frequency,
+            nextDueAt = nextDueAt,
+            referenceTime = referenceTime
+        )
+    }
 
     return BudgetRecurringExpenseUi(
         id = recurringEntry.id,
@@ -834,11 +859,16 @@ private fun buildRegularExpense(
         frequency = recurringEntry.frequency,
         frequencyLabel = recurringEntry.frequency.label.uppercase(Locale.getDefault()),
         repeatCount = recurringEntry.repeatCount,
-        currentInstallment = nextIndex,
+        currentInstallment = if (recurringEntry.repeatCount > 0) {
+            nextIndex.coerceIn(0, recurringEntry.repeatCount)
+        } else {
+            nextIndex
+        },
         totalInstallments = recurringEntry.repeatCount,
         sourceDateLabel = UiText.res(R.string.format_started_date, recurringDateFormatter.format(Date(transaction.createdAt))),
-        dueLabel = dueLabelFor(nextDueAt, referenceTime),
-        isDueSoon = isNearDue(nextDueAt, referenceTime),
+        dueLabel = if (isDone) UiText.res(R.string.label_all_settled)
+        else dueLabelFor(nextDueAt, referenceTime),
+        isDueSoon = !isDone && isNearDue(nextDueAt, referenceTime),
         dueAmountLabel = formatCurrencyValue(transaction.amount, currencyId, amountFormatPreferences),
         icon = category.icon,
         colorHex = category.colorHex,
@@ -847,8 +877,8 @@ private fun buildRegularExpense(
         nextDueAt = nextDueAt,
         isEnabled = recurringEntry.isEnabled,
         notificationsEnabled = recurringEntry.notificationsEnabled,
-        isArchived = recurringEntry.isArchived,
-        isCompleted = recurringEntry.remainingCount != null && recurringEntry.remainingCount <= 0,
+        isArchived = recurringEntry.isArchived || isDone,
+        isCompleted = isDone,
         installmentTotalAmount = transaction.amount * (if (recurringEntry.repeatCount > 0) recurringEntry.repeatCount else 1),
         installmentPerAmount = transaction.amount,
         // An EMI plan built from this rule starts where the SERIES started — the
@@ -890,17 +920,20 @@ private fun buildInstallmentExpense(
     val nextDueAt = nextPendingDueAt ?: recurringEntry.nextRunAt
 
     // A plan is finished once there is nothing left to act on — every slot PAID
-    // or SKIPPED. That is the same definition the schedule uses to disable a
-    // settled rule, so the two can never disagree about whether a plan is over.
-    // Completion used to be read off the paid count alone, which left a plan
-    // whose remaining slots were all skipped advertising the rule's parked
-    // (past) date as a next due date it would never actually reach.
-    val allSlotsSettled = occurrences.isNotEmpty() && nextPendingDueAt == null
+    // or SKIPPED — AND the ledger covers the whole plan. That is the same
+    // definition the schedule uses to disable a settled rule, so the two can
+    // never disagree about whether a plan is over.
+    // plan. A partial ledger (a restored or half-synced plan) must never read ALL
+    // SETTLED while money is still owed, and a stored status must not either: it
+    // is only trusted when no ledger exists to check it against.
+    val ledgerComplete = occurrences.isNotEmpty() &&
+        nextPendingDueAt == null &&
+        (totalCount <= 0 || occurrences.size >= totalCount)
 
     val planStatus = recurringEntry.installmentStatus
-    val isDone = planStatus == InstallmentStatus.COMPLETED ||
-        allSlotsSettled ||
-        (totalCount > 0 && paidCount >= totalCount)
+    val isDone = planStatus == InstallmentStatus.CANCELLED ||
+        ledgerComplete ||
+        (occurrences.isEmpty() && planStatus == InstallmentStatus.COMPLETED)
     val accent = when {
         !recurringEntry.isEnabled -> BudgetAccent.Disabled
         isDone -> BudgetAccent.Primary
@@ -959,7 +992,7 @@ private fun buildInstallmentExpense(
         installmentRemainingLabel = remainingLabel,
         installmentProgressFraction = if (totalCount <= 0) 0f
         else (paidCount.toFloat() / totalCount).coerceIn(0f, 1f),
-        isArchived = recurringEntry.isArchived,
+        isArchived = recurringEntry.isArchived || isDone,
         isCompleted = isDone,
         installmentPlanStatus = if (isDone) InstallmentStatus.COMPLETED else planStatus,
         firstDueAt = occurrences.minOfOrNull { it.dueAt } ?: recurringEntry.nextRunAt,

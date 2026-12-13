@@ -305,6 +305,111 @@ class BudgetAndRecurringViewModelTest {
         assertEquals(2, card.totalInstallments)
     }
 
+    /**
+     * A regular series whose repeats are spent is finished exactly like an EMI
+     * plan: it leaves the active list and its card headlines ALL SETTLED instead
+     * of an old due date.
+     */
+    @Test
+    fun `a regular rule with no repeat left reads ALL SETTLED in the archive`() = runTest {
+        val now = System.currentTimeMillis()
+        val rule = RecurringTransactionRule(
+            id = RULE_ID, transactionId = TEMPLATE_ID, frequency = RecurringFrequency.Monthly,
+            repeatCount = 6, isEnabled = false, remainingCount = 0,
+            anchorAt = now - 200L * DAY_MILLIS, nextRunAt = now - 20L * DAY_MILLIS
+        )
+
+        viewModel.updateInputs(
+            transactions = listOf(templateTransaction()),
+            categories = listOf(category()),
+            currencyId = DEFAULT_CURRENCY_ID,
+            amountFormatPreferences = defaultAmountFormatPreferences,
+            recurringRules = listOf(rule),
+            monthStartDay = 1
+        )
+
+        val state = viewModel.uiState.value
+        assertTrue(state.recurringExpenses.isEmpty())
+        val card = state.archivedRecurringExpenses.single()
+        assertEquals(
+            "a spent series must not advertise a next due date",
+            R.string.label_all_settled,
+            (card.dueLabel as UiText.StringResource).resId
+        )
+        assertTrue(card.isCompleted)
+    }
+
+    /**
+     * A rule stored without a remaining count still closes: the count is derived
+     * from the schedule, so the series cannot fall out of both lists (or keep
+     * running forever).
+     */
+    @Test
+    fun `a rule with no stored remaining count is finished once its schedule is spent`() = runTest {
+        val now = System.currentTimeMillis()
+        val rule = RecurringTransactionRule(
+            id = RULE_ID, transactionId = TEMPLATE_ID, frequency = RecurringFrequency.Daily,
+            repeatCount = 10, isEnabled = true, remainingCount = null,
+            anchorAt = now - 10L * DAY_MILLIS, nextRunAt = now
+        )
+
+        viewModel.updateInputs(
+            transactions = listOf(templateTransaction()),
+            categories = listOf(category()),
+            currencyId = DEFAULT_CURRENCY_ID,
+            amountFormatPreferences = defaultAmountFormatPreferences,
+            recurringRules = listOf(rule),
+            monthStartDay = 1
+        )
+
+        val state = viewModel.uiState.value
+        assertTrue(state.recurringExpenses.isEmpty())
+        val card = state.archivedRecurringExpenses.single()
+        assertTrue(card.isCompleted)
+        assertEquals(
+            R.string.label_all_settled,
+            (card.dueLabel as UiText.StringResource).resId
+        )
+    }
+
+    /**
+     * A stored COMPLETED status must never hide an open slot: only the ledger can
+     * say a plan is finished.
+     */
+    @Test
+    fun `a pending slot keeps a stale completed plan unsettled`() = runTest {
+        val now = System.currentTimeMillis()
+        val rule = RecurringTransactionRule(
+            id = RULE_ID, transactionId = TEMPLATE_ID, frequency = RecurringFrequency.Monthly,
+            repeatCount = 3, isEnabled = true, remainingCount = 1,
+            anchorAt = now - 90L * DAY_MILLIS, nextRunAt = now + 5L * DAY_MILLIS,
+            recurringType = RecurringType.INSTALLMENT,
+            installmentTotalMinor = 30_000L, installmentAmountMinor = 10_000L,
+            installmentTotalCount = 3, installmentStatus = InstallmentStatus.COMPLETED
+        )
+        fakeOccurrences.value = listOf(
+            occurrence("1", now - 90L * DAY_MILLIS, InstallmentOccurrenceStatus.PAID, paidAt = now - 90L * DAY_MILLIS),
+            occurrence("2", now - 60L * DAY_MILLIS, InstallmentOccurrenceStatus.PAID, paidAt = now - 60L * DAY_MILLIS),
+            occurrence("3", now + 5L * DAY_MILLIS, InstallmentOccurrenceStatus.PENDING)
+        )
+
+        viewModel.updateInputs(
+            transactions = listOf(templateTransaction()),
+            categories = listOf(category()),
+            currencyId = DEFAULT_CURRENCY_ID,
+            amountFormatPreferences = defaultAmountFormatPreferences,
+            recurringRules = listOf(rule),
+            monthStartDay = 1
+        )
+
+        val card = viewModel.uiState.value.recurringExpenses.single()
+        assertFalse(card.isCompleted)
+        assertNotEquals(
+            R.string.label_all_settled,
+            (card.dueLabel as UiText.StringResource).resId
+        )
+    }
+
     @Test
     fun `converting a regular rule prefills its own creation date, not the template's`() = runTest {
         val created = System.currentTimeMillis() - 200L * DAY_MILLIS

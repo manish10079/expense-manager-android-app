@@ -338,6 +338,17 @@ class RecurringRuleRepository @Inject constructor(
             ?: live.maxOfOrNull { it.dueAt }
             ?: System.currentTimeMillis()
         val settled = pending.isEmpty() && live.isNotEmpty()
+        // The stored plan status is derived here, the same way the card derives
+        // it from the ledger: a plan whose every slot is settled is COMPLETED,
+        // and one that has an open slot again (an undone payment or skip) is
+        // ACTIVE. A CANCELLED plan is the user's own decision, never rewritten.
+        val totalCount = rule.installmentTotalCount ?: 0
+        val planStatus = when {
+            rule.installmentStatus == InstallmentStatus.CANCELLED -> InstallmentStatus.CANCELLED
+            settled && (totalCount <= 0 || live.size >= totalCount) -> InstallmentStatus.COMPLETED
+            pending.isNotEmpty() -> InstallmentStatus.ACTIVE
+            else -> rule.installmentStatus
+        }
         // Only rewrite the alert marker when the tracked slot actually changed,
         // so the current occurrence's already-fired windows survive.
         val trackedChanged = entity.nextRunAt != nextRunAt
@@ -345,6 +356,7 @@ class RecurringRuleRepository @Inject constructor(
             nextRunAt = nextRunAt,
             remainingCount = pending.size,
             isEnabled = if (settled) false else (rule.isEnabled || entity.remainingCount == 0),
+            installmentStatus = planStatus,
             lastNotifiedWindowDays = if (trackedChanged) null else entity.lastNotifiedWindowDays,
             updatedAt = System.currentTimeMillis(),
             syncState = SyncState.PENDING_UPLOAD
@@ -352,6 +364,7 @@ class RecurringRuleRepository @Inject constructor(
         if (synced.nextRunAt != entity.nextRunAt ||
             synced.remainingCount != entity.remainingCount ||
             synced.isEnabled != entity.isEnabled ||
+            synced.installmentStatus != entity.installmentStatus ||
             synced.lastNotifiedWindowDays != entity.lastNotifiedWindowDays
         ) {
             dao.upsert(synced.toEntity())
@@ -461,16 +474,20 @@ class RecurringRuleRepository @Inject constructor(
                         updatedAt = now
                     )
                 }
-                val rule = dao.getById(occurrence.ruleId)?.toDomain()
-                if (rule != null && rule.installmentStatus == InstallmentStatus.COMPLETED) {
-                    dao.upsert(
-                        rule.copy(
-                            installmentStatus = InstallmentStatus.ACTIVE,
-                            updatedAt = now,
-                            syncState = SyncState.PENDING_UPLOAD
-                        ).toEntity()
-                    )
-                }
+            }
+            // Any undo re-opens a slot, so a plan completed by the settlement
+            // just undone must stop claiming completion — including one that
+            // was closed by a skip rather than by a payment. It used to be
+            // reset only for paid slots, which left a stale COMPLETED behind.
+            val reopenedRule = dao.getById(occurrence.ruleId)?.toDomain()
+            if (reopenedRule != null && reopenedRule.installmentStatus == InstallmentStatus.COMPLETED) {
+                dao.upsert(
+                    reopenedRule.copy(
+                        installmentStatus = InstallmentStatus.ACTIVE,
+                        updatedAt = now,
+                        syncState = SyncState.PENDING_UPLOAD
+                    ).toEntity()
+                )
             }
             // The re-opened slot may be the earliest one again and the plan may
             // have been closed by the settlement we just undid — re-derive the

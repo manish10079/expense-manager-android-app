@@ -94,10 +94,14 @@ data class RecurringTransactionRule(
      * EMI plan, or a regular rule with nothing left to run) is archived too.
      * Unarchiving therefore just flips [isEnabled] back on — there is no column
      * to keep in sync, and no migration.
+     *
+     * [installmentStatus] is deliberately not part of this test: it is derived
+     * from the slot ledger, and a stale COMPLETED must never hide a plan whose
+     * slots are still owed. A closed plan carries no pending slot, so its
+     * [remainingCount] is zero and it is archived here anyway.
      */
     val isArchived: Boolean
         get() = !isEnabled ||
-            installmentStatus == InstallmentStatus.COMPLETED ||
             (remainingCount != null && remainingCount <= 0)
 
     /** True when this rule carries an EMI/loan plan. */
