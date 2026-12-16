@@ -75,6 +75,7 @@ fun resolveBackNavigationRoute(
         AppRoute.NotificationSettings,
         AppRoute.ConnectedDevices,
         AppRoute.MembershipDetails -> AppRoute.Settings
+        AppRoute.NotificationHistory -> AppRoute.NotificationSettings
         // Create-a-category is opened from Category Management, so Back returns to
         // the screen it came from. Left unmapped it fell into `else -> null`, which
         // disables the scaffold's back handler and sends the app to the background.

@@ -20,6 +20,7 @@ enum class AppRoute(
     About("about", false),
     ReferAFriend("refer_a_friend", false),
     NotificationSettings("notification_settings", false),
+    NotificationHistory("notification_history", false),
     Profile("profile", false),
     ConnectedDevices("connected_devices", false),
     AddTransaction("add_transaction", false),

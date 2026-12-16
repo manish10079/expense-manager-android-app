@@ -135,6 +135,16 @@ import com.mknlabs.expensetracker.core.ui.theme.isDark
 import com.mknlabs.expensetracker.core.ui.theme.transparent
 import com.mknlabs.expensetracker.utils.UiText
 import androidx.compose.ui.res.stringResource
+import com.adamglin.PhosphorIcons
+import com.adamglin.phosphoricons.Regular
+import com.adamglin.phosphoricons.regular.BellRinging
+import com.adamglin.phosphoricons.regular.ChartBar
+import com.adamglin.phosphoricons.regular.Clock
+import com.adamglin.phosphoricons.regular.CloudCheck
+import com.adamglin.phosphoricons.regular.PiggyBank
+import com.adamglin.phosphoricons.regular.Repeat
+import com.adamglin.phosphoricons.regular.Sparkle
+import com.adamglin.phosphoricons.regular.Wallet
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
@@ -150,7 +160,9 @@ internal fun InboxList(
     onToggleSelection: (String) -> Unit,
     onDelete: (String) -> Unit,
     onSwipeDelete: (String) -> Unit,
-    onArrivalHandled: (String) -> Unit
+    onArrivalHandled: (String) -> Unit,
+    onAppNotificationClicked: (Long) -> Unit,
+    onDeleteAppNotification: (Long) -> Unit
 ) {
     val listState = rememberLazyListState()
 
@@ -248,6 +260,28 @@ internal fun InboxList(
                             },
                             onLongClick = { onToggleSelection(item.id) },
                             onDelete = { onDelete(item.id) }
+                        )
+                    }
+                }
+
+                is SmsInboxListItemUi.AppNotification -> {
+                    val item = row.item
+                    SwipeToDeleteCard(
+                        enabled = !uiState.isSelectionMode,
+                        onDelete = { onDeleteAppNotification(item.entityId) },
+                        modifier = Modifier.animateItem()
+                    ) {
+                        AppNotificationCard(
+                            item = item,
+                            onClick = {
+                                if (uiState.isSelectionMode) {
+                                    onToggleSelection(item.id)
+                                } else if (!item.isRead) {
+                                    onAppNotificationClicked(item.entityId)
+                                }
+                            },
+                            onLongClick = { onToggleSelection(item.id) },
+                            onDelete = { onDeleteAppNotification(item.entityId) }
                         )
                     }
                 }
@@ -473,7 +507,12 @@ internal fun DetectionCard(
 }
 
 @Composable
-internal fun ClearAllFooter(onClearAll: () -> Unit) {
+internal fun ClearAllFooter(
+    hasDetections: Boolean,
+    readNotificationCount: Int,
+    onClearAll: () -> Unit,
+    onClearReadNotifications: () -> Unit
+) {
     val scheme = MaterialTheme.colorScheme
     val cardColors = settingsGroupCardColors()
     val shape = RoundedCornerShape(12.dp)
@@ -482,39 +521,72 @@ internal fun ClearAllFooter(onClearAll: () -> Unit) {
         tonalElevation = 0.dp,
         shadowElevation = 0.dp
     ) {
-        Box(
+        Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .border(BorderStroke(1.dp, scheme.outlineVariant.copy(alpha = 0.4f)))
-                .padding(16.dp)
+                .padding(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(shape)
-                    .background(cardColors.containerColor)
-                    .then(
-                        cardColors.border?.let { Modifier.border(it, shape) } ?: Modifier
+            if (readNotificationCount > 0) {
+                Row(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(shape)
+                        .background(cardColors.containerColor)
+                        .then(
+                            cardColors.border?.let { Modifier.border(it, shape) } ?: Modifier
+                        )
+                        .clickable(onClick = onClearReadNotifications)
+                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    Text(
+                        text = stringResource(id = R.string.action_clear_read_notifications),
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = scheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
-                    .clickable(onClick = onClearAll)
-                    .padding(horizontal = 20.dp, vertical = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center
-            ) {
-                Text(
-                    text = stringResource(id = R.string.action_sms_inbox_clear_all_pending),
-                    style = MaterialTheme.typography.labelLarge,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = scheme.onSurface
-                )
+                }
+            }
+            if (hasDetections) {
+                Row(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(shape)
+                        .background(cardColors.containerColor)
+                        .then(
+                            cardColors.border?.let { Modifier.border(it, shape) } ?: Modifier
+                        )
+                        .clickable(onClick = onClearAll)
+                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    Text(
+                        text = stringResource(id = R.string.action_sms_inbox_clear_all_pending),
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = scheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
             }
         }
     }
 }
 
 @Composable
-internal fun EmptyInbox(filter: SmsInboxFilter) {
+internal fun EmptyInbox(
+    selectedFilters: Set<NotificationCenterFilter>,
+    searchQuery: String
+) {
+    val isFiltered = selectedFilters.isNotEmpty() || searchQuery.isNotBlank()
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -524,9 +596,10 @@ internal fun EmptyInbox(filter: SmsInboxFilter) {
     ) {
         Text(
             text = stringResource(
-                id = when (filter) {
-                    SmsInboxFilter.ALL -> R.string.label_sms_inbox_empty_title
-                    else -> R.string.label_sms_inbox_empty_filtered_title
+                id = if (isFiltered) {
+                    R.string.label_sms_inbox_empty_filtered_title
+                } else {
+                    R.string.msg_no_notifications_history
                 }
             ),
             style = MaterialTheme.typography.titleMedium
@@ -538,5 +611,120 @@ internal fun EmptyInbox(filter: SmsInboxFilter) {
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
+}
+
+@Composable
+private fun AppNotificationCard(
+    item: AppNotificationItemUi,
+    onClick: () -> Unit,
+    onLongClick: () -> Unit,
+    onDelete: () -> Unit
+) {
+    val scheme = MaterialTheme.colorScheme
+    val isUnread = !item.isRead
+    val baseColors = settingsGroupCardColors()
+    val cardColors = when {
+        item.isSelected -> baseColors.copy(border = BorderStroke(1.dp, scheme.accentInk))
+        isUnread -> baseColors.copy(border = BorderStroke(1.dp, scheme.accentInk.copy(alpha = 0.45f)))
+        else -> baseColors
+    }
+    val unreadDesc = stringResource(id = R.string.desc_unread_indicator)
+
+    AppCard(
+        onClick = onClick,
+        onLongClick = onLongClick,
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        colors = cardColors
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp, top = 14.dp, end = 8.dp, bottom = 14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(36.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(scheme.accentSoft),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = appNotificationIconForType(item.type),
+                    contentDescription = null,
+                    tint = scheme.accentInk,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
+
+            Spacer(modifier = Modifier.width(12.dp))
+
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(3.dp)
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text(
+                        text = item.title,
+                        style = MaterialTheme.typography.titleSmall.copy(
+                            fontWeight = if (isUnread) FontWeight.Bold else FontWeight.Medium
+                        ),
+                        color = scheme.onSurface,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false)
+                    )
+                    if (isUnread) {
+                        Box(
+                            modifier = Modifier
+                                .size(8.dp)
+                                .clip(CircleShape)
+                                .background(scheme.accentInk)
+                                .semantics { contentDescription = unreadDesc }
+                        )
+                    }
+                }
+                if (item.message.isNotBlank()) {
+                    Text(
+                        text = item.message,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = scheme.onSurfaceVariant,
+                        maxLines = 3,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                Text(
+                    text = item.timeText,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = scheme.onSurfaceVariant
+                )
+            }
+
+            IconButton(onClick = onDelete) {
+                Icon(
+                    imageVector = Icons.Rounded.Delete,
+                    contentDescription = stringResource(id = R.string.action_delete),
+                    tint = scheme.onSurfaceVariant
+                )
+            }
+        }
+    }
+}
+
+private fun appNotificationIconForType(type: String): ImageVector = when (type) {
+    SmsInboxViewModel.TYPE_BUDGET_ALERT -> PhosphorIcons.Regular.Wallet
+    SmsInboxViewModel.TYPE_GOAL_MILESTONE -> PhosphorIcons.Regular.PiggyBank
+    SmsInboxViewModel.TYPE_LARGE_TRANSACTION -> PhosphorIcons.Regular.ChartBar
+    SmsInboxViewModel.TYPE_WEEKLY_SUMMARY -> PhosphorIcons.Regular.Clock
+    SmsInboxViewModel.TYPE_RECURRING_BILL -> PhosphorIcons.Regular.Repeat
+    SmsInboxViewModel.TYPE_SYNC_FAILED,
+    SmsInboxViewModel.TYPE_AUTO_BACKUP_FAILED,
+    SmsInboxViewModel.TYPE_CLOUD_SECURITY -> PhosphorIcons.Regular.CloudCheck
+    SmsInboxViewModel.TYPE_FINANCIAL_INSIGHT -> PhosphorIcons.Regular.Sparkle
+    else -> PhosphorIcons.Regular.BellRinging
 }
 

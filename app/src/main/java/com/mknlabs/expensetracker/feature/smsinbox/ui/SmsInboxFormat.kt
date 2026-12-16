@@ -149,6 +149,18 @@ internal fun SmsInboxFilter.label(): String = stringResource(
     }
 )
 
+@Composable
+internal fun NotificationCenterFilter.label(): String = stringResource(
+    id = when (this) {
+        NotificationCenterFilter.INCOME_TXN -> R.string.label_notification_filter_income_txn
+        NotificationCenterFilter.EXPENSE_TXN -> R.string.label_notification_filter_expense_txn
+        NotificationCenterFilter.BUDGET -> R.string.title_nav_budget
+        NotificationCenterFilter.GOAL -> R.string.label_notification_filter_goal
+        NotificationCenterFilter.SYNC -> R.string.label_notification_filter_sync
+        NotificationCenterFilter.OTHER -> R.string.label_other
+    }
+)
+
 /**
  * Renders a ViewModel-supplied [UiText] outside composition, for snackbar messages
  * raised from a coroutine. In-composition text still goes through `UiText.asString()`.

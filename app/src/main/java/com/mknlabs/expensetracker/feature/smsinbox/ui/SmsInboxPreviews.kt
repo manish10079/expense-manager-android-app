@@ -224,6 +224,7 @@ internal fun SmsInboxSelectionPreview() {
                 listItems = previewListItems.map { row ->
                     when (row) {
                         is SmsInboxListItemUi.DateHeader -> row
+                        is SmsInboxListItemUi.AppNotification -> row
                         is SmsInboxListItemUi.Detection ->
                             SmsInboxListItemUi.Detection(
                                 row.item.copy(isSelected = row.item.id == "1")

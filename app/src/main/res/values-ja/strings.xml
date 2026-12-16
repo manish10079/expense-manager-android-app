@@ -4735,4 +4735,15 @@
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Proでロック解除</string>
     <string name="msg_profile_gif_too_large">GIFが大きすぎるよ。500 KB以下のGIFを選んでね。</string>
+    <string name="title_notification_history">通知履歴</string>
+    <string name="desc_notification_history">最近のアラートとリマインダーを表示</string>
+    <string name="label_notification_filter_goal">目標</string>
+    <string name="label_notification_filter_sync">同期</string>
+    <string name="msg_no_notifications_history">通知はまだありません</string>
+    <string name="action_mark_all_read">すべて既読にする</string>
+    <string name="action_clear_read_notifications">既読を削除</string>
+    <string name="desc_unread_indicator">未読</string>
+    <string name="label_notification_history_limit">最大 %1$d 件の通知を表示中</string>
+    <string name="label_notification_filter_income_txn">収入取引</string>
+    <string name="label_notification_filter_expense_txn">支出取引</string>
 </resources>

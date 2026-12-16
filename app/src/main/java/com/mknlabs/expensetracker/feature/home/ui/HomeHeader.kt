@@ -155,12 +155,12 @@ internal fun HomeHeaderRow(
 
     val waveRotation = remember { androidx.compose.animation.core.Animatable(0f) }
     var menuExpanded by remember { mutableStateOf(false) }
-    val unreadSms = uiState.smsInboxUnreadCount
+    val unreadNotifications = uiState.smsInboxUnreadCount + uiState.notificationHistoryUnreadCount
     val detectionDotScale = remember { androidx.compose.animation.core.Animatable(1f) }
-    var lastUnreadSms by remember { mutableStateOf(unreadSms) }
-    LaunchedEffect(unreadSms) {
-        val arrived = unreadSms > lastUnreadSms && unreadSms > 0
-        lastUnreadSms = unreadSms
+    var lastUnreadNotifications by remember { mutableStateOf(unreadNotifications) }
+    LaunchedEffect(unreadNotifications) {
+        val arrived = unreadNotifications > lastUnreadNotifications && unreadNotifications > 0
+        lastUnreadNotifications = unreadNotifications
         if (arrived) {
             repeat(4) {
                 detectionDotScale.animateTo(1.4f, tween(180, easing = FastOutSlowInEasing))
@@ -281,7 +281,7 @@ internal fun HomeHeaderRow(
                     )
                 }
             }
-            if (unreadSms > 0) {
+            if (unreadNotifications > 0) {
                 Box(
                     modifier = Modifier
                         .align(Alignment.TopEnd)
@@ -314,15 +314,15 @@ internal fun HomeHeaderRow(
                     horizontalArrangement = Arrangement.spacedBy(Dimens.spacingSmall)
                 ) {
                     Text(
-                        text = stringResource(id = R.string.title_detected_txns),
+                        text = stringResource(id = R.string.title_notifications),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false)
                     )
-                    if (unreadSms > 0) {
-                        TabCountBadge(count = unreadSms, containerColor = MoreButtonDotColor)
+                    if (unreadNotifications > 0) {
+                        TabCountBadge(count = unreadNotifications, containerColor = MoreButtonDotColor)
                     }
                 }
                 Text(

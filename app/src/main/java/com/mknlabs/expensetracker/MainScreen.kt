@@ -50,8 +50,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -92,6 +90,7 @@ import com.mknlabs.expensetracker.monetization.Feature
 import com.mknlabs.expensetracker.monetization.InterstitialPlacement
 import com.mknlabs.expensetracker.core.ui.components.AppLockOverlay
 import com.mknlabs.expensetracker.models.PinVisualMode
+import com.mknlabs.expensetracker.core.ui.components.InAppNotificationBanner
 import com.mknlabs.expensetracker.core.ui.components.MainScaffold
 import com.mknlabs.expensetracker.core.ui.components.PremiumGateSheet
 import com.mknlabs.expensetracker.core.ui.components.AiParseReviewSheet
@@ -124,6 +123,7 @@ import com.mknlabs.expensetracker.utils.toMajorUnits
 import com.mknlabs.expensetracker.utils.BiometricAuthManager
 import com.mknlabs.expensetracker.utils.findFragmentActivity
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.first
@@ -137,6 +137,9 @@ import com.mknlabs.expensetracker.core.ui.theme.AdLoadingText
 
 import com.mknlabs.expensetracker.monetization.FeatureRegistry
 import com.mknlabs.expensetracker.monetization.AccessLevel
+
+/** How long an in-app alert card stays on screen before it slides back up. */
+private const val IN_APP_BANNER_VISIBLE_MS = 2_700L
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -180,13 +183,16 @@ fun MainScreen(
     }
     val lifecycleOwner = LocalLifecycleOwner.current
     val coroutineScope = rememberCoroutineScope()
-    val inAppSnackbarHostState = remember { SnackbarHostState() }
+    // In-app alert card: the newest event is painted at the top of the screen, then
+    // clears itself so the card slides back up after a short beat.
+    var inAppBannerEvent by remember { mutableStateOf<InAppNotificationBus.Event?>(null) }
     LaunchedEffect(Unit) {
-        InAppNotificationBus.events.collect { event ->
-            inAppSnackbarHostState.showSnackbar(
-                message = "${event.title}\n${event.message}"
-            )
-        }
+        InAppNotificationBus.events.collect { event -> inAppBannerEvent = event }
+    }
+    LaunchedEffect(inAppBannerEvent) {
+        val shown = inAppBannerEvent ?: return@LaunchedEffect
+        delay(IN_APP_BANNER_VISIBLE_MS)
+        if (inAppBannerEvent === shown) inAppBannerEvent = null
     }
     val monetizationViewModel: MonetizationViewModel = hiltViewModel()
     val isAdsEnabled by monetizationViewModel.isAdsEnabled.collectAsStateWithLifecycle()
@@ -1275,7 +1281,10 @@ fun MainScreen(
                         onPrepareForExternalActivity = { AppLockPreferences.setLockSuppressed(true) },
                         onQuickVoiceClick = { navigationState.updateShowVoiceInputSheet(true) }
                     )
-                    SnackbarHost(hostState = inAppSnackbarHostState)
+                    InAppNotificationBanner(
+                        event = inAppBannerEvent,
+                        modifier = Modifier.align(Alignment.TopCenter)
+                    )
                 }
             }
         }

@@ -4735,4 +4735,15 @@ privat dari sifat</string>
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Buka dengan Pro</string>
     <string name="msg_profile_gif_too_large">GIF terlalu besar. Pakai GIF 500 KB atau kurang.</string>
+    <string name="title_notification_history">Riwayat notifikasi</string>
+    <string name="desc_notification_history">Lihat peringatan dan pengingat terbaru</string>
+    <string name="label_notification_filter_goal">Target</string>
+    <string name="label_notification_filter_sync">Sinkron</string>
+    <string name="msg_no_notifications_history">Belum ada notifikasi</string>
+    <string name="action_mark_all_read">Tandai semua dibaca</string>
+    <string name="action_clear_read_notifications">Hapus yang dibaca</string>
+    <string name="desc_unread_indicator">Belum dibaca</string>
+    <string name="label_notification_history_limit">Menampilkan hingga %1$d notifikasi</string>
+    <string name="label_notification_filter_income_txn">Transaksi Masuk</string>
+    <string name="label_notification_filter_expense_txn">Transaksi Keluar</string>
 </resources>

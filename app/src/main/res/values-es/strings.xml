@@ -4742,4 +4742,15 @@ privado de verdad</string>
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Desbloquear con Pro</string>
     <string name="msg_profile_gif_too_large">El GIF es demasiado grande. Usa un GIF de 500 KB o menos.</string>
+    <string name="title_notification_history">Historial de notificaciones</string>
+    <string name="desc_notification_history">Ver alertas y recordatorios recientes</string>
+    <string name="label_notification_filter_goal">Meta</string>
+    <string name="label_notification_filter_sync">Sincronización</string>
+    <string name="msg_no_notifications_history">Aún no hay notificaciones</string>
+    <string name="action_mark_all_read">Marcar todo como leído</string>
+    <string name="action_clear_read_notifications">Borrar leídas</string>
+    <string name="desc_unread_indicator">No leída</string>
+    <string name="label_notification_history_limit">Mostrando hasta %1$d notificaciones</string>
+    <string name="label_notification_filter_income_txn">Ingresos</string>
+    <string name="label_notification_filter_expense_txn">Gastos</string>
 </resources>

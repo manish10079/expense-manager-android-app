@@ -15,6 +15,8 @@ import com.mknlabs.expensetracker.data.local.room.dao.InstallmentOccurrenceDao
 import com.mknlabs.expensetracker.data.local.room.dao.PaymentMethodDao
 import com.mknlabs.expensetracker.data.local.room.dao.RecurringRuleDao
 import com.mknlabs.expensetracker.data.local.room.dao.TransactionDao
+import com.mknlabs.expensetracker.data.local.room.dao.TagDao
+import com.mknlabs.expensetracker.data.local.room.dao.NotificationHistoryDao
 import com.mknlabs.expensetracker.data.local.room.dao.CountryCodeDao
 import com.mknlabs.expensetracker.data.local.room.entities.BudgetEntity
 import com.mknlabs.expensetracker.data.local.room.entities.CategoryEntity
@@ -26,7 +28,6 @@ import com.mknlabs.expensetracker.data.local.room.entities.RecurringRuleEntity
 import com.mknlabs.expensetracker.data.local.room.entities.TransactionEntity
 import com.mknlabs.expensetracker.data.local.room.entities.TagEntity
 import com.mknlabs.expensetracker.data.local.room.entities.TransactionTagEntity
-import com.mknlabs.expensetracker.data.local.room.dao.TagDao
 import com.mknlabs.expensetracker.data.local.room.dao.FavoriteTransactionDao
 import com.mknlabs.expensetracker.data.local.room.entities.CountryCodeEntity
 import com.mknlabs.expensetracker.data.local.room.entities.FavoriteTransactionEntity
@@ -34,6 +35,7 @@ import com.mknlabs.expensetracker.data.local.room.dao.DetectedSmsNotificationDao
 import com.mknlabs.expensetracker.data.local.room.dao.FundDao
 import com.mknlabs.expensetracker.data.local.room.entities.DetectedSmsNotificationEntity
 import com.mknlabs.expensetracker.data.local.room.entities.FundEntity
+import com.mknlabs.expensetracker.data.local.room.entities.NotificationHistoryEntity
 import java.io.File
 
 @Database(
@@ -51,9 +53,10 @@ import java.io.File
         DetectedSmsNotificationEntity::class,
         TagEntity::class,
         TransactionTagEntity::class,
-        FundEntity::class
+        FundEntity::class,
+        NotificationHistoryEntity::class
     ],
-    version = 20,
+    version = 21,
     exportSchema = true
 )
 @TypeConverters(RoomConverters::class)
@@ -72,6 +75,7 @@ abstract class ExpenseTrackerDatabase : RoomDatabase() {
     abstract fun detectedSmsNotificationDao(): DetectedSmsNotificationDao
     abstract fun tagDao(): TagDao
     abstract fun fundDao(): FundDao
+    abstract fun notificationHistoryDao(): NotificationHistoryDao
 
     companion object {
         const val DATABASE_NAME = "expense_tracker.db"
@@ -86,8 +90,29 @@ abstract class ExpenseTrackerDatabase : RoomDatabase() {
                     ExpenseTrackerDatabase::class.java,
                     DATABASE_NAME
                 )
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16, MIGRATION_16_17, MIGRATION_17_18, MIGRATION_18_19, MIGRATION_19_20)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16, MIGRATION_16_17, MIGRATION_17_18, MIGRATION_18_19, MIGRATION_19_20, MIGRATION_20_21)
                     .build().also { INSTANCE = it }
+            }
+        }
+
+        /**
+         * Notification history table - added in version 21
+         * Free users: 30 notifications max, Pro users: 100 notifications max
+         */
+        internal val MIGRATION_20_21 = object : Migration(20, 21) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("""
+                    CREATE TABLE IF NOT EXISTS `notification_history` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `type` TEXT NOT NULL,
+                        `title` TEXT NOT NULL,
+                        `message` TEXT NOT NULL,
+                        `timestamp` INTEGER NOT NULL,
+                        `is_read` INTEGER NOT NULL DEFAULT 0
+                    )
+                """.trimIndent())
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_notification_history_timestamp` ON `notification_history` (`timestamp` DESC)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_notification_history_type` ON `notification_history` (`type`)")
             }
         }
 

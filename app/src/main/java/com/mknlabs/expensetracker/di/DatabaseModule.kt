@@ -4,6 +4,7 @@ import android.content.Context
 import com.mknlabs.expensetracker.data.local.room.ExpenseTrackerDatabase
 import com.mknlabs.expensetracker.data.local.room.dao.DetectedSmsNotificationDao
 import com.mknlabs.expensetracker.data.local.room.dao.FundDao
+import com.mknlabs.expensetracker.data.local.room.dao.NotificationHistoryDao
 import com.mknlabs.expensetracker.data.local.room.dao.TagDao
 import dagger.Module
 import dagger.Provides
@@ -61,4 +62,8 @@ object DatabaseModule {
 
     @Provides
     fun provideFundDao(database: ExpenseTrackerDatabase): FundDao = database.fundDao()
+
+    @Provides
+    fun provideNotificationHistoryDao(database: ExpenseTrackerDatabase): NotificationHistoryDao =
+        database.notificationHistoryDao()
 }

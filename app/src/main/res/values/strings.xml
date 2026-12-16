@@ -4864,5 +4864,16 @@
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Unlock with Pro</string>
     <string name="msg_profile_gif_too_large">GIF is too large. Use a GIF of 500 KB or less.</string>
+    <string name="title_notification_history">Notification history</string>
+    <string name="desc_notification_history">View recent alerts and reminders</string>
+    <string name="label_notification_filter_goal">Goal</string>
+    <string name="label_notification_filter_sync">Sync</string>
+    <string name="msg_no_notifications_history">No notifications yet</string>
+    <string name="action_mark_all_read">Mark all read</string>
+    <string name="action_clear_read_notifications">Clear read</string>
+    <string name="desc_unread_indicator">Unread</string>
+    <string name="label_notification_history_limit">Showing up to %1$d notifications</string>
+    <string name="label_notification_filter_income_txn">Income Txn</string>
+    <string name="label_notification_filter_expense_txn">Expense Txn</string>
 </resources>
 

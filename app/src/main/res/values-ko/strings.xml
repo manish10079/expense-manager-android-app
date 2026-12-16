@@ -4711,4 +4711,15 @@
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Pro로 잠금 해제</string>
     <string name="msg_profile_gif_too_large">GIF가 너무 커. 500KB 이하 GIF를 선택해줘.</string>
+    <string name="title_notification_history">알림 기록</string>
+    <string name="desc_notification_history">최근 알림 및 리마인더 보기</string>
+    <string name="label_notification_filter_goal">목표</string>
+    <string name="label_notification_filter_sync">동기화</string>
+    <string name="msg_no_notifications_history">아직 알림이 없습니다</string>
+    <string name="action_mark_all_read">모두 읽음으로 표시</string>
+    <string name="action_clear_read_notifications">읽은 알림 지우기</string>
+    <string name="desc_unread_indicator">읽지 않음</string>
+    <string name="label_notification_history_limit">최대 %1$d개의 알림 표시 중</string>
+    <string name="label_notification_filter_income_txn">수입 거래</string>
+    <string name="label_notification_filter_expense_txn">지출 거래</string>
 </resources>

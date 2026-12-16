@@ -11,6 +11,7 @@ import com.mknlabs.expensetracker.R
 import com.mknlabs.expensetracker.data.constants.DEFAULT_CURRENCY_ID
 import com.mknlabs.expensetracker.data.constants.DEFAULT_DATE_FORMAT_PATTERN
 import com.mknlabs.expensetracker.data.constants.DEFAULT_TIME_FORMAT
+import com.mknlabs.expensetracker.data.local.room.dao.NotificationHistoryDao
 import com.mknlabs.expensetracker.domain.mapper.toTransactionCardItemUi
 import com.mknlabs.expensetracker.domain.repository.GoalRepository
 import com.mknlabs.expensetracker.domain.repository.RecurringRuleRepository
@@ -96,6 +97,7 @@ data class HomeScreenUiState(
     // it is reported for every tier because the inbox is where a detected bank message survives
     // a dismissed notification.
     val smsInboxUnreadCount: Int = 0,
+    val notificationHistoryUnreadCount: Int = 0,
     val smsInboxOldestUnreadCreatedAt: Long? = null,
     // Monthly Summary (shown to ad-free/premium users in place of the home ad slot).
     val monthlyNetDisplay: String = "",
@@ -241,7 +243,8 @@ class HomeViewModel @Inject constructor(
     private val getSmsInboxUnreadCount: GetSmsInboxUnreadCountUseCase,
     private val getSmsInboxOldestUnreadCreatedAt: GetSmsInboxOldestUnreadCreatedAtUseCase,
     private val tagRepository: com.mknlabs.expensetracker.domain.repository.TagRepository,
-    private val fundRepository: com.mknlabs.expensetracker.domain.repository.FundRepository
+    private val fundRepository: com.mknlabs.expensetracker.domain.repository.FundRepository,
+    private val notificationHistoryDao: NotificationHistoryDao
 ) : ViewModel() {
 
     private val inputState = MutableStateFlow(HomeInputState())
@@ -331,7 +334,8 @@ class HomeViewModel @Inject constructor(
                         getSmsInboxUnreadCount(),
                         getSmsInboxOldestUnreadCreatedAt(),
                         tagRepository.observeAllTransactionTags(),
-                        fundRepository.observeActiveFunds()
+                        fundRepository.observeActiveFunds(),
+                        notificationHistoryDao.getUnreadCount()
                     ) { flows ->
                         @Suppress("UNCHECKED_CAST")
                         val summary = flows[0] as com.mknlabs.expensetracker.domain.repository.TransactionSummary
@@ -351,6 +355,7 @@ class HomeViewModel @Inject constructor(
                         val transactionTags = flows[9] as Map<String, List<com.mknlabs.expensetracker.models.Tag>>
                         @Suppress("UNCHECKED_CAST")
                         val funds = flows[10] as List<com.mknlabs.expensetracker.models.Fund>
+                        val notificationHistoryUnreadCount = flows[11] as Int
                         val fundNames = funds.associate { it.id to it.name }
 
                         val categoriesMap = inputs.categories.associateBy { it.id }
@@ -433,6 +438,7 @@ class HomeViewModel @Inject constructor(
                             isSyncing = isSyncing,
                             userTier = inputs.userTier,
                             smsInboxUnreadCount = smsInboxUnreadCount,
+                            notificationHistoryUnreadCount = notificationHistoryUnreadCount,
                             smsInboxOldestUnreadCreatedAt = smsInboxOldestUnreadCreatedAt,
                             currentPeriodStartMillis = currentMonthStart,
                             currentPeriodEndMillis = currentMonthEnd,

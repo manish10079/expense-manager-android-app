@@ -598,10 +598,33 @@ fun AppNavigationHost(
                         onReminderWindowChange = onReminderWindowChange,
                         onPremiumCardClick = onPremiumCardClick,
                         onTestNotification = onTestNotification,
+                        onOpenHistoryClick = {
+                            onBottomBarVisibilityChange(false)
+                            onRouteChange(AppRoute.NotificationHistory)
+                        },
                         onBackClick = {
                             onBottomBarVisibilityChange(false)
                             onRouteChange(AppRoute.Settings)
                         }
+                    )
+                }
+
+                AppRoute.NotificationHistory -> {
+                    SmsInboxRoute(
+                        categories = categories.filter { !it.isDeleted },
+                        currencyId = selectedCurrencyId,
+                        amountFormatPreferences = amountFormatPreferences,
+                        dateFormatPattern = selectedDateFormatPattern,
+                        timeFormat = selectedTimeFormat,
+                        onBackClick = {
+                            onBottomBarVisibilityChange(false)
+                            onRouteChange(AppRoute.NotificationSettings)
+                        },
+                        focusDetectionId = smsInboxFocusId,
+                        focusOpenEditor = smsInboxOpenEditor,
+                        onFocusConsumed = onSmsInboxFocusConsumed,
+                        onReviewInAddTransaction = onSmsInboxReview,
+                        onOpenFiledTransaction = onSmsInboxOpenTransaction
                     )
                 }
 

@@ -31,11 +31,11 @@ class RemoteConfigLocalizedTextTest {
         for (code in localeCodes) {
             val text = localizedRemoteConfigText(AppStringsPayload.releaseNotesJson, code)
             assertTrue("missing notes for $code", text.isNotBlank())
-            assertTrue("$code should include version line", text.contains("291"))
+            assertTrue("$code should include version line", text.contains("300"))
         }
         assertTrue(
             localizedRemoteConfigText(AppStringsPayload.releaseNotesJson, "en")
-                .startsWith("What's New 291")
+                .startsWith("What's New 300")
         )
     }
 
@@ -44,7 +44,7 @@ class RemoteConfigLocalizedTextTest {
         val title = localizedRemoteConfigText(AppStringsPayload.titlesJson, "xx")
         val notes = localizedRemoteConfigText(AppStringsPayload.releaseNotesJson, "xx-YY")
         assertEquals("What's new", title)
-        assertTrue(notes.startsWith("What's New 291"))
+        assertTrue(notes.startsWith("What's New 300"))
     }
 
     @Test

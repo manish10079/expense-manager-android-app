@@ -4740,4 +4740,15 @@ privat von Haus aus</string>
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Mit Pro freischalten</string>
     <string name="msg_profile_gif_too_large">Das GIF ist zu groß. Nimm ein GIF mit höchstens 500 KB.</string>
+    <string name="title_notification_history">Benachrichtigungsverlauf</string>
+    <string name="desc_notification_history">Aktuelle Hinweise und Erinnerungen ansehen</string>
+    <string name="label_notification_filter_goal">Ziel</string>
+    <string name="label_notification_filter_sync">Sync</string>
+    <string name="msg_no_notifications_history">Noch keine Benachrichtigungen</string>
+    <string name="action_mark_all_read">Alle als gelesen markieren</string>
+    <string name="action_clear_read_notifications">Gelesene löschen</string>
+    <string name="desc_unread_indicator">Ungelesen</string>
+    <string name="label_notification_history_limit">Es werden bis zu %1$d Benachrichtigungen angezeigt</string>
+    <string name="label_notification_filter_income_txn">Einnahme</string>
+    <string name="label_notification_filter_expense_txn">Ausgabe</string>
 </resources>

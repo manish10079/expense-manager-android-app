@@ -4313,4 +4313,15 @@
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Pro से अनलॉक करें</string>
     <string name="msg_profile_gif_too_large">GIF बहुत बड़ी है। 500 KB या उससे छोटी GIF चुनें।</string>
+    <string name="title_notification_history">सूचना इतिहास</string>
+    <string name="desc_notification_history">हाल के अलर्ट और रिमाइंडर देखें</string>
+    <string name="label_notification_filter_goal">लक्ष्य</string>
+    <string name="label_notification_filter_sync">सिंक</string>
+    <string name="msg_no_notifications_history">अभी तक कोई सूचना नहीं है</string>
+    <string name="action_mark_all_read">सभी को पढ़ा हुआ चिह्नित करें</string>
+    <string name="action_clear_read_notifications">पढ़ी हुई हटाएँ</string>
+    <string name="desc_unread_indicator">अपठित</string>
+    <string name="label_notification_history_limit">अधिकतम %1$d सूचनाएँ दिखाई जा रही हैं</string>
+    <string name="label_notification_filter_income_txn">आय लेनदेन</string>
+    <string name="label_notification_filter_expense_txn">खर्च लेनदेन</string>
 </resources>

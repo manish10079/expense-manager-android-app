@@ -218,11 +218,11 @@ fun SmsInboxRoute(
             when (event) {
                 is SmsInboxEvent.Message -> snackbarHostState.showSnackbar(context.resolve(event.text))
 
-                // The only message with an action: a swipe deleted something, and the
-                // offer to bring it back lives exactly as long as this snackbar.
+                // The only message with an action: a row was deleted, and the offer to
+                // bring it back lives exactly as long as this snackbar.
                 is SmsInboxEvent.Deleted -> {
                     val result = snackbarHostState.showSnackbar(
-                        message = context.getString(R.string.msg_sms_inbox_swiped_away, event.count),
+                        message = context.resolve(event.message),
                         actionLabel = context.getString(R.string.label_undo),
                         duration = SnackbarDuration.Long
                     )
@@ -242,7 +242,7 @@ fun SmsInboxRoute(
         uiState = uiState,
         snackbarHostState = snackbarHostState,
         availableCategories = categories,
-        onFilterSelected = viewModel::onFilterSelected,
+        onFilterToggled = viewModel::onFilterToggled,
         onSearchQueryChanged = viewModel::onSearchQueryChanged,
         onLoadMore = viewModel::onLoadMore,
         onDetectionOpened = viewModel::onDetectionOpened,
@@ -256,6 +256,10 @@ fun SmsInboxRoute(
         onRequestDeleteSelected = viewModel::onRequestDeleteSelected,
         onSwipeDelete = viewModel::onSwipeDelete,
         onArrivalHandled = viewModel::onArrivalHandled,
+        onAppNotificationClicked = viewModel::onAppNotificationClicked,
+        onMarkAllNotificationsRead = viewModel::onMarkAllNotificationsRead,
+        onDeleteAppNotification = viewModel::onDeleteAppNotification,
+        onClearReadNotifications = viewModel::onClearReadNotifications,
         onClearAll = viewModel::onClearAllVisible,
         onCancelDelete = viewModel::onCancelDelete,
         onConfirmDelete = viewModel::onConfirmDelete,
@@ -277,7 +281,7 @@ internal fun SmsInboxContent(
     uiState: SmsInboxUiState,
     snackbarHostState: SnackbarHostState = SnackbarHostState(),
     availableCategories: List<CategoryType> = emptyList(),
-    onFilterSelected: (SmsInboxFilter) -> Unit = {},
+    onFilterToggled: (NotificationCenterFilter) -> Unit = {},
     onSearchQueryChanged: (String) -> Unit = {},
     onLoadMore: () -> Unit = {},
     onDetectionOpened: (SmsInboxItemUi) -> Unit = {},
@@ -291,6 +295,10 @@ internal fun SmsInboxContent(
     onRequestDeleteSelected: () -> Unit = {},
     onSwipeDelete: (String) -> Unit = {},
     onArrivalHandled: (String) -> Unit = {},
+    onAppNotificationClicked: (Long) -> Unit = {},
+    onMarkAllNotificationsRead: () -> Unit = {},
+    onDeleteAppNotification: (Long) -> Unit = {},
+    onClearReadNotifications: () -> Unit = {},
     onClearAll: () -> Unit = {},
     onCancelDelete: () -> Unit = {},
     onConfirmDelete: () -> Unit = {},
@@ -307,7 +315,8 @@ internal fun SmsInboxContent(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         bottomBar = {
             if (uiState.isSelectionMode) {
-                val allSelected = uiState.detections.let { it.isNotEmpty() && it.all { row -> row.id in uiState.selectedIds } }
+                val rowIds = uiState.selectableRowIds
+                val allSelected = rowIds.isNotEmpty() && rowIds.all { it in uiState.selectedIds }
                 BulkActionBar(
                     selectedCount = uiState.selectedIds.size,
                     allSelected = allSelected,
@@ -315,21 +324,37 @@ internal fun SmsInboxContent(
                     onToggleSelectAll = { if (allSelected) onClearSelection() else onSelectAll() },
                     onDelete = onRequestDeleteSelected
                 )
-            } else if (uiState.hasItems) {
-                ClearAllFooter(onClearAll = onClearAll)
+            } else if (uiState.selectableRowIds.isNotEmpty() || uiState.appNotificationReadCount > 0) {
+                ClearAllFooter(
+                    hasDetections = uiState.selectableRowIds.isNotEmpty(),
+                    readNotificationCount = uiState.appNotificationReadCount,
+                    onClearAll = onClearAll,
+                    onClearReadNotifications = onClearReadNotifications
+                )
             }
         },
         // "Clear all" is only offered when there is something to clear, and it steps
-        // aside in selection mode â€” that bar already carries its own Delete. It wipes in
+        // aside in selection mode — that bar already carries its own Delete. It wipes in
         // from the start edge and wipes back out the same way.
     ) { padding ->
         val enter = rememberSectionEnterAlphas(4)
         Column(modifier = Modifier.fillMaxSize().padding(padding)) {
-            // AppHeader carries no inset of its own â€” every screen pads it â€” so without this the
+            // AppHeader carries no inset of its own — every screen pads it — so without this the
             // back button sat on the window edge, at x0 where the rest of the app puts it at 20dp.
             AppHeader(
-                title = stringResource(id = R.string.label_sms_inbox_title),
+                title = stringResource(id = R.string.title_notifications),
                 onBackClick = onBackClick,
+                actions = {
+                    if (uiState.appNotificationUnreadCount > 0) {
+                        IconButton(onClick = onMarkAllNotificationsRead) {
+                            Icon(
+                                imageVector = Icons.Rounded.DoneAll,
+                                contentDescription = stringResource(id = R.string.action_mark_all_read),
+                                tint = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+                    }
+                },
                 modifier = Modifier
                     .padding(horizontal = Dimens.ScreenPadding)
                     .alpha(enter[0])
@@ -344,12 +369,12 @@ internal fun SmsInboxContent(
 
             // A Column, not a Box: this section holds two things, and a Box stacks its children at
             // a single origin. The hint was drawn on top of the filter chips rather than under
-            // them â€” its sentence covered every chip past the first, and only the selected "All"
+            // them — its sentence covered every chip past the first, and only the selected "All"
             // stayed in the accessibility tree because the rest were obscured by it.
             Column(Modifier.alpha(enter[2])) {
             FilterRow(
-                selected = uiState.filter,
-                onFilterSelected = onFilterSelected
+                selected = uiState.selectedFilters,
+                onFilterToggled = onFilterToggled
             )
 
             // The cards carry no decision buttons of their own any more, so the one thing a
@@ -360,7 +385,10 @@ internal fun SmsInboxContent(
 
             Box(Modifier.alpha(enter[3])) {
             when {
-                uiState.isEmpty -> EmptyInbox(filter = uiState.filter)
+                uiState.isEmpty -> EmptyInbox(
+                    selectedFilters = uiState.selectedFilters,
+                    searchQuery = uiState.searchQuery
+                )
                 else -> InboxList(
                     uiState = uiState,
                     availableCategories = availableCategories,
@@ -370,7 +398,9 @@ internal fun SmsInboxContent(
                     onToggleSelection = onToggleSelection,
                     onDelete = onRequestDelete,
                     onSwipeDelete = onSwipeDelete,
-                    onArrivalHandled = onArrivalHandled
+                    onArrivalHandled = onArrivalHandled,
+                    onAppNotificationClicked = onAppNotificationClicked,
+                    onDeleteAppNotification = onDeleteAppNotification
                 )
             }
             }

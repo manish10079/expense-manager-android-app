@@ -149,6 +149,7 @@ fun NotificationSettingsScreen(
     onPremiumCardClick: () -> Unit,
     onTestNotification: () -> Unit,
     onBackClick: () -> Unit,
+    onOpenHistoryClick: () -> Unit = {},
     isAdsEnabled: Boolean = false
 ) {
     val context = LocalContext.current
@@ -234,7 +235,8 @@ fun NotificationSettingsScreen(
                 requestOrOpenSettings()
             }
         },
-        onBackClick = onBackClick
+        onBackClick = onBackClick,
+        onOpenHistoryClick = onOpenHistoryClick
     )
 }
 
@@ -276,7 +278,8 @@ internal fun NotificationSettingsContent(
     onPremiumCardClick: () -> Unit,
     onEnableNotificationsClick: () -> Unit,
     onTestNotification: () -> Unit,
-    onBackClick: () -> Unit
+    onBackClick: () -> Unit,
+    onOpenHistoryClick: () -> Unit = {}
 ) {
     val scrollState = rememberScrollState()
     // Which window the time-picker modal is editing (null = modal closed).
@@ -495,6 +498,16 @@ internal fun NotificationSettingsContent(
                     valueText = stringResource(id = R.string.btn_send_test_notification),
                     standalone = false,
                     onClick = onTestNotification
+                )
+                SettingsGroupDivider()
+                SettingsItemCard(
+                    icon = PhosphorIcons.Regular.BellRinging,
+                    title = stringResource(id = R.string.title_notification_history),
+                    iconTile = SettingsTiles.Indigo,
+                    subtitle = stringResource(id = R.string.desc_notification_history),
+                    type = SettingsItemType.Navigation,
+                    standalone = false,
+                    onClick = onOpenHistoryClick
                 )
             }
 

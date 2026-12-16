@@ -2355,4 +2355,15 @@
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Pro দিয়ে আনলক করুন</string>
     <string name="msg_profile_gif_too_large">GIF খুব বড়। ৫০০ KB বা তার কম সাইজের GIF ব্যবহার করুন।</string>
+    <string name="title_notification_history">বিজ্ঞপ্তির ইতিহাস</string>
+    <string name="desc_notification_history">সাম্প্রতিক সতর্কতা ও রিমাইন্ডার দেখুন</string>
+    <string name="label_notification_filter_goal">লক্ষ্য</string>
+    <string name="label_notification_filter_sync">সিঙ্ক</string>
+    <string name="msg_no_notifications_history">এখনও কোনো বিজ্ঞপ্তি নেই</string>
+    <string name="action_mark_all_read">সব পঠিত হিসেবে চিহ্নিত করুন</string>
+    <string name="action_clear_read_notifications">পঠিতগুলো মুছুন</string>
+    <string name="desc_unread_indicator">অপঠিত</string>
+    <string name="label_notification_history_limit">সর্বোচ্চ %1$dটি বিজ্ঞপ্তি দেখানো হচ্ছে</string>
+    <string name="label_notification_filter_income_txn">আয় লেনদেন</string>
+    <string name="label_notification_filter_expense_txn">খরচ লেনদেন</string>
 </resources>

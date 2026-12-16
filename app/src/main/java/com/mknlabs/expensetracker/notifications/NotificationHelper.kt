@@ -319,6 +319,12 @@ object NotificationHelper {
             .setAutoCancel(true)
             .setDeleteIntent(dismissPendingIntent(context, 1, NotificationAnalytics.TYPE_DAILY_REMINDER))
 
+        NotificationHistoryRecorder.record(
+            context = context,
+            type = "generic",
+            title = title,
+            message = message
+        )
         postNotification(context, 1, builder, NotificationAnalytics.TYPE_DAILY_REMINDER)
     }
 
@@ -376,6 +382,13 @@ object NotificationHelper {
             .setGroupSummary(false)
             .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_ALL)
             .setDeleteIntent(dismissPendingIntent(context, notificationId, NotificationAnalytics.TYPE_BUDGET_ALERT))
+
+        NotificationHistoryRecorder.record(
+            context = context,
+            type = "budget_alert",
+            title = context.getString(R.string.notification_title_budget_alert),
+            message = message
+        )
 
         if (InAppNotificationBus.isAppInForeground()) {
             InAppNotificationBus.emit(
@@ -535,6 +548,12 @@ object NotificationHelper {
             .setAutoCancel(true)
             .setDeleteIntent(dismissPendingIntent(context, 3, NotificationAnalytics.TYPE_MISSED_ENTRY))
 
+        NotificationHistoryRecorder.record(
+            context = context,
+            type = "generic",
+            title = context.getString(R.string.notification_title_missed_today),
+            message = message
+        )
         postNotification(context, 3, builder, NotificationAnalytics.TYPE_MISSED_ENTRY)
     }
 
@@ -564,6 +583,12 @@ object NotificationHelper {
             .setAutoCancel(true)
             .setDeleteIntent(dismissPendingIntent(context, NOTIFICATION_ID_GOAL_REMINDER, NotificationAnalytics.TYPE_GOAL_REMINDER))
 
+        NotificationHistoryRecorder.record(
+            context = context,
+            type = "goal_milestone",
+            title = context.getString(R.string.title_goal_reminder),
+            message = message
+        )
         postNotification(context, NOTIFICATION_ID_GOAL_REMINDER, builder, NotificationAnalytics.TYPE_GOAL_REMINDER)
     }
 
@@ -592,6 +617,13 @@ object NotificationHelper {
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
             .setDeleteIntent(dismissPendingIntent(context, notificationId, NotificationAnalytics.TYPE_GENERIC))
+
+        NotificationHistoryRecorder.record(
+            context = context,
+            type = "generic",
+            title = title,
+            message = message
+        )
 
         if (InAppNotificationBus.isAppInForeground()) {
             InAppNotificationBus.emit(
@@ -642,6 +674,13 @@ object NotificationHelper {
             .setAutoCancel(true)
             .setDeleteIntent(dismissPendingIntent(context, NOTIFICATION_ID_LARGE_TRANSACTION, NotificationAnalytics.TYPE_LARGE_TRANSACTION))
 
+        NotificationHistoryRecorder.record(
+            context = context,
+            type = "large_transaction",
+            title = context.getString(R.string.notification_title_large_transaction),
+            message = message
+        )
+
         if (InAppNotificationBus.isAppInForeground()) {
             InAppNotificationBus.emit(
                 InAppNotificationBus.Event(
@@ -681,6 +720,13 @@ object NotificationHelper {
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
             .setDeleteIntent(dismissPendingIntent(context, NOTIFICATION_ID_WEEKLY_SUMMARY, NotificationAnalytics.TYPE_WEEKLY_SUMMARY))
+
+        NotificationHistoryRecorder.record(
+            context = context,
+            type = "weekly_summary",
+            title = context.getString(R.string.notification_title_weekly_summary),
+            message = message
+        )
 
         if (InAppNotificationBus.isAppInForeground()) {
             InAppNotificationBus.emit(
@@ -737,6 +783,13 @@ object NotificationHelper {
             .setGroupSummary(false)
             .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_ALL)
             .setDeleteIntent(dismissPendingIntent(context, notificationId, NotificationAnalytics.TYPE_GOAL_MILESTONE))
+
+        NotificationHistoryRecorder.record(
+            context = context,
+            type = "goal_milestone",
+            title = title,
+            message = message
+        )
 
         if (InAppNotificationBus.isAppInForeground()) {
             InAppNotificationBus.emit(
@@ -886,6 +939,13 @@ object NotificationHelper {
             .setGroupSummary(false)
             .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_ALL)
             .setDeleteIntent(dismissPendingIntent(context, notificationId, NotificationAnalytics.TYPE_RECURRING_BILL))
+
+        NotificationHistoryRecorder.record(
+            context = context,
+            type = "recurring_bill",
+            title = context.getString(R.string.notification_title_upcoming_bill),
+            message = message
+        )
 
         if (InAppNotificationBus.isAppInForeground()) {
             InAppNotificationBus.emit(
@@ -1050,6 +1110,13 @@ object NotificationHelper {
             .setAutoCancel(true)
             .setDeleteIntent(dismissPendingIntent(context, NOTIFICATION_ID_AUTO_BACKUP_FAILED, NotificationAnalytics.TYPE_CLOUD_SECURITY))
 
+        NotificationHistoryRecorder.record(
+            context = context,
+            type = "auto_backup_failed",
+            title = context.getString(R.string.notification_title_auto_backup_failed),
+            message = context.getString(R.string.notification_desc_auto_backup_failed)
+        )
+
         if (InAppNotificationBus.isAppInForeground()) {
             InAppNotificationBus.emit(
                 InAppNotificationBus.Event(
@@ -1121,6 +1188,13 @@ object NotificationHelper {
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
             .setDeleteIntent(dismissPendingIntent(context, NOTIFICATION_ID_SYNC_FAILED, NotificationAnalytics.TYPE_CLOUD_SECURITY))
+
+        NotificationHistoryRecorder.record(
+            context = context,
+            type = "sync_failed",
+            title = context.getString(R.string.notification_title_sync_failed),
+            message = context.getString(R.string.notification_desc_sync_failed)
+        )
 
         if (InAppNotificationBus.isAppInForeground()) {
             InAppNotificationBus.emit(
@@ -1197,6 +1271,15 @@ object NotificationHelper {
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
             .setDeleteIntent(dismissPendingIntent(context, fcmType.notificationId, fcmType.analyticsType))
+
+        val historyTitle = title ?: context.getString(R.string.app_name)
+        val historyBody = body ?: ""
+        NotificationHistoryRecorder.record(
+            context = context,
+            type = fcmType.analyticsType,
+            title = historyTitle,
+            message = historyBody
+        )
 
         if (fcmType == FcmType.FinancialInsight && InAppNotificationBus.isAppInForeground()) {
             InAppNotificationBus.emit(

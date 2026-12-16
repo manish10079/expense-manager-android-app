@@ -2389,4 +2389,15 @@
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Pro ਨਾਲ ਅਣਲਾਕ ਕਰੋ</string>
     <string name="msg_profile_gif_too_large">GIF ਬਹੁਤ ਵੱਡੀ ਹੈ। 500 KB ਜਾਂ ਇਸ ਤੋਂ ਛੋਟੀ GIF ਵਰਤੋ।</string>
+    <string name="title_notification_history">ਸੂਚਨਾ ਇਤਿਹਾਸ</string>
+    <string name="desc_notification_history">ਤਾਜ਼ਾ ਚੇਤਾਵਨੀਆਂ ਅਤੇ ਰਿਮਾਈਂਡਰ ਦੇਖੋ</string>
+    <string name="label_notification_filter_goal">ਟੀਚਾ</string>
+    <string name="label_notification_filter_sync">ਸਿੰਕ</string>
+    <string name="msg_no_notifications_history">ਅਜੇ ਤੱਕ ਕੋਈ ਸੂਚਨਾ ਨਹੀਂ ਹੈ</string>
+    <string name="action_mark_all_read">ਸਭ ਪੜ੍ਹੀਆਂ ਵਜੋਂ ਨਿਸ਼ਾਨਬੱਧ ਕਰੋ</string>
+    <string name="action_clear_read_notifications">ਪੜ੍ਹੀਆਂ ਸਾਫ਼ ਕਰੋ</string>
+    <string name="desc_unread_indicator">ਅਣਪੜ੍ਹੀ</string>
+    <string name="label_notification_history_limit">ਵੱਧ ਤੋਂ ਵੱਧ %1$d ਸੂਚਨਾਵਾਂ ਦਿਖਾਈਆਂ ਜਾ ਰਹੀਆਂ ਹਨ</string>
+    <string name="label_notification_filter_income_txn">ਆਮਦਨ ਲੈਣ-ਦੇਣ</string>
+    <string name="label_notification_filter_expense_txn">ਖਰਚ ਲੈਣ-ਦੇਣ</string>
 </resources>

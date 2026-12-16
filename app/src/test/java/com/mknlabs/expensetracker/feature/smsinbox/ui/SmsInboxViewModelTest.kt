@@ -2,6 +2,9 @@ package com.mknlabs.expensetracker.feature.smsinbox.ui
 
 import com.mknlabs.expensetracker.data.constants.DEFAULT_CURRENCY_ID
 import com.mknlabs.expensetracker.data.constants.DEFAULT_TIME_FORMAT
+import com.mknlabs.expensetracker.data.local.room.dao.NotificationHistoryDao
+import com.mknlabs.expensetracker.data.local.room.entities.NotificationHistoryEntity
+import com.mknlabs.expensetracker.domain.repository.MonetizationRepository
 import com.mknlabs.expensetracker.feature.smsinbox.domain.model.DetectedSmsNotification
 import com.mknlabs.expensetracker.feature.smsinbox.domain.model.EXPENSE_TRANSACTION_TYPE_ID
 import com.mknlabs.expensetracker.feature.smsinbox.domain.model.INCOME_TRANSACTION_TYPE_ID
@@ -22,12 +25,18 @@ import com.mknlabs.expensetracker.feature.smsinbox.domain.usecase.GetSmsInboxUnr
 import com.mknlabs.expensetracker.feature.smsinbox.domain.usecase.MarkSmsDetectionsViewedUseCase
 import com.mknlabs.expensetracker.feature.smsinbox.domain.usecase.ObserveSmsInboxUseCase
 import com.mknlabs.expensetracker.models.Transaction
+import com.mknlabs.expensetracker.models.UserTier
+import com.mknlabs.expensetracker.monetization.AccessStatus
+import com.mknlabs.expensetracker.monetization.Feature
+import com.mknlabs.expensetracker.monetization.StoreEntitlement
 import com.mknlabs.expensetracker.sms.ParsedSms
 import com.mknlabs.expensetracker.utils.defaultAmountFormatPreferences
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.test.TestCoroutineScheduler
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -61,6 +70,8 @@ class SmsInboxViewModelTest {
     private lateinit var repository: FakeInboxRepository
     private lateinit var writer: FakeTransactionWriter
     private lateinit var cleaner: FakeNotificationCleaner
+    private lateinit var notificationHistoryDao: FakeNotificationHistoryDao
+    private lateinit var monetizationRepository: FakeMonetizationRepository
     private lateinit var viewModel: SmsInboxViewModel
 
     private val scheduler: TestCoroutineScheduler
@@ -71,13 +82,17 @@ class SmsInboxViewModelTest {
         repository = FakeInboxRepository()
         writer = FakeTransactionWriter()
         cleaner = FakeNotificationCleaner()
+        notificationHistoryDao = FakeNotificationHistoryDao()
+        monetizationRepository = FakeMonetizationRepository()
         viewModel = SmsInboxViewModel(
             observeInbox = ObserveSmsInboxUseCase(repository),
             getUnreadCount = GetSmsInboxUnreadCountUseCase(repository),
             markViewed = MarkSmsDetectionsViewedUseCase(repository),
             deleteDetections = DeleteSmsDetectionsUseCase(repository, cleaner),
             fileDetection = FileSmsDetectionAsTransactionUseCase(repository, writer, cleaner),
-            getDetections = GetSmsDetectionsUseCase(repository)
+            getDetections = GetSmsDetectionsUseCase(repository),
+            notificationHistoryDao = notificationHistoryDao,
+            monetizationRepository = monetizationRepository
         )
         viewModel.updateDisplayContext(
             categories = emptyList(),
@@ -385,6 +400,101 @@ class SmsInboxViewModelTest {
     }
 
     @Test
+    fun `a deleted notification leaves at once, comes back on undo, and only then is written`() = runTest {
+        notificationHistoryDao.seed(
+            listOf(
+                NotificationHistoryEntity(
+                    id = 1L,
+                    type = SmsInboxViewModel.TYPE_BUDGET_ALERT,
+                    title = "Budget 90%",
+                    message = "Food budget",
+                    timestamp = NOW,
+                    isRead = true
+                )
+            )
+        )
+        scheduler.advanceUntilIdle()
+
+        viewModel.onDeleteAppNotification(1L)
+
+        assertTrue(
+            "the row leaves the list immediately",
+            viewModel.uiState.value.listItems.none { it is SmsInboxListItemUi.AppNotification }
+        )
+        assertEquals(setOf("app_notif_1"), viewModel.uiState.value.pendingRemovalIds)
+
+        viewModel.onUndoDelete()
+        scheduler.advanceUntilIdle()
+
+        assertEquals(
+            "undo puts the notification back",
+            1,
+            viewModel.uiState.value.listItems.count { it is SmsInboxListItemUi.AppNotification }
+        )
+
+        viewModel.onDeleteAppNotification(1L)
+        scheduler.advanceTimeBy(30_000)
+
+        assertTrue(
+            "the delete lands once the undo window closes",
+            viewModel.uiState.value.listItems.none { it is SmsInboxListItemUi.AppNotification }
+        )
+    }
+
+    @Test
+    fun `select all picks notifications too and deleting them is one undoable step`() = runTest {
+        repository.items.value = listOf(detection(id = "a"))
+        notificationHistoryDao.seed(
+            listOf(
+                NotificationHistoryEntity(
+                    id = 1L,
+                    type = SmsInboxViewModel.TYPE_BUDGET_ALERT,
+                    title = "Budget 90%",
+                    message = "Food budget",
+                    timestamp = NOW,
+                    isRead = true
+                )
+            )
+        )
+        scheduler.advanceUntilIdle()
+
+        viewModel.onSelectAll()
+
+        assertEquals(setOf("a", "app_notif_1"), viewModel.uiState.value.selectedIds)
+        assertTrue(
+            "the notification shows as picked",
+            viewModel.uiState.value.listItems.any {
+                it is SmsInboxListItemUi.AppNotification && it.item.isSelected
+            }
+        )
+
+        viewModel.onRequestDeleteSelected()
+
+        assertTrue("the list empties at once", viewModel.uiState.value.listItems.isEmpty())
+        assertTrue("nothing is written while Undo is on offer", repository.deletedIds.isEmpty())
+
+        viewModel.onUndoDelete()
+        scheduler.advanceUntilIdle()
+
+        assertEquals(1, viewModel.uiState.value.detections.size)
+        assertEquals(
+            1,
+            viewModel.uiState.value.listItems.count { it is SmsInboxListItemUi.AppNotification }
+        )
+
+        viewModel.onSelectAll()
+        viewModel.onRequestDeleteSelected()
+        scheduler.advanceUntilIdle()
+
+        assertEquals(listOf("a"), repository.deletedIds)
+        assertEquals(
+            "the notification is deleted with the detections",
+            0,
+            viewModel.uiState.value.listItems.count { it is SmsInboxListItemUi.AppNotification }
+        )
+    }
+
+    @Test
     fun `a detection newer than anything on screen arrives with the list`() = runTest {
         repository.items.value = listOf(detection(id = "old", detectedAt = 1_000L))
         assertTrue(
@@ -488,6 +598,74 @@ class SmsInboxViewModelTest {
         viewModel.onFocusHighlightFinished()
 
         assertNull(viewModel.uiState.value.focusedId)
+    }
+
+    @Test
+    fun `multi-select filters combine sms transactions and app notifications`() = runTest {
+        repository.items.value = listOf(
+            detection(id = "inc-1", transactionTypeId = INCOME_TRANSACTION_TYPE_ID, detectedAt = NOW),
+            detection(id = "exp-1", transactionTypeId = EXPENSE_TRANSACTION_TYPE_ID, detectedAt = NOW - 1_000L)
+        )
+        notificationHistoryDao.seed(
+            listOf(
+                NotificationHistoryEntity(id = 1L, type = SmsInboxViewModel.TYPE_BUDGET_ALERT, title = "Budget 90%", message = "Food budget", timestamp = NOW - 500L),
+                NotificationHistoryEntity(id = 2L, type = SmsInboxViewModel.TYPE_GOAL_MILESTONE, title = "Goal 50%", message = "Laptop goal", timestamp = NOW - 2_000L),
+                NotificationHistoryEntity(id = 3L, type = SmsInboxViewModel.TYPE_SYNC_FAILED, title = "Sync failed", message = "Retry later", timestamp = NOW - 3_000L)
+            )
+        )
+        scheduler.advanceUntilIdle()
+
+        val allItems = viewModel.uiState.value.listItems.filterNot { it is SmsInboxListItemUi.DateHeader }
+        assertEquals(5, allItems.size)
+
+        viewModel.onFilterToggled(NotificationCenterFilter.INCOME_TXN)
+        viewModel.onFilterToggled(NotificationCenterFilter.BUDGET)
+        scheduler.advanceUntilIdle()
+
+        val filtered = viewModel.uiState.value.listItems.filterNot { it is SmsInboxListItemUi.DateHeader }
+        assertEquals(2, filtered.size)
+        assertTrue(filtered.any { it is SmsInboxListItemUi.Detection && it.item.id == "inc-1" })
+        assertTrue(filtered.any { it is SmsInboxListItemUi.AppNotification && it.item.entityId == 1L })
+
+        viewModel.onFilterToggled(NotificationCenterFilter.INCOME_TXN)
+        viewModel.onFilterToggled(NotificationCenterFilter.BUDGET)
+        scheduler.advanceUntilIdle()
+
+        val resetItems = viewModel.uiState.value.listItems.filterNot { it is SmsInboxListItemUi.DateHeader }
+        assertEquals(5, resetItems.size)
+    }
+
+    @Test
+    fun `app notification tier limit and mark read actions update state`() = runTest {
+        val seeded = (1..35).map { idx ->
+            NotificationHistoryEntity(
+                id = idx.toLong(),
+                type = SmsInboxViewModel.TYPE_GENERIC,
+                title = "Notif $idx",
+                message = "Body $idx",
+                timestamp = idx.toLong() * 1_000L,
+                isRead = false
+            )
+        }
+        notificationHistoryDao.seed(seeded)
+        scheduler.advanceUntilIdle()
+
+        assertFalse(viewModel.uiState.value.isProUser)
+        assertEquals(30, viewModel.uiState.value.appNotificationUnreadCount)
+
+        monetizationRepository.tierFlow.value = UserTier.PREMIUM
+        scheduler.advanceUntilIdle()
+        assertTrue(viewModel.uiState.value.isProUser)
+        assertEquals(35, viewModel.uiState.value.appNotificationUnreadCount)
+
+        viewModel.onMarkAllNotificationsRead()
+        scheduler.advanceUntilIdle()
+        assertEquals(0, viewModel.uiState.value.appNotificationUnreadCount)
+        assertEquals(35, viewModel.uiState.value.appNotificationReadCount)
+
+        viewModel.onClearReadNotifications()
+        scheduler.advanceUntilIdle()
+        assertEquals(0, viewModel.uiState.value.listItems.size)
     }
 
     private fun detection(
@@ -639,4 +817,65 @@ private class FakeTransactionWriter : SmsTransactionWriter {
             categoryId = categoryId
         )
     }
+}
+
+
+private class FakeNotificationHistoryDao : NotificationHistoryDao {
+    private val items = MutableStateFlow<List<NotificationHistoryEntity>>(emptyList())
+
+    fun seed(list: List<NotificationHistoryEntity>) {
+        items.value = list.sortedByDescending { it.timestamp }
+    }
+
+    override suspend fun insert(notification: NotificationHistoryEntity) {
+        items.value = (items.value + notification).sortedByDescending { it.timestamp }
+    }
+
+    override suspend fun insertAll(vararg notifications: NotificationHistoryEntity) {
+        notifications.forEach { insert(it) }
+    }
+
+    override fun getAll(): Flow<List<NotificationHistoryEntity>> = items
+    override fun getByType(type: String): Flow<List<NotificationHistoryEntity>> =
+        items.map { list -> list.filter { it.type == type } }
+    override fun getUnread(): Flow<List<NotificationHistoryEntity>> =
+        items.map { list -> list.filter { !it.isRead } }
+    override suspend fun markAsRead(id: Long) {
+        items.value = items.value.map { if (it.id == id) it.copy(isRead = true) else it }
+    }
+    override suspend fun markAllAsRead() {
+        items.value = items.value.map { it.copy(isRead = true) }
+    }
+    override suspend fun delete(id: Long) {
+        items.value = items.value.filterNot { it.id == id }
+    }
+    override suspend fun deleteAllRead() {
+        items.value = items.value.filterNot { it.isRead }
+    }
+    override suspend fun deleteReadOlderThan(timestamp: Long) {
+        items.value = items.value.filterNot { it.isRead && it.timestamp < timestamp }
+    }
+    override suspend fun getOldestReadIds(limit: Int): List<Long> =
+        items.value.filter { it.isRead }.sortedBy { it.timestamp }.take(limit).map { it.id }
+    override suspend fun getOldestIds(limit: Int): List<Long> =
+        items.value.sortedBy { it.timestamp }.take(limit).map { it.id }
+    override suspend fun deleteByIds(ids: List<Long>) {
+        val set = ids.toSet()
+        items.value = items.value.filterNot { it.id in set }
+    }
+    override suspend fun getCountOnce(): Int = items.value.size
+    override fun getCount(): Flow<Int> = items.map { it.size }
+    override fun getUnreadCount(): Flow<Int> = items.map { list -> list.count { !it.isRead } }
+}
+
+private class FakeMonetizationRepository : MonetizationRepository {
+    val tierFlow = MutableStateFlow(UserTier.FREE)
+    override val userTier: Flow<UserTier> = tierFlow
+    override val isAdsEnabled: Flow<Boolean> = tierFlow.map { it != UserTier.PREMIUM }
+    override val hasActiveStoreSubscription: Flow<Boolean> = flowOf(false)
+    override val storeEntitlement: Flow<StoreEntitlement?> = flowOf(null)
+    override val globalAdAccessExpiry: Flow<Long> = flowOf(0L)
+    override fun observeAccessStatus(feature: Feature, optionId: String?): Flow<AccessStatus> =
+        flowOf(AccessStatus.Granted)
+    override suspend fun grantTemporaryAccess(feature: Feature, optionId: String?, durationMillis: Long) = Unit
 }

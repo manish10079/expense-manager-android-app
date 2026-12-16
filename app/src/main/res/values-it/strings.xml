@@ -4678,4 +4678,15 @@
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Sblocca con Pro</string>
     <string name="msg_profile_gif_too_large">La GIF è troppo grande. Usa una GIF da 500 KB o meno.</string>
+    <string name="title_notification_history">Cronologia notifiche</string>
+    <string name="desc_notification_history">Visualizza avvisi e promemoria recenti</string>
+    <string name="label_notification_filter_goal">Obiettivo</string>
+    <string name="label_notification_filter_sync">Sincronizzazione</string>
+    <string name="msg_no_notifications_history">Nessuna notifica al momento</string>
+    <string name="action_mark_all_read">Segna tutte come lette</string>
+    <string name="action_clear_read_notifications">Cancella lette</string>
+    <string name="desc_unread_indicator">Non letta</string>
+    <string name="label_notification_history_limit">Visualizzazione fino a %1$d notifiche</string>
+    <string name="label_notification_filter_income_txn">Entrate</string>
+    <string name="label_notification_filter_expense_txn">Spese</string>
 </resources>

@@ -2333,4 +2333,15 @@
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Pro ৰ সৈতে আনলক কৰক</string>
     <string name="msg_profile_gif_too_large">GIF বহুত ডাঙৰ। ৫০০ KB বা তাতোকৈ সৰু GIF ব্যৱহাৰ কৰক।</string>
+    <string name="title_notification_history">জাননীৰ ইতিহাস</string>
+    <string name="desc_notification_history">শেহতীয়া সতৰ্কবাণী আৰু সোঁৱৰণিবোৰ চাওক</string>
+    <string name="label_notification_filter_goal">লক্ষ্য</string>
+    <string name="label_notification_filter_sync">ছিংক</string>
+    <string name="msg_no_notifications_history">এতিয়ালৈকে কোনো জাননী নাই</string>
+    <string name="action_mark_all_read">সকলো পঢ়া বুলি চিহ্নিত কৰক</string>
+    <string name="action_clear_read_notifications">পঢ়াবোৰ মচক</string>
+    <string name="desc_unread_indicator">অপঠিত</string>
+    <string name="label_notification_history_limit">সৰ্বাধিক %1$d টা জাননী দেখুওৱা হৈছে</string>
+    <string name="label_notification_filter_income_txn">আয় লেনদেন</string>
+    <string name="label_notification_filter_expense_txn">খৰচ লেনদেন</string>
 </resources>

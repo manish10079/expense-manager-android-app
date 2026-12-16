@@ -2343,4 +2343,15 @@
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Pro తో అన్‌లాక్ చేయండి</string>
     <string name="msg_profile_gif_too_large">GIF చాలా పెద్దది. 500 KB లేదా అంతకంటే చిన్న GIF వాడండి.</string>
+    <string name="title_notification_history">నోటిఫికేషన్ చరిత్ర</string>
+    <string name="desc_notification_history">ఇటీవలి హెచ్చరికలు మరియు రిమైండర్‌లను చూడండి</string>
+    <string name="label_notification_filter_goal">లక్ష్యం</string>
+    <string name="label_notification_filter_sync">సింక్</string>
+    <string name="msg_no_notifications_history">ఇంకా నోటిఫికేషన్లు లేవు</string>
+    <string name="action_mark_all_read">అన్నీ చదివినట్లు గుర్తించు</string>
+    <string name="action_clear_read_notifications">చదివినవి క్లియర్ చేయి</string>
+    <string name="desc_unread_indicator">చదవనిది</string>
+    <string name="label_notification_history_limit">గరిష్టంగా %1$d నోటిఫికేషన్లు చూపుతోంది</string>
+    <string name="label_notification_filter_income_txn">ఆదాయ లావాదేవీ</string>
+    <string name="label_notification_filter_expense_txn">ఖర్చు లావాదేవీ</string>
 </resources>

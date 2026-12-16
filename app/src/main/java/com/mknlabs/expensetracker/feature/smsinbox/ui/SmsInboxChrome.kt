@@ -156,7 +156,10 @@ internal fun SearchField(query: String, onQueryChanged: (String) -> Unit) {
 }
 
 @Composable
-internal fun FilterRow(selected: SmsInboxFilter, onFilterSelected: (SmsInboxFilter) -> Unit) {
+internal fun FilterRow(
+    selected: Set<NotificationCenterFilter>,
+    onFilterToggled: (NotificationCenterFilter) -> Unit
+) {
     val scheme = MaterialTheme.colorScheme
     val selectedFill = brandGradient()
     val chipShape = RoundedCornerShape(percent = 50)
@@ -165,8 +168,8 @@ internal fun FilterRow(selected: SmsInboxFilter, onFilterSelected: (SmsInboxFilt
         contentPadding = PaddingValues(horizontal = Dimens.ScreenPadding),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        items(SmsInboxFilter.entries) { filter ->
-            val isSelected = filter == selected
+        items(NotificationCenterFilter.entries) { filter ->
+            val isSelected = filter in selected
             Text(
                 text = filter.label(),
                 style = MaterialTheme.typography.labelLarge,
@@ -185,7 +188,7 @@ internal fun FilterRow(selected: SmsInboxFilter, onFilterSelected: (SmsInboxFilt
                                 .border(1.dp, PeriodChipDefaults.unselectedBorder, chipShape)
                         }
                     )
-                    .clickable { onFilterSelected(filter) }
+                    .clickable { onFilterToggled(filter) }
                     .padding(horizontal = 14.dp, vertical = 8.dp)
             )
         }

@@ -4702,4 +4702,15 @@
     <string name="label_ai_locked_item">Pro 🔒</string>
     <string name="btn_unlock_item_pro">Разблокировать с Pro</string>
     <string name="msg_profile_gif_too_large">GIF слишком большой. Выбери GIF не больше 500 КБ.</string>
+    <string name="title_notification_history">История уведомлений</string>
+    <string name="desc_notification_history">Просмотр недавних оповещений и напоминаний</string>
+    <string name="label_notification_filter_goal">Цель</string>
+    <string name="label_notification_filter_sync">Синхр.</string>
+    <string name="msg_no_notifications_history">Уведомлений пока нет</string>
+    <string name="action_mark_all_read">Отметить все как прочитанные</string>
+    <string name="action_clear_read_notifications">Очистить прочитанные</string>
+    <string name="desc_unread_indicator">Непрочитано</string>
+    <string name="label_notification_history_limit">Показано до %1$d уведомлений</string>
+    <string name="label_notification_filter_income_txn">Доходы</string>
+    <string name="label_notification_filter_expense_txn">Расходы</string>
 </resources>
