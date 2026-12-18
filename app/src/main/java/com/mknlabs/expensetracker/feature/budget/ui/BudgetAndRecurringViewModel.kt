@@ -293,19 +293,22 @@ class BudgetAndRecurringViewModel @Inject constructor(
                 notificationsEnabled = rule.notificationsEnabled,
                 nextRunAt = rule.nextRunAt,
                 anchorAt = rule.anchorAt,
-                // An old or cloud-restored rule can carry no remaining count.
-                // Derive it from the schedule so the card and the list filter can
-                // still see the series finish instead of running forever. An EMI
-                // rule's count comes from its slot ledger, never from here.
-                remainingCount = rule.remainingCount ?: if (rule.isInstallment) {
+                // An old or cloud-restored rule can carry no remaining count,
+                // or a stale one (an edit used to reset it). Derive the count
+                // from the schedule and take the lower value so a spent series
+                // always reads ALL SETTLED and moves to Archive. An EMI rule's
+                // count comes from its slot ledger, never from here.
+                remainingCount = if (rule.isInstallment) {
                     null
                 } else {
-                    RecurringScheduleCalculator.remainingOccurrences(
+                    val derived = RecurringScheduleCalculator.remainingOccurrences(
                         repeatCount = rule.repeatCount,
                         anchorAt = rule.anchorAt,
                         nextRunAt = rule.nextRunAt,
                         frequency = rule.frequency
                     )
+                    val stored = rule.remainingCount
+                    if (stored == null) derived else minOf(stored.coerceAtLeast(0), derived)
                 },
                 isArchived = rule.isArchived,
                 recurringType = rule.recurringType,

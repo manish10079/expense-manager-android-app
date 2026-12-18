@@ -340,6 +340,39 @@ class BudgetAndRecurringViewModelTest {
     }
 
     /**
+     * A spent regular series with a stale stored count still closes: an edit used
+     * to reset the count, which left the finished rule stuck in the active list
+     * instead of showing ALL SETTLED in the archive.
+     */
+    @Test
+    fun `a spent regular rule with a stale remaining count still archives as ALL SETTLED`() = runTest {
+        val now = System.currentTimeMillis()
+        val rule = RecurringTransactionRule(
+            id = RULE_ID, transactionId = TEMPLATE_ID, frequency = RecurringFrequency.Monthly,
+            repeatCount = 3, isEnabled = true, remainingCount = 2,
+            anchorAt = now - 100L * DAY_MILLIS, nextRunAt = now - 5L * DAY_MILLIS
+        )
+
+        viewModel.updateInputs(
+            transactions = listOf(templateTransaction()),
+            categories = listOf(category()),
+            currencyId = DEFAULT_CURRENCY_ID,
+            amountFormatPreferences = defaultAmountFormatPreferences,
+            recurringRules = listOf(rule),
+            monthStartDay = 1
+        )
+
+        val state = viewModel.uiState.value
+        assertTrue(state.recurringExpenses.isEmpty())
+        val card = state.archivedRecurringExpenses.single()
+        assertTrue(card.isCompleted)
+        assertEquals(
+            R.string.label_all_settled,
+            (card.dueLabel as UiText.StringResource).resId
+        )
+    }
+
+    /**
      * A rule stored without a remaining count still closes: the count is derived
      * from the schedule, so the series cannot fall out of both lists (or keep
      * running forever).

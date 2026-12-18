@@ -112,3 +112,6 @@ brag-output*/
 # Whisper on-device model weights (downloaded on demand or via fast-follow)
 whisper_model/src/main/assets/whisper/*.onnx
 
+
+# Agent skill assets (local only)
+.agents/

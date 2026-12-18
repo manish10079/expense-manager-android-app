@@ -225,21 +225,24 @@ class RecurringTransactionWorker @AssistedInject constructor(
         var currentRule = rule
         val originalTransaction = transactionRepository.getTransactionById(rule.transactionId) ?: return
 
-        // An old or cloud-restored rule can carry no remaining count. The loop
-        // below treats a null count as one repeat and never writes it back, so
-        // such a series ran forever. Derive the count once from the schedule and
-        // persist it, so it closes like any other rule.
-        if (currentRule.remainingCount == null && !currentRule.isInstallment) {
-            currentRule = currentRule.copy(
-                remainingCount = RecurringScheduleCalculator.remainingOccurrences(
-                    repeatCount = currentRule.repeatCount,
-                    anchorAt = currentRule.anchorAt,
-                    nextRunAt = currentRule.nextRunAt,
-                    frequency = currentRule.frequency
-                )
+        // A regular rule can carry no remaining count, or a stale one (an edit
+        // used to reset it), so the loop below ran past the chosen repeat count
+        // and the series never closed. Derive the count from the schedule, keep
+        // the lower value, persist it, and close the rule when nothing is left.
+        if (!currentRule.isInstallment) {
+            val derived = RecurringScheduleCalculator.remainingOccurrences(
+                repeatCount = currentRule.repeatCount,
+                anchorAt = currentRule.anchorAt,
+                nextRunAt = currentRule.nextRunAt,
+                frequency = currentRule.frequency
             )
-            recurringRuleRepository.upsertRule(currentRule)
-            if (currentRule.remainingCount == 0) {
+            val stored = currentRule.remainingCount
+            val remaining = if (stored == null) derived else minOf(stored.coerceAtLeast(0), derived)
+            if (stored == null || remaining != stored) {
+                currentRule = currentRule.copy(remainingCount = remaining)
+                recurringRuleRepository.upsertRule(currentRule)
+            }
+            if (remaining <= 0) {
                 recurringRuleRepository.setEnabled(currentRule.id, false)
                 return
             }

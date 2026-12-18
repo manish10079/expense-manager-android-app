@@ -26,6 +26,7 @@ import com.mknlabs.expensetracker.models.RecurringPlanEdit
 import com.mknlabs.expensetracker.models.RecurringTransactionDraft
 import com.mknlabs.expensetracker.models.RecurringTransactionRule
 import com.mknlabs.expensetracker.models.Transaction
+import com.mknlabs.expensetracker.utils.RecurringScheduleCalculator
 import com.mknlabs.expensetracker.monetization.ProExpiryAction
 import com.mknlabs.expensetracker.monetization.ProExpiryResolver
 import com.mknlabs.expensetracker.data.local.AppSettingsDataStore
@@ -413,7 +414,16 @@ class MainViewModel @Inject constructor(
                                 remainingCount = if (existingRule.isInstallment) {
                                     existingRule.remainingCount
                                 } else {
-                                    recurringDraft.repeatCount - 1
+                                    // Keep the occurrences that already ran: an edit
+                                    // only changes the total, never resets progress.
+                                    val done = existingRule.repeatCount -
+                                        RecurringScheduleCalculator.remainingOccurrences(
+                                            repeatCount = existingRule.repeatCount,
+                                            anchorAt = existingRule.anchorAt,
+                                            nextRunAt = existingRule.nextRunAt,
+                                            frequency = existingRule.frequency
+                                        )
+                                    (recurringDraft.repeatCount - done).coerceAtLeast(0)
                                 },
                                 lastRunAt = existingRule.lastRunAt ?: savedTransaction.createdAt,
                                 updatedAt = System.currentTimeMillis(),
