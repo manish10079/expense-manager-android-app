@@ -1,5 +1,14 @@
 package com.mknlabs.expensetracker.core.ui.components
 
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Bundle
+import android.speech.RecognitionListener
+import android.speech.RecognizerIntent
+import android.speech.SpeechRecognizer
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.FastOutLinearInEasing
@@ -46,6 +55,7 @@ import androidx.compose.material.icons.outlined.Autorenew
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Stop
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -60,6 +70,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -73,8 +84,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalView
+import androidx.core.content.ContextCompat
+import java.util.Locale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
@@ -144,10 +159,32 @@ fun AddUnifiedSmartSheet(
     var showHistory by remember(visible) { mutableStateOf(false) }
     val recentPrompts by extractViewModel.recentPrompts.collectAsStateWithLifecycle()
     val chatFocusRequester = remember { FocusRequester() }
+    val keyboardController = LocalSoftwareKeyboardController.current
     var parsing by remember(visible) { mutableStateOf(false) }
     var parseErrorRes by remember(visible) { mutableStateOf<Int?>(null) }
     var autoParseStarted by remember(visible, autoParse, initialChat) { mutableStateOf(false) }
     var showAiPrivacy by remember { mutableStateOf(false) }
+    var dictationBaseText by remember(visible) { mutableStateOf("") }
+    val dictation = rememberInlineSpeechDictation(
+        active = visible,
+        onTranscript = { spoken, isFinal ->
+            val combined = if (dictationBaseText.isBlank()) {
+                spoken
+            } else {
+                "$dictationBaseText $spoken"
+            }
+            chatValue = TextFieldValue(
+                text = combined,
+                selection = TextRange(combined.length),
+            )
+            if (isFinal) {
+                chatFocusRequester.requestFocus()
+            }
+        },
+        onError = { errRes ->
+            parseErrorRes = errRes
+        },
+    )
     val typeHints = listOf(
         stringResource(R.string.hint_ai_type_1),
         stringResource(R.string.hint_ai_type_2),
@@ -193,7 +230,13 @@ fun AddUnifiedSmartSheet(
         }
     }
     LaunchedEffect(parseErrorRes) {
-        if (parseErrorRes == R.string.msg_ai_chat_no_transactions) {
+        if (parseErrorRes == R.string.msg_ai_chat_no_transactions ||
+            parseErrorRes == R.string.msg_voice_error_no_permission ||
+            parseErrorRes == R.string.msg_voice_error_recognizer ||
+            parseErrorRes == R.string.msg_voice_error_network ||
+            parseErrorRes == R.string.msg_voice_error_audio ||
+            parseErrorRes == R.string.msg_voice_error_timeout
+        ) {
             delay(2500)
             parseErrorRes = null
         }
@@ -335,6 +378,7 @@ fun AddUnifiedSmartSheet(
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                         keyboardActions = KeyboardActions(
                             onSend = {
+                                dictation.stop()
                                 showHistory = false
                                 submitChat(
                                     chat,
@@ -348,8 +392,16 @@ fun AddUnifiedSmartSheet(
                         decorationBox = { inner ->
                             if (chat.isEmpty()) {
                                 Text(
-                                    typedHint,
-                                    color = scheme.onSurfaceVariant,
+                                    if (dictation.isListening) {
+                                        stringResource(R.string.msg_voice_listening)
+                                    } else {
+                                        typedHint
+                                    },
+                                    color = if (dictation.isListening) {
+                                        scheme.error
+                                    } else {
+                                        scheme.onSurfaceVariant
+                                    },
                                     fontSize = 15.sp,
                                     maxLines = 2,
                                 )
@@ -359,13 +411,48 @@ fun AddUnifiedSmartSheet(
                     )
                     Box(
                         modifier = Modifier
+                            .padding(end = 2.dp)
+                            .size(34.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(
+                                if (dictation.isListening) scheme.error.copy(alpha = 0.14f) else Color.Transparent,
+                            )
+                            .clickable(enabled = !parsing) {
+                                if (dictation.isListening) {
+                                    dictation.stop()
+                                } else {
+                                    parseErrorRes = null
+                                    showHistory = false
+                                    dictationBaseText = chat.trim()
+                                    keyboardController?.hide()
+                                    dictation.start()
+                                }
+                            },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = if (dictation.isListening) {
+                                Icons.Outlined.Stop
+                            } else {
+                                PhosphorIcons.Regular.Microphone
+                            },
+                            contentDescription = stringResource(R.string.desc_ai_fab_mic),
+                            tint = if (dictation.isListening) scheme.error else scheme.accentInk.copy(alpha = 0.8f),
+                            modifier = Modifier.size(19.dp),
+                        )
+                    }
+                    Box(
+                        modifier = Modifier
                             .padding(end = 4.dp)
-                            .size(36.dp)
+                            .size(34.dp)
                             .clip(RoundedCornerShape(12.dp))
                             .background(
                                 if (showHistory) scheme.accentInk.copy(alpha = 0.14f) else Color.Transparent,
                             )
-                            .clickable { showHistory = !showHistory },
+                            .clickable {
+                                dictation.stop()
+                                showHistory = !showHistory
+                            },
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
@@ -376,7 +463,7 @@ fun AddUnifiedSmartSheet(
                                 recentPrompts.isNotEmpty() -> scheme.accentInk.copy(alpha = 0.8f)
                                 else -> scheme.onSurfaceVariant
                             },
-                            modifier = Modifier.size(20.dp),
+                            modifier = Modifier.size(19.dp),
                         )
                     }
                     Box(
@@ -389,6 +476,7 @@ fun AddUnifiedSmartSheet(
                                 ),
                             )
                             .clickable(enabled = chat.isNotBlank() && !parsing) {
+                                dictation.stop()
                                 showHistory = false
                                 submitChat(
                                     chat,
@@ -851,6 +939,157 @@ private fun formatPromptAge(timestampMillis: Long): String {
         ageDays == 1 -> stringResource(R.string.label_prompt_yesterday)
         else -> stringResource(R.string.label_prompt_days_ago, ageDays)
     }
+}
+
+private class InlineSpeechDictation(
+    val isListening: Boolean,
+    val start: () -> Unit,
+    val stop: () -> Unit,
+)
+
+@Composable
+private fun rememberInlineSpeechDictation(
+    active: Boolean,
+    onTranscript: (text: String, isFinal: Boolean) -> Unit,
+    onError: (errorResId: Int) -> Unit,
+): InlineSpeechDictation {
+    val context = LocalContext.current
+    val latestOnTranscript by rememberUpdatedState(onTranscript)
+    val latestOnError by rememberUpdatedState(onError)
+    var isListening by remember { mutableStateOf(false) }
+    var recognizer by remember { mutableStateOf<SpeechRecognizer?>(null) }
+    var lastPartial by remember { mutableStateOf("") }
+
+    fun releaseRecognizer() {
+        try {
+            recognizer?.cancel()
+            recognizer?.destroy()
+        } catch (_: Exception) {
+        }
+        recognizer = null
+        isListening = false
+        lastPartial = ""
+    }
+
+    fun startInternal() {
+        if (!SpeechRecognizer.isRecognitionAvailable(context)) {
+            latestOnError(R.string.msg_voice_error_recognizer)
+            return
+        }
+        releaseRecognizer()
+        val instance = SpeechRecognizer.createSpeechRecognizer(context)
+        instance.setRecognitionListener(
+            object : RecognitionListener {
+                override fun onReadyForSpeech(params: Bundle?) {}
+                override fun onBeginningOfSpeech() {}
+                override fun onRmsChanged(rmsdB: Float) {}
+                override fun onBufferReceived(buffer: ByteArray?) {}
+                override fun onEndOfSpeech() {
+                    isListening = false
+                }
+                override fun onError(error: Int) {
+                    val captured = lastPartial.trim()
+                    releaseRecognizer()
+                    if (captured.isNotBlank()) {
+                        latestOnTranscript(captured, true)
+                        return
+                    }
+                    val resId = when (error) {
+                        SpeechRecognizer.ERROR_NO_MATCH,
+                        SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> R.string.msg_voice_error_timeout
+                        SpeechRecognizer.ERROR_AUDIO -> R.string.msg_voice_error_audio
+                        SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> R.string.msg_voice_error_no_permission
+                        SpeechRecognizer.ERROR_NETWORK,
+                        SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> R.string.msg_voice_error_network
+                        else -> R.string.msg_voice_error_recognizer
+                    }
+                    latestOnError(resId)
+                }
+                override fun onResults(results: Bundle?) {
+                    val matches = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
+                    val text = matches?.firstOrNull().orEmpty().trim().ifBlank { lastPartial.trim() }
+                    releaseRecognizer()
+                    if (text.isNotBlank()) {
+                        latestOnTranscript(text, true)
+                    }
+                }
+                override fun onPartialResults(partialResults: Bundle?) {
+                    val matches = partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
+                    val text = matches?.firstOrNull().orEmpty().trim()
+                    if (text.isNotBlank()) {
+                        lastPartial = text
+                        latestOnTranscript(text, false)
+                    }
+                }
+                override fun onEvent(eventType: Int, params: Bundle?) {}
+            }
+        )
+        val languageTag = Locale.getDefault().toLanguageTag()
+        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, languageTag)
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, languageTag)
+            putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName)
+            putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
+            putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
+            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 1500L)
+            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, 1000L)
+        }
+        recognizer = instance
+        try {
+            instance.startListening(intent)
+            isListening = true
+        } catch (_: Exception) {
+            releaseRecognizer()
+            latestOnError(R.string.msg_voice_error_recognizer)
+        }
+    }
+
+    val permissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission(),
+    ) { granted ->
+        if (granted) {
+            startInternal()
+        } else {
+            latestOnError(R.string.msg_voice_error_no_permission)
+        }
+    }
+
+    LaunchedEffect(active) {
+        if (!active) releaseRecognizer()
+    }
+
+    DisposableEffect(Unit) {
+        onDispose { releaseRecognizer() }
+    }
+
+    return InlineSpeechDictation(
+        isListening = isListening,
+        start = {
+            val granted = ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.RECORD_AUDIO,
+            ) == PackageManager.PERMISSION_GRANTED
+            if (granted) {
+                startInternal()
+            } else {
+                permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+            }
+        },
+        stop = {
+            val captured = lastPartial.trim()
+            try {
+                recognizer?.stopListening()
+            } catch (_: Exception) {
+            }
+            if (isListening) {
+                isListening = false
+                if (captured.isNotBlank()) {
+                    latestOnTranscript(captured, true)
+                }
+            }
+        },
+    )
 }
 
 @Composable
