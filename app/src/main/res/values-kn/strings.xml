@@ -2393,6 +2393,14 @@
     <string name="label_notification_history_limit">ಗರಿಷ್ಠ %1$d ಅಧಿಸೂಚನೆಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ</string>
     <string name="label_notification_filter_income_txn">ಆದಾಯ ವಹಿವಾಟು</string>
     <string name="label_notification_filter_expense_txn">ವೆಚ್ಚ ವಹಿವಾಟು</string>
+    <string name="desc_prompt_history">ಇತ್ತೀಚಿನ ಪ್ರಾಂಪ್ಟ್‌ಗಳು</string>
+    <string name="title_recent_prompts_7d">ಇತ್ತೀಚಿನವು (7 ದಿನ)</string>
+    <string name="action_clear_all_prompts">ಎಲ್ಲಾ ಅಳಿಸಿ</string>
+    <string name="msg_no_recent_prompts">ಕಳೆದ 7 ದಿನಗಳಲ್ಲಿ ಯಾವುದೇ ಪ್ರಾಂಪ್ಟ್‌ಗಳಿಲ್ಲ.</string>
+    <string name="desc_delete_prompt">ಇತಿಹಾಸದಿಂದ ತೆಗೆದುಹಾಕಿ</string>
+    <string name="label_prompt_today">ಇಂದು</string>
+    <string name="label_prompt_yesterday">ನಿನ್ನೆ</string>
+    <string name="label_prompt_days_ago">%1$d ದಿನ ಹಿಂದೆ</string>
 </resources>
 
 

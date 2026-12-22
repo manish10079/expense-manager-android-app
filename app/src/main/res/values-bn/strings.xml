@@ -2366,4 +2366,12 @@
     <string name="label_notification_history_limit">সর্বোচ্চ %1$dটি বিজ্ঞপ্তি দেখানো হচ্ছে</string>
     <string name="label_notification_filter_income_txn">আয় লেনদেন</string>
     <string name="label_notification_filter_expense_txn">খরচ লেনদেন</string>
+    <string name="desc_prompt_history">সাম্প্রতিক প্রম্পট</string>
+    <string name="title_recent_prompts_7d">সাম্প্রতিক (৭ দিন)</string>
+    <string name="action_clear_all_prompts">সব মুছুন</string>
+    <string name="msg_no_recent_prompts">গত ৭ দিনে কোনো সাম্প্রতিক প্রম্পট নেই।</string>
+    <string name="desc_delete_prompt">ইতিহাস থেকে সরান</string>
+    <string name="label_prompt_today">আজ</string>
+    <string name="label_prompt_yesterday">গতকাল</string>
+    <string name="label_prompt_days_ago">%1$d দিন আগে</string>
 </resources>

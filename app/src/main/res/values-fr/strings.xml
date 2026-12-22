@@ -4718,4 +4718,12 @@ privé par nature</string>
     <string name="label_notification_history_limit">Affichage de %1$d notifications maximum</string>
     <string name="label_notification_filter_income_txn">Revenus</string>
     <string name="label_notification_filter_expense_txn">Dépenses</string>
+    <string name="desc_prompt_history">Saisies récentes</string>
+    <string name="title_recent_prompts_7d">Récents (7 jours)</string>
+    <string name="action_clear_all_prompts">Tout effacer</string>
+    <string name="msg_no_recent_prompts">Aucune saisie au cours des 7 derniers jours.</string>
+    <string name="desc_delete_prompt">Retirer de l\'historique</string>
+    <string name="label_prompt_today">Aujourd\'hui</string>
+    <string name="label_prompt_yesterday">Hier</string>
+    <string name="label_prompt_days_ago">il y a %1$d j</string>
 </resources>

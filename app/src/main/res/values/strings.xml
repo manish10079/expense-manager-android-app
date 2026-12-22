@@ -4875,5 +4875,13 @@
     <string name="label_notification_history_limit">Showing up to %1$d notifications</string>
     <string name="label_notification_filter_income_txn">Income Txn</string>
     <string name="label_notification_filter_expense_txn">Expense Txn</string>
+    <string name="desc_prompt_history">Recent prompts</string>
+    <string name="title_recent_prompts_7d">Recent (7 days)</string>
+    <string name="action_clear_all_prompts">Clear all</string>
+    <string name="msg_no_recent_prompts">No recent prompts in the last 7 days.</string>
+    <string name="desc_delete_prompt">Remove from history</string>
+    <string name="label_prompt_today">Today</string>
+    <string name="label_prompt_yesterday">Yesterday</string>
+    <string name="label_prompt_days_ago">%1$dd ago</string>
 </resources>
 

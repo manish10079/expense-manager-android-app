@@ -4676,4 +4676,12 @@
     <string name="label_notification_history_limit">ସର୍ବାଧିକ %1$dଟି ବିଜ୍ଞପ୍ତି ଦେଖାଯାଉଛି</string>
     <string name="label_notification_filter_income_txn">ଆୟ କାରବାର</string>
     <string name="label_notification_filter_expense_txn">ଖର୍ଚ୍ଚ କାରବାର</string>
+    <string name="desc_prompt_history">ସାମ୍ପ୍ରତିକ ପ୍ରମ୍ପ୍ଟ</string>
+    <string name="title_recent_prompts_7d">ସାମ୍ପ୍ରତିକ (7 ଦିନ)</string>
+    <string name="action_clear_all_prompts">ସବୁ ସଫା କରନ୍ତୁ</string>
+    <string name="msg_no_recent_prompts">ଗତ 7 ଦିନରେ କୌଣସି ସାମ୍ପ୍ରତିକ ପ୍ରମ୍ପ୍ଟ ନାହିଁ।</string>
+    <string name="desc_delete_prompt">ଇତିହାସରୁ ହଟାନ୍ତୁ</string>
+    <string name="label_prompt_today">ଆଜି</string>
+    <string name="label_prompt_yesterday">ଗତକାଲି</string>
+    <string name="label_prompt_days_ago">%1$d ଦିନ ପୂର୍ବେ</string>
 </resources>

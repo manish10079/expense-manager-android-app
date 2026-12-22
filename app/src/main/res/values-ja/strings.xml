@@ -4746,4 +4746,12 @@
     <string name="label_notification_history_limit">最大 %1$d 件の通知を表示中</string>
     <string name="label_notification_filter_income_txn">収入取引</string>
     <string name="label_notification_filter_expense_txn">支出取引</string>
+    <string name="desc_prompt_history">最近の入力</string>
+    <string name="title_recent_prompts_7d">最近 (7日間)</string>
+    <string name="action_clear_all_prompts">すべて削除</string>
+    <string name="msg_no_recent_prompts">過去7日間の入力履歴はありません。</string>
+    <string name="desc_delete_prompt">履歴から削除</string>
+    <string name="label_prompt_today">今日</string>
+    <string name="label_prompt_yesterday">昨日</string>
+    <string name="label_prompt_days_ago">%1$d日前</string>
 </resources>

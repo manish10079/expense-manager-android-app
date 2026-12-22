@@ -4746,4 +4746,12 @@ privat dari sifat</string>
     <string name="label_notification_history_limit">Menampilkan hingga %1$d notifikasi</string>
     <string name="label_notification_filter_income_txn">Transaksi Masuk</string>
     <string name="label_notification_filter_expense_txn">Transaksi Keluar</string>
+    <string name="desc_prompt_history">Input terbaru</string>
+    <string name="title_recent_prompts_7d">Terbaru (7 hari)</string>
+    <string name="action_clear_all_prompts">Hapus semua</string>
+    <string name="msg_no_recent_prompts">Belum ada input dalam 7 hari terakhir.</string>
+    <string name="desc_delete_prompt">Hapus dari riwayat</string>
+    <string name="label_prompt_today">Hari ini</string>
+    <string name="label_prompt_yesterday">Kemarin</string>
+    <string name="label_prompt_days_ago">%1$d hr lalu</string>
 </resources>

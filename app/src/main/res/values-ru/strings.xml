@@ -4713,4 +4713,12 @@
     <string name="label_notification_history_limit">Показано до %1$d уведомлений</string>
     <string name="label_notification_filter_income_txn">Доходы</string>
     <string name="label_notification_filter_expense_txn">Расходы</string>
+    <string name="desc_prompt_history">Недавние запросы</string>
+    <string name="title_recent_prompts_7d">Недавние (7 дней)</string>
+    <string name="action_clear_all_prompts">Очистить всё</string>
+    <string name="msg_no_recent_prompts">За последние 7 дней запросов нет.</string>
+    <string name="desc_delete_prompt">Удалить из истории</string>
+    <string name="label_prompt_today">Сегодня</string>
+    <string name="label_prompt_yesterday">Вчера</string>
+    <string name="label_prompt_days_ago">%1$d дн. назад</string>
 </resources>

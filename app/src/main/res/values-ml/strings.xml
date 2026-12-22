@@ -2382,4 +2382,12 @@
     <string name="label_notification_history_limit">പരമാവധി %1$d അറിയിപ്പുകൾ കാണിക്കുന്നു</string>
     <string name="label_notification_filter_income_txn">വരുമാന ഇടപാട്</string>
     <string name="label_notification_filter_expense_txn">ചെലവ് ഇടപാട്</string>
+    <string name="desc_prompt_history">സമീപകാല പ്രോംപ്റ്റുകൾ</string>
+    <string name="title_recent_prompts_7d">സമീപകാലം (7 ദിവസം)</string>
+    <string name="action_clear_all_prompts">എല്ലാം മായ്ക്കുക</string>
+    <string name="msg_no_recent_prompts">കഴിഞ്ഞ 7 ദിവസത്തിൽ പ്രോംപ്റ്റുകളൊന്നുമില്ല.</string>
+    <string name="desc_delete_prompt">ചരിത്രത്തിൽ നിന്ന് നീക്കംചെയ്യുക</string>
+    <string name="label_prompt_today">ഇന്ന്</string>
+    <string name="label_prompt_yesterday">ഇന്നലെ</string>
+    <string name="label_prompt_days_ago">%1$d ദിവസം മുൻപ്</string>
 </resources>

@@ -2344,4 +2344,12 @@
     <string name="label_notification_history_limit">সৰ্বাধিক %1$d টা জাননী দেখুওৱা হৈছে</string>
     <string name="label_notification_filter_income_txn">আয় লেনদেন</string>
     <string name="label_notification_filter_expense_txn">খৰচ লেনদেন</string>
+    <string name="desc_prompt_history">শেহতীয়া প্ৰম্পটসমূহ</string>
+    <string name="title_recent_prompts_7d">শেহতীয়া (৭ দিন)</string>
+    <string name="action_clear_all_prompts">সকলো মচক</string>
+    <string name="msg_no_recent_prompts">যোৱা ৭ দিনত কোনো শেহতীয়া প্ৰম্পট নাই।</string>
+    <string name="desc_delete_prompt">ইতিহাসৰ পৰা আঁতৰাওক</string>
+    <string name="label_prompt_today">আজি</string>
+    <string name="label_prompt_yesterday">কালি</string>
+    <string name="label_prompt_days_ago">%1$d দিন আগতে</string>
 </resources>

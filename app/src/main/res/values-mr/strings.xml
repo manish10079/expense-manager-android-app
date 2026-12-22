@@ -2366,4 +2366,12 @@
     <string name="label_notification_history_limit">कमाल %1$d सूचना दाखवत आहे</string>
     <string name="label_notification_filter_income_txn">उत्पन्न व्यवहार</string>
     <string name="label_notification_filter_expense_txn">खर्च व्यवहार</string>
+    <string name="desc_prompt_history">अलीकडील प्रॉम्प्ट</string>
+    <string name="title_recent_prompts_7d">अलीकडील (7 दिवस)</string>
+    <string name="action_clear_all_prompts">सर्व साफ करा</string>
+    <string name="msg_no_recent_prompts">गेल्या 7 दिवसांत कोणतेही अलीकडील प्रॉम्प्ट नाहीत.</string>
+    <string name="desc_delete_prompt">इतिहासातून काढा</string>
+    <string name="label_prompt_today">आज</string>
+    <string name="label_prompt_yesterday">काल</string>
+    <string name="label_prompt_days_ago">%1$d दिवसांपूर्वी</string>
 </resources>

@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -33,6 +34,8 @@ import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -40,8 +43,12 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Autorenew
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -50,24 +57,33 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.adamglin.PhosphorIcons
 import com.adamglin.phosphoricons.Regular
 import com.adamglin.phosphoricons.regular.Camera
@@ -80,6 +96,7 @@ import com.composables.icons.lucide.Lucide
 import com.mknlabs.expensetracker.R
 import kotlinx.coroutines.delay
 import com.mknlabs.expensetracker.ai.TextParseOutcome
+import com.mknlabs.expensetracker.ai.UnifiedAddPromptEntry
 import com.mknlabs.expensetracker.ai.cloud.AiParsedReviewItem
 import com.mknlabs.expensetracker.core.ui.components.ModernConfirmationDialog
 import com.mknlabs.expensetracker.core.ui.theme.accentInk
@@ -119,7 +136,14 @@ fun AddUnifiedSmartSheet(
             onDispose { }
         }
     }
-    var chat by remember(visible, initialChat) { mutableStateOf(if (visible) initialChat else "") }
+    var chatValue by remember(visible, initialChat) {
+        val text = if (visible) initialChat else ""
+        mutableStateOf(TextFieldValue(text = text, selection = TextRange(text.length)))
+    }
+    val chat = chatValue.text
+    var showHistory by remember(visible) { mutableStateOf(false) }
+    val recentPrompts by extractViewModel.recentPrompts.collectAsStateWithLifecycle()
+    val chatFocusRequester = remember { FocusRequester() }
     var parsing by remember(visible) { mutableStateOf(false) }
     var parseErrorRes by remember(visible) { mutableStateOf<Int?>(null) }
     var autoParseStarted by remember(visible, autoParse, initialChat) { mutableStateOf(false) }
@@ -158,7 +182,7 @@ fun AddUnifiedSmartSheet(
     LaunchedEffect(visible, autoParse, initialChat) {
         if (visible && autoParse && initialChat.isNotBlank() && !autoParseStarted) {
             autoParseStarted = true
-            chat = initialChat
+            chatValue = TextFieldValue(text = initialChat, selection = TextRange(initialChat.length))
             submitChat(
                 initialChat,
                 extractViewModel,
@@ -166,6 +190,12 @@ fun AddUnifiedSmartSheet(
                 { parseErrorRes = it },
                 onChatParsed,
             )
+        }
+    }
+    LaunchedEffect(parseErrorRes) {
+        if (parseErrorRes == R.string.msg_ai_chat_no_transactions) {
+            delay(2500)
+            parseErrorRes = null
         }
     }
     val cycle = rememberInfiniteTransition(label = "parse-cycle")
@@ -293,9 +323,11 @@ fun AddUnifiedSmartSheet(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     BasicTextField(
-                        value = chat,
-                        onValueChange = { chat = it },
-                        modifier = Modifier.weight(1f),
+                        value = chatValue,
+                        onValueChange = { chatValue = it },
+                        modifier = Modifier
+                            .weight(1f)
+                            .focusRequester(chatFocusRequester),
                         singleLine = false,
                         maxLines = 3,
                         textStyle = MaterialTheme.typography.bodyLarge.copy(color = scheme.onSurface),
@@ -303,6 +335,7 @@ fun AddUnifiedSmartSheet(
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                         keyboardActions = KeyboardActions(
                             onSend = {
+                                showHistory = false
                                 submitChat(
                                     chat,
                                     extractViewModel,
@@ -326,6 +359,28 @@ fun AddUnifiedSmartSheet(
                     )
                     Box(
                         modifier = Modifier
+                            .padding(end = 4.dp)
+                            .size(36.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(
+                                if (showHistory) scheme.accentInk.copy(alpha = 0.14f) else Color.Transparent,
+                            )
+                            .clickable { showHistory = !showHistory },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.History,
+                            contentDescription = stringResource(R.string.desc_prompt_history),
+                            tint = when {
+                                showHistory -> scheme.accentInk
+                                recentPrompts.isNotEmpty() -> scheme.accentInk.copy(alpha = 0.8f)
+                                else -> scheme.onSurfaceVariant
+                            },
+                            modifier = Modifier.size(20.dp),
+                        )
+                    }
+                    Box(
+                        modifier = Modifier
                             .size(36.dp)
                             .clip(RoundedCornerShape(12.dp))
                             .background(
@@ -334,6 +389,7 @@ fun AddUnifiedSmartSheet(
                                 ),
                             )
                             .clickable(enabled = chat.isNotBlank() && !parsing) {
+                                showHistory = false
                                 submitChat(
                                     chat,
                                     extractViewModel,
@@ -351,6 +407,23 @@ fun AddUnifiedSmartSheet(
                             modifier = Modifier.size(16.dp),
                         )
                     }
+                }
+                AnimatedVisibility(visible = showHistory) {
+                    PromptHistoryPanel(
+                        entries = recentPrompts,
+                        containerColor = cardColor,
+                        onSelect = { entry ->
+                            chatValue = TextFieldValue(
+                                text = entry.text,
+                                selection = TextRange(entry.text.length),
+                            )
+                            parseErrorRes = null
+                            showHistory = false
+                            chatFocusRequester.requestFocus()
+                        },
+                        onDelete = { entry -> extractViewModel.deletePrompt(entry.text) },
+                        onClearAll = { extractViewModel.clearPromptHistory() },
+                    )
                 }
                 if (parsing || (parseErrorRes != null && parseErrorRes != R.string.msg_ai_chat_daily_limit)) {
                     Row(
@@ -627,6 +700,160 @@ private fun ArcActionRow(
 }
 
 @Composable
+private fun PromptHistoryPanel(
+    entries: List<UnifiedAddPromptEntry>,
+    containerColor: Color,
+    onSelect: (UnifiedAddPromptEntry) -> Unit,
+    onDelete: (UnifiedAddPromptEntry) -> Unit,
+    onClearAll: () -> Unit,
+) {
+    val scheme = MaterialTheme.colorScheme
+    Column(
+        modifier = Modifier
+            .padding(top = 10.dp)
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(containerColor)
+            .padding(vertical = 8.dp),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 2.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = stringResource(R.string.title_recent_prompts_7d),
+                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                color = scheme.onSurfaceVariant,
+            )
+            if (entries.isNotEmpty()) {
+                TextButton(
+                    onClick = onClearAll,
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 6.dp, vertical = 0.dp),
+                    modifier = Modifier.height(28.dp),
+                ) {
+                    Text(
+                        text = stringResource(R.string.action_clear_all_prompts),
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                        color = scheme.accentInk,
+                    )
+                }
+            }
+        }
+        if (entries.isEmpty()) {
+            Text(
+                text = stringResource(R.string.msg_no_recent_prompts),
+                style = MaterialTheme.typography.bodySmall,
+                color = scheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+            )
+        } else {
+            val density = LocalDensity.current
+            val rowHeightsPx = remember(entries) { mutableStateMapOf<Int, Int>() }
+            val maxListHeight = if (entries.size <= 2) {
+                androidx.compose.ui.unit.Dp.Unspecified
+            } else {
+                val h0 = rowHeightsPx[0]
+                val h1 = rowHeightsPx[1]
+                if (h0 != null && h1 != null) {
+                    with(density) { (h0 + h1).toDp() }
+                } else {
+                    112.dp
+                }
+            }
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .then(
+                        if (maxListHeight != androidx.compose.ui.unit.Dp.Unspecified) {
+                            Modifier.heightIn(max = maxListHeight)
+                        } else {
+                            Modifier
+                        }
+                    ),
+            ) {
+                itemsIndexed(
+                    items = entries,
+                    key = { _, entry -> entry.text.lowercase() },
+                ) { index, entry ->
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .then(
+                                if (index < 2) {
+                                    Modifier.onSizeChanged { rowHeightsPx[index] = it.height }
+                                } else {
+                                    Modifier
+                                }
+                            ),
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { onSelect(entry) }
+                                .padding(start = 14.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.History,
+                                contentDescription = null,
+                                tint = scheme.accentInk.copy(alpha = 0.75f),
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = entry.text,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = scheme.onSurface,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                                Text(
+                                    text = formatPromptAge(entry.timestampMillis),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = scheme.onSurfaceVariant,
+                                )
+                            }
+                            IconButton(
+                                onClick = { onDelete(entry) },
+                                modifier = Modifier.size(32.dp),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.Close,
+                                    contentDescription = stringResource(R.string.desc_delete_prompt),
+                                    tint = scheme.onSurfaceVariant,
+                                    modifier = Modifier.size(16.dp),
+                                )
+                            }
+                        }
+                        if (index < entries.lastIndex) {
+                            HorizontalDivider(
+                                modifier = Modifier.padding(horizontal = 14.dp),
+                                color = scheme.outlineVariant.copy(alpha = 0.45f),
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun formatPromptAge(timestampMillis: Long): String {
+    val ageDays = ((System.currentTimeMillis() - timestampMillis).coerceAtLeast(0L) /
+        (24L * 60L * 60L * 1000L)).toInt()
+    return when {
+        ageDays <= 0 -> stringResource(R.string.label_prompt_today)
+        ageDays == 1 -> stringResource(R.string.label_prompt_yesterday)
+        else -> stringResource(R.string.label_prompt_days_ago, ageDays)
+    }
+}
+
+@Composable
 private fun AiParsingDots(dark: Boolean) {
     val pulse = rememberInfiniteTransition(label = "ai-dots")
     val progress by pulse.animateFloat(
@@ -673,6 +900,7 @@ private fun submitChat(
 ) {
     val text = chat.trim()
     if (text.isEmpty()) return
+    extractViewModel.recordPrompt(text)
     setParseError(null)
     setParsing(true)
     extractViewModel.parse(text) { outcome ->

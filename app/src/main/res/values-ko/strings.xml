@@ -4722,4 +4722,12 @@
     <string name="label_notification_history_limit">최대 %1$d개의 알림 표시 중</string>
     <string name="label_notification_filter_income_txn">수입 거래</string>
     <string name="label_notification_filter_expense_txn">지출 거래</string>
+    <string name="desc_prompt_history">최근 입력</string>
+    <string name="title_recent_prompts_7d">최근 (7일)</string>
+    <string name="action_clear_all_prompts">모두 지우기</string>
+    <string name="msg_no_recent_prompts">최근 7일간 입력 기록이 없습니다.</string>
+    <string name="desc_delete_prompt">기록에서 삭제</string>
+    <string name="label_prompt_today">오늘</string>
+    <string name="label_prompt_yesterday">어제</string>
+    <string name="label_prompt_days_ago">%1$d일 전</string>
 </resources>

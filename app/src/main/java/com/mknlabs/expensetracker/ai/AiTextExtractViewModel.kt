@@ -36,6 +36,7 @@ class AiTextExtractViewModel @Inject constructor(
     private val monetizationRepository: MonetizationRepository,
     private val onDeviceTextExtractor: OnDeviceTextExtractor,
     private val ocrReceiptDeduper: OcrReceiptDeduper,
+    private val promptHistory: UnifiedAddPromptHistory,
 ) : ViewModel() {
 
     companion object {
@@ -55,6 +56,14 @@ class AiTextExtractViewModel @Inject constructor(
         SharingStarted.WhileSubscribed(5_000),
         ParseQuota(0, AiUsageTracker.FREE_OR_GUEST_DAILY_LIMIT),
     )
+
+    val recentPrompts: StateFlow<List<UnifiedAddPromptEntry>> = promptHistory
+        .observeHistory()
+        .stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(5_000),
+            emptyList(),
+        )
 
     fun parseFromDocument(
         uri: android.net.Uri,
@@ -177,6 +186,26 @@ class AiTextExtractViewModel @Inject constructor(
         if (fingerprint.isBlank()) return
         viewModelScope.launch {
             ocrReceiptDeduper.rememberSaved(fingerprint)
+        }
+    }
+
+    fun recordPrompt(text: String) {
+        if (text.isBlank()) return
+        viewModelScope.launch {
+            promptHistory.record(text)
+        }
+    }
+
+    fun deletePrompt(text: String) {
+        if (text.isBlank()) return
+        viewModelScope.launch {
+            promptHistory.delete(text)
+        }
+    }
+
+    fun clearPromptHistory() {
+        viewModelScope.launch {
+            promptHistory.clear()
         }
     }
 

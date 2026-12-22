@@ -4753,4 +4753,12 @@ privado de verdade</string>
     <string name="label_notification_history_limit">Exibindo até %1$d notificações</string>
     <string name="label_notification_filter_income_txn">Receitas</string>
     <string name="label_notification_filter_expense_txn">Despesas</string>
+    <string name="desc_prompt_history">Entradas recentes</string>
+    <string name="title_recent_prompts_7d">Recentes (7 dias)</string>
+    <string name="action_clear_all_prompts">Limpar tudo</string>
+    <string name="msg_no_recent_prompts">Nenhuma entrada nos últimos 7 dias.</string>
+    <string name="desc_delete_prompt">Remover do histórico</string>
+    <string name="label_prompt_today">Hoje</string>
+    <string name="label_prompt_yesterday">Ontem</string>
+    <string name="label_prompt_days_ago">há %1$d d</string>
 </resources>

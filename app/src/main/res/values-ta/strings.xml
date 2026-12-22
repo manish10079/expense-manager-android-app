@@ -2355,4 +2355,12 @@
     <string name="label_notification_history_limit">அதிகபட்சம் %1$d அறிவிப்புகள் காட்டப்படுகின்றன</string>
     <string name="label_notification_filter_income_txn">வருமான பரிவர்த்தனை</string>
     <string name="label_notification_filter_expense_txn">செலவு பரிவர்த்தனை</string>
+    <string name="desc_prompt_history">சமீபத்திய உள்ளீடுகள்</string>
+    <string name="title_recent_prompts_7d">சமீபத்தியவை (7 நாட்கள்)</string>
+    <string name="action_clear_all_prompts">அனைத்தையும் அழி</string>
+    <string name="msg_no_recent_prompts">கடந்த 7 நாட்களில் சமீபத்திய உள்ளீடுகள் இல்லை.</string>
+    <string name="desc_delete_prompt">வரலாற்றிலிருந்து அகற்று</string>
+    <string name="label_prompt_today">இன்று</string>
+    <string name="label_prompt_yesterday">நேற்று</string>
+    <string name="label_prompt_days_ago">%1$d நா. முன்</string>
 </resources>

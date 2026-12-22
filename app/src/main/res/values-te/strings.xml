@@ -2354,4 +2354,12 @@
     <string name="label_notification_history_limit">గరిష్టంగా %1$d నోటిఫికేషన్లు చూపుతోంది</string>
     <string name="label_notification_filter_income_txn">ఆదాయ లావాదేవీ</string>
     <string name="label_notification_filter_expense_txn">ఖర్చు లావాదేవీ</string>
+    <string name="desc_prompt_history">ఇటీవలి ప్రాంప్ట్‌లు</string>
+    <string name="title_recent_prompts_7d">ఇటీవలి (7 రోజులు)</string>
+    <string name="action_clear_all_prompts">అన్నీ క్లియర్ చేయండి</string>
+    <string name="msg_no_recent_prompts">గత 7 రోజుల్లో ఇటీవలి ప్రాంప్ట్‌లు లేవు.</string>
+    <string name="desc_delete_prompt">చరిత్ర నుండి తొలగించండి</string>
+    <string name="label_prompt_today">ఈరోజు</string>
+    <string name="label_prompt_yesterday">నిన్న</string>
+    <string name="label_prompt_days_ago">%1$d రోజుల క్రితం</string>
 </resources>

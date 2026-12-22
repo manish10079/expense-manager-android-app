@@ -4689,4 +4689,12 @@
     <string name="label_notification_history_limit">Visualizzazione fino a %1$d notifiche</string>
     <string name="label_notification_filter_income_txn">Entrate</string>
     <string name="label_notification_filter_expense_txn">Spese</string>
+    <string name="desc_prompt_history">Testi recenti</string>
+    <string name="title_recent_prompts_7d">Recenti (7 giorni)</string>
+    <string name="action_clear_all_prompts">Cancella tutto</string>
+    <string name="msg_no_recent_prompts">Nessun testo negli ultimi 7 giorni.</string>
+    <string name="desc_delete_prompt">Rimuovi dalla cronologia</string>
+    <string name="label_prompt_today">Oggi</string>
+    <string name="label_prompt_yesterday">Ieri</string>
+    <string name="label_prompt_days_ago">%1$d g fa</string>
 </resources>

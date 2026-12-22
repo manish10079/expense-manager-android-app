@@ -4324,4 +4324,12 @@
     <string name="label_notification_history_limit">अधिकतम %1$d सूचनाएँ दिखाई जा रही हैं</string>
     <string name="label_notification_filter_income_txn">आय लेनदेन</string>
     <string name="label_notification_filter_expense_txn">खर्च लेनदेन</string>
+    <string name="desc_prompt_history">हालिया प्रॉम्प्ट</string>
+    <string name="title_recent_prompts_7d">हालिया (7 दिन)</string>
+    <string name="action_clear_all_prompts">सभी साफ करें</string>
+    <string name="msg_no_recent_prompts">पिछले 7 दिनों में कोई हालिया प्रॉम्प्ट नहीं है।</string>
+    <string name="desc_delete_prompt">इतिहास से हटाएँ</string>
+    <string name="label_prompt_today">आज</string>
+    <string name="label_prompt_yesterday">कल</string>
+    <string name="label_prompt_days_ago">%1$d दिन पहले</string>
 </resources>

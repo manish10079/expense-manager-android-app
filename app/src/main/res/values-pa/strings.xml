@@ -2400,4 +2400,12 @@
     <string name="label_notification_history_limit">ਵੱਧ ਤੋਂ ਵੱਧ %1$d ਸੂਚਨਾਵਾਂ ਦਿਖਾਈਆਂ ਜਾ ਰਹੀਆਂ ਹਨ</string>
     <string name="label_notification_filter_income_txn">ਆਮਦਨ ਲੈਣ-ਦੇਣ</string>
     <string name="label_notification_filter_expense_txn">ਖਰਚ ਲੈਣ-ਦੇਣ</string>
+    <string name="desc_prompt_history">ਹਾਲੀਆ ਪ੍ਰੋਂਪਟ</string>
+    <string name="title_recent_prompts_7d">ਹਾਲੀਆ (7 ਦਿਨ)</string>
+    <string name="action_clear_all_prompts">ਸਭ ਸਾਫ਼ ਕਰੋ</string>
+    <string name="msg_no_recent_prompts">ਪਿਛਲੇ 7 ਦਿਨਾਂ ਵਿੱਚ ਕੋਈ ਹਾਲੀਆ ਪ੍ਰੋਂਪਟ ਨਹੀਂ ਹੈ।</string>
+    <string name="desc_delete_prompt">ਇਤਿਹਾਸ ਵਿੱਚੋਂ ਹਟਾਓ</string>
+    <string name="label_prompt_today">ਅੱਜ</string>
+    <string name="label_prompt_yesterday">ਕੱਲ੍ਹ</string>
+    <string name="label_prompt_days_ago">%1$d ਦਿਨ ਪਹਿਲਾਂ</string>
 </resources>

@@ -4751,4 +4751,12 @@ privat von Haus aus</string>
     <string name="label_notification_history_limit">Es werden bis zu %1$d Benachrichtigungen angezeigt</string>
     <string name="label_notification_filter_income_txn">Einnahme</string>
     <string name="label_notification_filter_expense_txn">Ausgabe</string>
+    <string name="desc_prompt_history">Letzte Eingaben</string>
+    <string name="title_recent_prompts_7d">Zuletzt (7 Tage)</string>
+    <string name="action_clear_all_prompts">Alle löschen</string>
+    <string name="msg_no_recent_prompts">Keine Eingaben in den letzten 7 Tagen.</string>
+    <string name="desc_delete_prompt">Aus Verlauf entfernen</string>
+    <string name="label_prompt_today">Heute</string>
+    <string name="label_prompt_yesterday">Gestern</string>
+    <string name="label_prompt_days_ago">vor %1$d Tg.</string>
 </resources>

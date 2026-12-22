@@ -2400,4 +2400,12 @@
     <string name="label_notification_history_limit">વધુમાં વધુ %1$d સૂચનાઓ બતાવી રહ્યું છે</string>
     <string name="label_notification_filter_income_txn">આવક વ્યવહાર</string>
     <string name="label_notification_filter_expense_txn">ખર્ચ વ્યવહાર</string>
+    <string name="desc_prompt_history">તાજેતરના પ્રોમ્પ્ટ્સ</string>
+    <string name="title_recent_prompts_7d">તાજેતરના (7 દિવસ)</string>
+    <string name="action_clear_all_prompts">બધું સાફ કરો</string>
+    <string name="msg_no_recent_prompts">છેલ્લા 7 દિવસમાં કોઈ તાજેતરના પ્રોમ્પ્ટ્સ નથી.</string>
+    <string name="desc_delete_prompt">ઇતિહાસમાંથી દૂર કરો</string>
+    <string name="label_prompt_today">આજે</string>
+    <string name="label_prompt_yesterday">ગઈકાલે</string>
+    <string name="label_prompt_days_ago">%1$d દિવસ પહેલાં</string>
 </resources>
