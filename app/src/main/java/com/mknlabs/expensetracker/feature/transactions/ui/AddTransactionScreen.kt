@@ -1449,7 +1449,6 @@ internal fun AddTransactionScreenContent(
                 transcript = voiceUiState.transcript,
                 errorMessage = voiceUiState.errorMessageResId?.let { stringResource(it) },
                 audioAmplitude = voiceUiState.audioAmplitude,
-                downloadProgress = voiceUiState.downloadProgress,
                 currencyId = currencyId,
                 onDismissRequest = onVoiceSheetDismiss,
                 onRetry = onVoiceSheetRetry,

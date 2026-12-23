@@ -27,13 +27,8 @@ import com.mknlabs.expensetracker.domain.repository.VoiceParserType
 import com.mknlabs.expensetracker.models.UserTier
 import com.mknlabs.expensetracker.utils.toMajorUnits
 import com.mknlabs.expensetracker.utils.toMinorUnits
-import com.mknlabs.expensetracker.voice.audio.WavAudioRecorder
-import com.mknlabs.expensetracker.voice.transcription.OfflineVoiceModelManager
-import com.mknlabs.expensetracker.voice.transcription.VoiceModelStatus
-import com.mknlabs.expensetracker.voice.transcription.WhisperTranscriptionEngine
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -46,7 +41,6 @@ data class VoiceInputUiState(
     val sheetState: VoiceSheetState = VoiceSheetState.LISTENING,
     val transcript: String = "",
     val audioAmplitude: Float = 0f,
-    val downloadProgress: Float = 0f,
     val parsedTransaction: ParsedVoiceTransaction? = null,
     val reviewItems: List<AiParsedReviewItem> = emptyList(),
     val errorMessageResId: Int? = null,
@@ -65,22 +59,12 @@ class VoiceAddViewModel @Inject constructor(
     private val categoryDao: CategoryDao,
     private val paymentMethodDao: PaymentMethodDao,
     private val monetizationRepository: MonetizationRepository,
-    private val wavAudioRecorder: WavAudioRecorder,
-    private val whisperEngine: WhisperTranscriptionEngine,
-    private val modelManager: OfflineVoiceModelManager,
     private val voiceRecognitionManager: VoiceRecognitionManager,
 ) : AndroidViewModel(application) {
 
     companion object {
         private const val TAG = "VoiceAddViewModel"
     }
-
-    private enum class VoiceEngineMode {
-        OFFLINE_WHISPER,
-        STREAMING_SPEECH_RECOGNIZER,
-    }
-
-    private var activeEngineMode = VoiceEngineMode.OFFLINE_WHISPER
 
     private val aiUsageTracker by lazy {
         AiUsageTracker(getApplication<Application>().aiUsageDataStore)
@@ -89,56 +73,17 @@ class VoiceAddViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(VoiceInputUiState())
     val uiState: StateFlow<VoiceInputUiState> = _uiState.asStateFlow()
 
-    private var modelObservationJob: Job? = null
     private var amplitudeObservationJob: Job? = null
-    private var silenceJob: Job? = null
+    private var errorObservationJob: Job? = null
 
     /**
-     * Start the full voice input flow.
-     * Evaluates device RAM (>=4GB) and free storage (>=500MB):
-     * - Qualified devices use 100% offline multilingual Whisper Tiny.
-     * - Low RAM or low storage devices gracefully stream via system SpeechRecognizer.
+     * Start streaming voice recognition via Android's built-in SpeechRecognizer.
      */
     fun startVoiceInput() {
-        if (modelManager.canUseOfflineWhisper()) {
-            activeEngineMode = VoiceEngineMode.OFFLINE_WHISPER
-            val modelStatus = modelManager.checkModelStatus()
-            when (modelStatus) {
-                is VoiceModelStatus.Ready -> {
-                    beginAudioRecording()
-                }
-                is VoiceModelStatus.Downloading -> {
-                    _uiState.value = _uiState.value.copy(
-                        sheetState = VoiceSheetState.DOWNLOADING_MODEL,
-                        downloadProgress = modelStatus.progress,
-                    )
-                    observeModelDownload()
-                }
-                is VoiceModelStatus.NotInstalled,
-                is VoiceModelStatus.Error -> {
-                    _uiState.value = _uiState.value.copy(
-                        sheetState = VoiceSheetState.DOWNLOADING_MODEL,
-                        downloadProgress = 0f,
-                    )
-                    modelManager.ensureModelReady()
-                    observeModelDownload()
-                }
-            }
-        } else {
-            // Low RAM (<4GB) or Low Storage (<500MB without model):
-            // Gracefully stream via system SpeechRecognizer with 0MB storage and 0MB native RAM
-            activeEngineMode = VoiceEngineMode.STREAMING_SPEECH_RECOGNIZER
-            startStreamingVoiceInput()
-        }
-    }
-
-    private fun startStreamingVoiceInput() {
-        silenceJob?.cancel()
-        silenceJob = null
         amplitudeObservationJob?.cancel()
         amplitudeObservationJob = null
-        modelObservationJob?.cancel()
-        modelObservationJob = null
+        errorObservationJob?.cancel()
+        errorObservationJob = null
 
         _uiState.value = _uiState.value.copy(
             sheetState = VoiceSheetState.LISTENING,
@@ -163,7 +108,7 @@ class VoiceAddViewModel @Inject constructor(
         }
 
         // Error observation
-        viewModelScope.launch {
+        errorObservationJob = viewModelScope.launch {
             voiceRecognitionManager.errorResId.collect { errResId ->
                 if (errResId != null) {
                     val currentTranscript = _uiState.value.transcript.trim().ifBlank {
@@ -185,200 +130,26 @@ class VoiceAddViewModel @Inject constructor(
         voiceRecognitionManager.startListening(getApplication())
     }
 
-    private fun observeModelDownload() {
-        modelObservationJob?.cancel()
-        modelObservationJob = viewModelScope.launch {
-            modelManager.modelStatus.collect { status ->
-                when (status) {
-                    is VoiceModelStatus.Downloading -> {
-                        _uiState.value = _uiState.value.copy(
-                            sheetState = VoiceSheetState.DOWNLOADING_MODEL,
-                            downloadProgress = status.progress,
-                        )
-                    }
-                    is VoiceModelStatus.Ready -> {
-                        modelObservationJob?.cancel()
-                        modelObservationJob = null
-                        beginAudioRecording()
-                    }
-                    is VoiceModelStatus.Error -> {
-                        Log.w(TAG, "Offline Whisper model download error: ${status.message}. Fallback to streaming SpeechRecognizer.")
-                        modelObservationJob?.cancel()
-                        modelObservationJob = null
-                        activeEngineMode = VoiceEngineMode.STREAMING_SPEECH_RECOGNIZER
-                        startStreamingVoiceInput()
-                    }
-                    is VoiceModelStatus.NotInstalled -> {}
-                }
-            }
-        }
-    }
-
-    private fun beginAudioRecording() {
-        _uiState.value = _uiState.value.copy(
-            sheetState = VoiceSheetState.LISTENING,
-            transcript = "",
-            errorMessageResId = null,
-        )
-
-        val result = wavAudioRecorder.startRecording()
-        if (result.isFailure) {
-            Log.e(TAG, "Failed to start AudioRecord", result.exceptionOrNull())
-            _uiState.value = _uiState.value.copy(
-                sheetState = VoiceSheetState.ERROR,
-                errorMessageResId = R.string.msg_voice_error_audio,
-            )
-            return
-        }
-
-        amplitudeObservationJob?.cancel()
-        amplitudeObservationJob = viewModelScope.launch {
-            wavAudioRecorder.amplitude.collect { amp ->
-                _uiState.value = _uiState.value.copy(audioAmplitude = amp)
-            }
-        }
-
-        // Automatic silence detection (VAD auto-stop)
-        silenceJob?.cancel()
-        silenceJob = viewModelScope.launch {
-            var hasSpoken = false
-            var lastSpeechTime = System.currentTimeMillis()
-            val startTime = System.currentTimeMillis()
-            // Amplitude is normalized RMS from AudioRecord (rms / 32767) captured with
-            // AudioSource.VOICE_RECOGNITION, which is a quiet source: normal speech
-            // lands around 0.01-0.05. The old fixed 0.05 gate therefore treated real
-            // speech as silence and failed with "say something" after the no-speech
-            // timeout. Track the room's noise floor and require clearly-above-noise.
-            var noiseFloor = 0.002f
-            val minSpeechThreshold = 0.004f
-            val maxSpeechThreshold = 0.02f
-            val silenceDurationMs = 1500L // 1.5s of silence after speech triggers auto-stop
-            val minSpeechDurationMs = 600L // at least 600ms of recording before auto-stop
-            val initialSilenceTimeoutMs = 6000L // 6s with no speech at all triggers timeout
-            val maxRecordingDurationMs = 20000L // 20s safety limit
-
-            while (isActive && _uiState.value.sheetState == VoiceSheetState.LISTENING) {
-                kotlinx.coroutines.delay(100L)
-                val now = System.currentTimeMillis()
-                val currentAmp = _uiState.value.audioAmplitude
-                val speechThreshold = (noiseFloor * 3f).coerceIn(minSpeechThreshold, maxSpeechThreshold)
-
-                if (currentAmp > speechThreshold) {
-                    hasSpoken = true
-                    lastSpeechTime = now
-                } else if (!hasSpoken) {
-                    // Learn the room's baseline while nobody is speaking yet.
-                    noiseFloor = noiseFloor * 0.9f + currentAmp * 0.1f
-                }
-
-                if (hasSpoken) {
-                    val speechDuration = now - startTime
-                    val silenceDuration = now - lastSpeechTime
-                    if (speechDuration >= minSpeechDurationMs && silenceDuration >= silenceDurationMs) {
-                        Log.d(TAG, "Silence detected ($silenceDuration ms). Auto-stopping recording.")
-                        silenceJob?.cancel()
-                        silenceJob = null
-                        stopAndProcess()
-                        break
-                    }
-                } else {
-                    if (now - startTime >= initialSilenceTimeoutMs) {
-                        Log.d(TAG, "Initial silence timeout reached.")
-                        silenceJob?.cancel()
-                        silenceJob = null
-                        wavAudioRecorder.cancelRecording()
-                        _uiState.value = _uiState.value.copy(
-                            sheetState = VoiceSheetState.ERROR,
-                            errorMessageResId = R.string.msg_voice_error_empty_input,
-                        )
-                        break
-                    }
-                }
-
-                if (now - startTime >= maxRecordingDurationMs) {
-                    Log.d(TAG, "Max recording duration reached (20s). Auto-stopping.")
-                    silenceJob?.cancel()
-                    silenceJob = null
-                    stopAndProcess()
-                    break
-                }
-            }
-        }
-    }
-
     /**
-     * Stop capturing audio, transcribe with Whisper Tiny on-device, and parse transaction.
+     * Stop listening and parse the captured transcript.
      */
     fun stopAndProcess() {
-        silenceJob?.cancel()
-        silenceJob = null
         amplitudeObservationJob?.cancel()
         amplitudeObservationJob = null
 
-        if (activeEngineMode == VoiceEngineMode.STREAMING_SPEECH_RECOGNIZER) {
-            val capturedTranscript = _uiState.value.transcript.trim().ifBlank {
-                voiceRecognitionManager.recognizedText.value.trim()
-            }
-            voiceRecognitionManager.stopListening()
-
-            if (capturedTranscript.isNotBlank()) {
-                Log.d(TAG, "stopAndProcess: Processing captured transcript '$capturedTranscript'")
-                onSpeechResult(capturedTranscript)
-            } else {
-                _uiState.value = _uiState.value.copy(
-                    sheetState = VoiceSheetState.PROCESSING,
-                    audioAmplitude = 0f,
-                )
-            }
-            return
+        val capturedTranscript = _uiState.value.transcript.trim().ifBlank {
+            voiceRecognitionManager.recognizedText.value.trim()
         }
+        voiceRecognitionManager.stopListening()
 
-        _uiState.value = _uiState.value.copy(
-            sheetState = VoiceSheetState.PROCESSING,
-            audioAmplitude = 0f,
-        )
-
-        viewModelScope.launch {
-            val wavFile = wavAudioRecorder.stopRecording()
-            if (wavFile == null || !wavFile.exists() || wavFile.length() <= 44L) {
-                _uiState.value = _uiState.value.copy(
-                    sheetState = VoiceSheetState.ERROR,
-                    errorMessageResId = R.string.msg_voice_error_empty_input,
-                )
-                return@launch
-            }
-
-            try {
-                val transcriptionResult = whisperEngine.transcribe(wavFile)
-                wavFile.delete()
-
-                if (transcriptionResult.isFailure) {
-                    Log.e(TAG, "Whisper transcription failed", transcriptionResult.exceptionOrNull())
-                    _uiState.value = _uiState.value.copy(
-                        sheetState = VoiceSheetState.ERROR,
-                        errorMessageResId = R.string.msg_voice_error_recognizer,
-                    )
-                    return@launch
-                }
-
-                val transcribedText = transcriptionResult.getOrThrow()
-                if (transcribedText.isBlank()) {
-                    _uiState.value = _uiState.value.copy(
-                        sheetState = VoiceSheetState.ERROR,
-                        errorMessageResId = R.string.msg_voice_error_empty_input,
-                    )
-                    return@launch
-                }
-
-                onSpeechResult(transcribedText)
-            } catch (e: Exception) {
-                Log.e(TAG, "Error in stopAndProcess", e)
-                wavFile.delete()
-                _uiState.value = _uiState.value.copy(
-                    sheetState = VoiceSheetState.ERROR,
-                    errorMessageResId = R.string.msg_voice_error_recognizer,
-                )
-            }
+        if (capturedTranscript.isNotBlank()) {
+            Log.d(TAG, "stopAndProcess: Processing captured transcript '$capturedTranscript'")
+            onSpeechResult(capturedTranscript)
+        } else {
+            _uiState.value = _uiState.value.copy(
+                sheetState = VoiceSheetState.PROCESSING,
+                audioAmplitude = 0f,
+            )
         }
     }
 
@@ -532,7 +303,6 @@ class VoiceAddViewModel @Inject constructor(
     }
 
     fun onRecognizerError(errorResId: Int) {
-        wavAudioRecorder.cancelRecording()
         _uiState.value = _uiState.value.copy(
             sheetState = VoiceSheetState.ERROR,
             errorMessageResId = errorResId,
@@ -544,14 +314,10 @@ class VoiceAddViewModel @Inject constructor(
     }
 
     fun cancelVoiceInput() {
-        silenceJob?.cancel()
-        silenceJob = null
         amplitudeObservationJob?.cancel()
         amplitudeObservationJob = null
-        modelObservationJob?.cancel()
-        modelObservationJob = null
-        wavAudioRecorder.cancelRecording()
-        whisperEngine.release()
+        errorObservationJob?.cancel()
+        errorObservationJob = null
         voiceRecognitionManager.cancel()
         _uiState.value = VoiceInputUiState()
     }

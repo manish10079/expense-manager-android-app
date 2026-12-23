@@ -18,8 +18,8 @@ android {
         applicationId = "com.mknlabs.expensetracker"
         minSdk = 24
         targetSdk = 36
-        versionCode = 300
-        versionName = "2.283.0"
+        versionCode = 301
+        versionName = "2.283.1"
         resValue("string", "label_app_version", "v$versionName")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -29,8 +29,6 @@ android {
             enableSplit = false
         }
     }
-
-    assetPacks += listOf(":whisper_model")
 
 
 
@@ -214,8 +212,6 @@ dependencies {
     implementation(libs.revenuecat.purchases)
     // Google Play In-App Updates (2.1.0 - current latest)
     implementation(libs.play.app.update.ktx)
-    implementation(libs.play.asset.delivery.ktx)
-    implementation(libs.sherpa.onnx)
     implementation(libs.install.referrer)
 
     // Glassmorphic Backdrop Blur (Haze)

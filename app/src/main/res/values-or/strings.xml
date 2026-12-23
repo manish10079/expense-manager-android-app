@@ -4656,7 +4656,6 @@
     
     <string name="label_pick_from_languages">%d ଟି ଭାଷାରୁ ବାଛନ୍ତୁ</string>
     <string name="title_ai_daily_limit">ଦୈନିକ AI ପାର୍ସ ସୀମା</string>
-    <string name="msg_voice_downloading_model">ଅଫଲାଇନ୍ ଭଏସ୍ ମଡେଲ୍ ଡାଉନଲୋଡ୍ ହେଉଛି (%1$d%%)…</string>
     <string name="msg_voice_transcribing">ଅଫଲାଇନରେ ଟ୍ରାନ୍ସକ୍ରାଇବ୍ କରାଯାଉଛି…</string>
     <string name="label_stop_recording">ରେକର୍ଡିଂ ବନ୍ଦ କରନ୍ତୁ</string>
     <string name="label_ai_extra_items_detected">ଆହୁରି %1$dଟି ଟ୍ରାଞ୍ଜାକସନ୍ ମିଳିଛି</string>

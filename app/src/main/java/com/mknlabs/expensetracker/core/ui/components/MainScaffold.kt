@@ -805,10 +805,6 @@ fun MainScaffold(
                     onBottomBarVisibilityChange(false)
                     onRouteChange(AppRoute.AddTransaction)
                 },
-                onVoice = {
-                    addFabMenuExpanded = false
-                    onQuickVoiceClick()
-                },
                 onScan = {
                     addFabMenuExpanded = false
                     showReceiptAttachSheet = true

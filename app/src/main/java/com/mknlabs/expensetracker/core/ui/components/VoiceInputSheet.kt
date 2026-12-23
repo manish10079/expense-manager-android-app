@@ -78,11 +78,9 @@ import com.mknlabs.expensetracker.utils.getCurrency
  * Voice input bottom sheet states.
  */
 enum class VoiceSheetState {
-    /** Downloading offline Whisper voice model. */
-    DOWNLOADING_MODEL,
     /** Microphone active, listening and recording speech. */
     LISTENING,
-    /** Speech received, transcribing & parsing. */
+    /** Speech received, parsing transaction. */
     PROCESSING,
     /** Parse complete, showing preview for user confirmation. */
     RESULT,
@@ -93,7 +91,7 @@ enum class VoiceSheetState {
 /**
  * Bottom sheet for voice transaction input.
  *
- * Flow: Downloading (if needed) → Listening / Recording → Processing → Result (or Error)
+ * Flow: Listening → Processing → Result (or Error)
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -105,7 +103,6 @@ fun VoiceInputSheet(
     onRetry: () -> Unit,
     onDone: () -> Unit = onDismissRequest,
     audioAmplitude: Float = 0f,
-    downloadProgress: Float = 0f,
     currencyId: Int = DEFAULT_CURRENCY_ID,
     modifier: Modifier = Modifier
 ) {
@@ -132,10 +129,6 @@ fun VoiceInputSheet(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             when (sheetState) {
-                VoiceSheetState.DOWNLOADING_MODEL -> VoiceDownloadingModelContent(
-                    progress = downloadProgress,
-                    onCancel = onDismissRequest,
-                )
                 VoiceSheetState.LISTENING, VoiceSheetState.PROCESSING, VoiceSheetState.RESULT -> VoiceListeningContent(
                     transcript = transcript,
                     isProcessing = sheetState != VoiceSheetState.LISTENING,
@@ -149,55 +142,6 @@ fun VoiceInputSheet(
                     onRetry = onRetry
                 )
             }
-        }
-    }
-}
-
-@Composable
-private fun VoiceDownloadingModelContent(
-    progress: Float,
-    onCancel: () -> Unit,
-) {
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        Text(
-            text = stringResource(R.string.msg_voice_downloading_model, (progress * 100).toInt()),
-            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-            color = MaterialTheme.colorScheme.onSurface,
-            textAlign = TextAlign.Center,
-        )
-
-        Box(
-            modifier = Modifier
-                .padding(vertical = 16.dp)
-                .size(96.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            CircularProgressIndicator(
-                progress = { progress.coerceIn(0.05f, 1f) },
-                modifier = Modifier.size(80.dp),
-                strokeWidth = 6.dp,
-                color = MaterialTheme.colorScheme.primary,
-                trackColor = MaterialTheme.colorScheme.surfaceVariant,
-            )
-            Text(
-                text = "${(progress * 100).toInt()}%",
-                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-        }
-
-        OutlinedButton(
-            onClick = onCancel,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(44.dp),
-            shape = RoundedCornerShape(12.dp),
-        ) {
-            Text(stringResource(R.string.label_cancel), fontSize = 13.sp, fontWeight = FontWeight.Medium)
         }
     }
 }

@@ -28,4 +28,3 @@ rootProject.name = "Expense Tracker"
 include(":app")
 include(":benchmark")
 include(":baselineprofile")
-include(":whisper_model")

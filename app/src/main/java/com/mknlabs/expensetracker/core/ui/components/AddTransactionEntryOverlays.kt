@@ -129,7 +129,6 @@ fun AddUnifiedSmartSheet(
     visible: Boolean,
     onDismiss: () -> Unit,
     onClassicForm: () -> Unit,
-    onVoice: () -> Unit,
     onScan: () -> Unit,
     onChatParsed: (String, List<AiParsedReviewItem>, Int, Boolean) -> Unit,
     extractViewModel: com.mknlabs.expensetracker.ai.AiTextExtractViewModel,
@@ -345,17 +344,6 @@ fun AddUnifiedSmartSheet(
                             )
                         }
                     }
-                    TextButton(
-                        onClick = onClassicForm,
-                        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 0.dp),
-                    ) {
-                        Text(
-                            stringResource(R.string.label_use_classic_form),
-                            color = scheme.accentInk,
-                            fontWeight = FontWeight.Medium,
-                            fontSize = 15.sp,
-                        )
-                    }
                 }
                 Row(
                     modifier = Modifier
@@ -570,21 +558,27 @@ fun AddUnifiedSmartSheet(
                 ) {
                     SmartActionTile(
                         modifier = Modifier.weight(1f),
-                        icon = PhosphorIcons.Regular.Microphone,
-                        iconBg = Color(0xFF4F46E5),
-                        tileBg = if (dark) cardColor else Color(0xFFEEF2FF),
-                        title = stringResource(R.string.label_voice_mic),
-                        subtitle = stringResource(R.string.desc_voice_mic),
-                        onClick = onVoice,
-                    )
-                    SmartActionTile(
-                        modifier = Modifier.weight(1f),
                         icon = PhosphorIcons.Regular.Camera,
                         iconBg = Color(0xFF7C3AED),
                         tileBg = if (dark) cardColor else Color(0xFFF5F3FF),
                         title = stringResource(R.string.label_scan_receipt),
                         subtitle = stringResource(R.string.desc_scan_receipt),
-                        onClick = onScan,
+                        onClick = {
+                            dictation.stop()
+                            onScan()
+                        },
+                    )
+                    SmartActionTile(
+                        modifier = Modifier.weight(1f),
+                        icon = PhosphorIcons.Regular.PencilSimple,
+                        iconBg = Color(0xFF4F46E5),
+                        tileBg = if (dark) cardColor else Color(0xFFEEF2FF),
+                        title = stringResource(R.string.label_manual_entry),
+                        subtitle = stringResource(R.string.desc_manual_entry),
+                        onClick = {
+                            dictation.stop()
+                            onClassicForm()
+                        },
                     )
                 }
             }

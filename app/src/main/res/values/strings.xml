@@ -4855,7 +4855,6 @@
         <item quantity="one">%d photo selected</item>
         <item quantity="other">%d photos selected</item>
     </plurals>
-    <string name="msg_voice_downloading_model">Downloading offline voice model (%1$d%%)…</string>
     <string name="msg_voice_transcribing">Transcribing offline…</string>
     <string name="label_stop_recording">Stop Recording</string>
     <string name="label_ai_extra_items_detected">%1$d more items detected</string>

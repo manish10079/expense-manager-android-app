@@ -463,7 +463,6 @@ internal fun MainScreenOverlays(
                 transcript = voiceUiState.transcript,
                 errorMessage = voiceUiState.errorMessageResId?.let { context.getString(it) },
                 audioAmplitude = voiceUiState.audioAmplitude,
-                downloadProgress = voiceUiState.downloadProgress,
                 currencyId = selectedCurrencyId,
                 onDismissRequest = {
                     voiceViewModel.dismiss()
