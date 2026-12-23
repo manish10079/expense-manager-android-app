@@ -276,6 +276,7 @@ internal fun AddTransactionOverlays(
     pendingOverspendFundIdState: androidx.compose.runtime.MutableState<String?>,
     isEmiFirstDuePickerVisibleState: androidx.compose.runtime.MutableState<Boolean>,
     isRecurringModalVisibleState: androidx.compose.runtime.MutableState<Boolean>,
+    reopenRecurringModalOnFirstDueDone: Boolean = true,
     emiFirstDueAtPickedState: androidx.compose.runtime.MutableState<Long?>,
     isFavoritesSheetVisibleState: androidx.compose.runtime.MutableState<Boolean>,
 ) {
@@ -399,12 +400,12 @@ internal fun AddTransactionOverlays(
                 initialStartMillis = effectiveFirstDueAt,
                 onDismissRequest = {
                     isEmiFirstDuePickerVisible = false
-                    isRecurringModalVisible = true
+                    if (reopenRecurringModalOnFirstDueDone) isRecurringModalVisible = true
                 },
                 onConfirm = { start, _ ->
                     emiFirstDueAtPicked = start
                     isEmiFirstDuePickerVisible = false
-                    isRecurringModalVisible = true
+                    if (reopenRecurringModalOnFirstDueDone) isRecurringModalVisible = true
                 }
             )
         }

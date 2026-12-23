@@ -2401,6 +2401,13 @@
     <string name="label_prompt_today">ಇಂದು</string>
     <string name="label_prompt_yesterday">ನಿನ್ನೆ</string>
     <string name="label_prompt_days_ago">%1$d ದಿನ ಹಿಂದೆ</string>
+    <string name="title_add_recurring_rule">ಪುನರಾವರ್ತಿತ ನಿಯಮ ಸೇರಿಸಿ</string>
+    <string name="desc_add_recurring_rule">ಪುನರಾವರ್ತಿತ ವೆಚ್ಚ ಅಥವಾ ಆದಾಯ ನಿಯಮ ರಚಿಸಿ</string>
+    <string name="action_save_recurring_rule">ನಿಯಮ ಉಳಿಸಿ</string>
+    <string name="msg_recurring_first_expense_note">ಇದು ಈಗಲೇ ನಿಮ್ಮ ಮೊದಲ ವೆಚ್ಚವಾಗಿ (%1$d ರಲ್ಲಿ 1) ಸಹ ಉಳಿಸಲ್ಪಡುತ್ತದೆ.</string>
+    <string name="msg_recurring_first_income_note">ಇದು ಈಗಲೇ ನಿಮ್ಮ ಮೊದಲ ಆದಾಯವಾಗಿ (%1$d ರಲ್ಲಿ 1) ಸಹ ಉಳಿಸಲ್ಪಡುತ್ತದೆ.</string>
+    <string name="msg_recurring_first_installment_note">ಈ ವೆಚ್ಚವು ಈಗಲೇ ಯೋಜನೆಯ #1 ಕಂತಾಗಿ ಸಹ ಉಳಿಸಲ್ಪಡುತ್ತದೆ.</string>
+    <string name="msg_recurring_first_income_installment_note">ಈ ಆದಾಯವು ಈಗಲೇ ಯೋಜನೆಯ #1 ಕಂತಾಗಿ ಸಹ ಉಳಿಸಲ್ಪಡುತ್ತದೆ.</string>
 </resources>
 
 

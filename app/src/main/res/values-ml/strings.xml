@@ -2390,4 +2390,11 @@
     <string name="label_prompt_today">ഇന്ന്</string>
     <string name="label_prompt_yesterday">ഇന്നലെ</string>
     <string name="label_prompt_days_ago">%1$d ദിവസം മുൻപ്</string>
+    <string name="title_add_recurring_rule">ആവർത്തന നിയമം ചേർക്കുക</string>
+    <string name="desc_add_recurring_rule">ആവർത്തിക്കുന്ന ചെലവോ വരുമാനമോ ആയ നിയമം സൃഷ്ടിക്കുക</string>
+    <string name="action_save_recurring_rule">നിയമം സംരക്ഷിക്കുക</string>
+    <string name="msg_recurring_first_expense_note">ഇത് ഇപ്പോൾ തന്നെ നിങ്ങളുടെ ആദ്യ ചെലവായും (%1$d-ൽ 1) സംരക്ഷിക്കപ്പെടും.</string>
+    <string name="msg_recurring_first_income_note">ഇത് ഇപ്പോൾ തന്നെ നിങ്ങളുടെ ആദ്യ വരുമാനമായും (%1$d-ൽ 1) സംരക്ഷിക്കപ്പെടും.</string>
+    <string name="msg_recurring_first_installment_note">ഈ ചെലവ് ഇപ്പോൾ തന്നെ പ്ലാനിന്റെ ഗഡു #1 ആയും സംരക്ഷിക്കപ്പെടും.</string>
+    <string name="msg_recurring_first_income_installment_note">ഈ വരുമാനം ഇപ്പോൾ തന്നെ പ്ലാനിന്റെ ഗഡു #1 ആയും സംരക്ഷിക്കപ്പെടും.</string>
 </resources>

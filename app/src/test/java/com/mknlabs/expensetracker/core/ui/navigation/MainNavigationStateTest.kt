@@ -1,6 +1,8 @@
 package com.mknlabs.expensetracker.core.ui.navigation
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class MainNavigationStateTest {
@@ -20,5 +22,17 @@ class MainNavigationStateTest {
             AppRoute.Transactions,
             addTransactionExitRoute(state.addTransactionOriginRoute, state.previousRoute)
         )
+    }
+
+    @Test
+    fun startAsRecurring_setsAndClearsWithDraftContext() {
+        val state = MainNavigationState()
+        assertFalse(state.addTransactionDraftStartAsRecurring)
+
+        state.updateAddTransactionDraftStartAsRecurring(true)
+        assertTrue(state.addTransactionDraftStartAsRecurring)
+
+        state.clearTransactionDraftContext()
+        assertFalse(state.addTransactionDraftStartAsRecurring)
     }
 }

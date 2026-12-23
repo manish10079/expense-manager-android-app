@@ -2352,4 +2352,11 @@
     <string name="label_prompt_today">আজি</string>
     <string name="label_prompt_yesterday">কালি</string>
     <string name="label_prompt_days_ago">%1$d দিন আগতে</string>
+    <string name="title_add_recurring_rule">পুনৰাবৃত্তিমূলক নিয়ম যোগ কৰক</string>
+    <string name="desc_add_recurring_rule">পুনৰাবৃত্তি হোৱা খৰচ বা আয়ৰ নিয়ম বনাওক</string>
+    <string name="action_save_recurring_rule">নিয়ম সংৰক্ষণ কৰক</string>
+    <string name="msg_recurring_first_expense_note">এইটো এতিয়াই আপোনাৰ প্ৰথম খৰচ (%1$d ৰ ভিতৰত 1) হিচাপেও সংৰক্ষিত হ\'ব।</string>
+    <string name="msg_recurring_first_income_note">এইটো এতিয়াই আপোনাৰ প্ৰথম আয় (%1$d ৰ ভিতৰত 1) হিচাপেও সংৰক্ষিত হ\'ব।</string>
+    <string name="msg_recurring_first_installment_note">এই খৰচটো এতিয়াই প্লেনৰ ১ নং কিস্তি হিচাপেও সংৰক্ষিত হ\'ব।</string>
+    <string name="msg_recurring_first_income_installment_note">এই আয়টো এতিয়াই প্লেনৰ ১ নং কিস্তি হিচাপেও সংৰক্ষিত হ\'ব।</string>
 </resources>

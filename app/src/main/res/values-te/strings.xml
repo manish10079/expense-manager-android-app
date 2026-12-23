@@ -2362,4 +2362,11 @@
     <string name="label_prompt_today">ఈరోజు</string>
     <string name="label_prompt_yesterday">నిన్న</string>
     <string name="label_prompt_days_ago">%1$d రోజుల క్రితం</string>
+    <string name="title_add_recurring_rule">పునరావృత నియమాన్ని జోడించండి</string>
+    <string name="desc_add_recurring_rule">పునరావృత ఖర్చు లేదా ఆదాయ నియమాన్ని సృష్టించండి</string>
+    <string name="action_save_recurring_rule">నియమాన్ని సేవ్ చేయండి</string>
+    <string name="msg_recurring_first_expense_note">ఇది ఇప్పుడే మీ మొదటి ఖర్చుగా (%1$dలో 1) కూడా సేవ్ అవుతుంది.</string>
+    <string name="msg_recurring_first_income_note">ఇది ఇప్పుడే మీ మొదటి ఆదాయంగా (%1$dలో 1) కూడా సేవ్ అవుతుంది.</string>
+    <string name="msg_recurring_first_installment_note">ఈ ఖర్చు ఇప్పుడే ప్లాన్ యొక్క వాయిదా #1గా కూడా సేవ్ అవుతుంది.</string>
+    <string name="msg_recurring_first_income_installment_note">ఈ ఆదాయం ఇప్పుడే ప్లాన్ యొక్క వాయిదా #1గా కూడా సేవ్ అవుతుంది.</string>
 </resources>

@@ -4332,4 +4332,11 @@
     <string name="label_prompt_today">आज</string>
     <string name="label_prompt_yesterday">कल</string>
     <string name="label_prompt_days_ago">%1$d दिन पहले</string>
+    <string name="title_add_recurring_rule">आवर्ती नियम जोड़ें</string>
+    <string name="desc_add_recurring_rule">बार-बार होने वाला खर्च या आय नियम बनाएँ</string>
+    <string name="action_save_recurring_rule">नियम सहेजें</string>
+    <string name="msg_recurring_first_expense_note">यह अभी आपके पहले खर्च (%1$d में से 1) के रूप में भी सहेजा जाएगा।</string>
+    <string name="msg_recurring_first_income_note">यह अभी आपकी पहली आय (%1$d में से 1) के रूप में भी सहेजी जाएगी।</string>
+    <string name="msg_recurring_first_installment_note">यह खर्च अभी प्लान की पहली किस्त (#1) के रूप में भी सहेजा जाएगा।</string>
+    <string name="msg_recurring_first_income_installment_note">यह आय अभी प्लान की पहली किस्त (#1) के रूप में भी सहेजी जाएगी।</string>
 </resources>

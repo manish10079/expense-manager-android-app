@@ -83,6 +83,8 @@ fun AppNavigationHost(
     addTransactionDraftCreatedAt: Long? = null,
     addTransactionDraftAutoStartVoice: Boolean = false,
     onVoiceAutoStarted: () -> Unit = {},
+    addTransactionDraftStartAsRecurring: Boolean = false,
+    onAddTransactionDraftStartAsRecurringChange: (Boolean) -> Unit = {},
     /**
      * A detected-SMS notification asked for one inbox row: [smsInboxFocusId] is the row,
      * [smsInboxOpenEditor] says its Edit action was used, and [onSmsInboxFocusConsumed]
@@ -310,6 +312,12 @@ fun AppNavigationHost(
                         onArchiveClick = {
                             onBottomBarVisibilityChange(false)
                             onRouteChange(AppRoute.RecurringArchive)
+                        },
+                        onAddRecurringClick = {
+                            onSelectedTransactionChange(null)
+                            onAddTransactionDraftStartAsRecurringChange(true)
+                            onBottomBarVisibilityChange(false)
+                            onRouteChange(AppRoute.AddTransaction)
                         },
                         isAdsEnabled = isAdsEnabled,
                         isProUser = isProUser,
@@ -795,6 +803,7 @@ fun AppNavigationHost(
                         initialCreatedAt = addTransactionDraftCreatedAt,
                         autoStartVoice = addTransactionDraftAutoStartVoice,
                         onVoiceAutoStarted = onVoiceAutoStarted,
+                        startAsRecurring = addTransactionDraftStartAsRecurring,
                         onBackClick = {
                             exitAddTransactionScreen(addTransactionExitRoute(addTransactionOriginRoute, previousRoute))
                         },

@@ -861,6 +861,8 @@ fun MainScreen(
                         addTransactionDraftCreatedAt = navigationState.addTransactionDraftCreatedAt,
                         addTransactionDraftAutoStartVoice = navigationState.addTransactionDraftAutoStartVoice,
                         onVoiceAutoStarted = { navigationState.updateAddTransactionDraftAutoStartVoice(false) },
+                        addTransactionDraftStartAsRecurring = navigationState.addTransactionDraftStartAsRecurring,
+                        onAddTransactionDraftStartAsRecurringChange = navigationState::updateAddTransactionDraftStartAsRecurring,
                         smsInboxFocusId = smsInboxFocusId,
                         smsInboxOpenEditor = initialSmsInboxOpenEditor,
                         onSmsInboxFocusConsumed = { smsInboxFocusId = null },

@@ -46,6 +46,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ContentCopy
@@ -251,6 +252,7 @@ fun BudgetAndRecurringScreen(
     onUndoInstallment: (String) -> Unit = {},
     onBackClick: () -> Unit = {},
     onArchiveClick: () -> Unit = {},
+    onAddRecurringClick: () -> Unit = {},
     isAdsEnabled: Boolean = false,
     isProUser: Boolean = false
 ) {
@@ -304,6 +306,7 @@ fun BudgetAndRecurringScreen(
         onBackClick = onBackClick,
         onSelectTab = { budgetViewModel.selectTab(it) },
         onArchiveClick = onArchiveClick,
+        onAddRecurringClick = onAddRecurringClick,
         onSelectPeriod = { budgetViewModel.selectPeriod(it) },
         onSelectCustomMonth = { budgetViewModel.selectCustomMonth(it) },
         onSaveBudget = { budgetId, categoryIds, limit, name, period ->
@@ -324,6 +327,7 @@ fun BudgetAndRecurringScreen(
 @Composable
 internal fun BudgetAndRecurringContent(
     onArchiveClick: () -> Unit = {},
+    onAddRecurringClick: () -> Unit = {},
     uiState: BudgetAndRecurringScreenUiState,
     fundsCount: Int = 0,
     isAdsEnabled: Boolean,
@@ -629,6 +633,9 @@ internal fun BudgetAndRecurringContent(
                                 archivedCount = uiState.archivedRecurringExpenses.size,
                                 onClick = onArchiveClick
                             )
+                        }
+                        item(key = "recurring_add_entry") {
+                            AddRecurringRuleEntryCard(onClick = onAddRecurringClick)
                         }
                         // No section heading: the tab above is labelled "Recurring" and carries
                         // the count, so a "Recurring Expenses" title directly under it only
@@ -936,6 +943,55 @@ internal fun BudgetAndRecurringContent(
                 }
             }
         )
+    }
+}
+
+@Composable
+private fun AddRecurringRuleEntryCard(
+    onClick: () -> Unit
+) {
+    val accent = MaterialTheme.colorScheme.accentInk
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(15.dp))
+            .background(if (MaterialTheme.colorScheme.isDark) BudgetCardFillDark else BudgetCardFillLight)
+            .border(
+                width = 1.dp,
+                color = accent.copy(alpha = 0.28f),
+                shape = RoundedCornerShape(15.dp)
+            )
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        AppIconBox(
+            icon = Icons.Filled.Add,
+            contentDescription = stringResource(id = R.string.title_add_recurring_rule),
+            size = 40.dp,
+            iconSize = 20.dp,
+            tint = MaterialTheme.colorScheme.onCta,
+            backgroundColor = accent,
+            border = BorderStroke(1.dp, accent.copy(alpha = 0.35f)),
+            shape = RoundedCornerShape(14.dp)
+        )
+        Spacer(modifier = Modifier.width(12.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(id = R.string.title_add_recurring_rule),
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = stringResource(id = R.string.desc_add_recurring_rule),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
     }
 }
 

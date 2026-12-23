@@ -2374,4 +2374,11 @@
     <string name="label_prompt_today">আজ</string>
     <string name="label_prompt_yesterday">গতকাল</string>
     <string name="label_prompt_days_ago">%1$d দিন আগে</string>
+    <string name="title_add_recurring_rule">পুনরাবৃত্ত নিয়ম যোগ করুন</string>
+    <string name="desc_add_recurring_rule">পুনরাবৃত্ত খরচ বা আয়ের নিয়ম তৈরি করুন</string>
+    <string name="action_save_recurring_rule">নিয়ম সংরক্ষণ করুন</string>
+    <string name="msg_recurring_first_expense_note">এটি এখনই আপনার প্রথম খরচ (%1$dটির মধ্যে 1) হিসেবেও সংরক্ষিত হবে।</string>
+    <string name="msg_recurring_first_income_note">এটি এখনই আপনার প্রথম আয় (%1$dটির মধ্যে 1) হিসেবেও সংরক্ষিত হবে।</string>
+    <string name="msg_recurring_first_installment_note">এই খরচটি এখনই প্ল্যানের কিস্তি #1 হিসেবেও সংরক্ষিত হবে।</string>
+    <string name="msg_recurring_first_income_installment_note">এই আয়টি এখনই প্ল্যানের কিস্তি #1 হিসেবেও সংরক্ষিত হবে।</string>
 </resources>

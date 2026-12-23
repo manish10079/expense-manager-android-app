@@ -2363,4 +2363,11 @@
     <string name="label_prompt_today">இன்று</string>
     <string name="label_prompt_yesterday">நேற்று</string>
     <string name="label_prompt_days_ago">%1$d நா. முன்</string>
+    <string name="title_add_recurring_rule">தொடர் விதியைச் சேர்க்கவும்</string>
+    <string name="desc_add_recurring_rule">மீண்டும் வரும் செலவு அல்லது வருமான விதியை உருவாக்கவும்</string>
+    <string name="action_save_recurring_rule">விதியைச் சேமி</string>
+    <string name="msg_recurring_first_expense_note">இது இப்போதே உங்கள் முதல் செலவாகவும் (%1$d இல் 1) சேமிக்கப்படும்.</string>
+    <string name="msg_recurring_first_income_note">இது இப்போதே உங்கள் முதல் வருமானமாகவும் (%1$d இல் 1) சேமிக்கப்படும்.</string>
+    <string name="msg_recurring_first_installment_note">இந்தச் செலவு இப்போதே திட்டத்தின் தவணை #1 ஆகவும் சேமிக்கப்படும்.</string>
+    <string name="msg_recurring_first_income_installment_note">இந்த வருமானம் இப்போதே திட்டத்தின் தவணை #1 ஆகவும் சேமிக்கப்படும்.</string>
 </resources>

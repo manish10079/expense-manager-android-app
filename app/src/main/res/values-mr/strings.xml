@@ -2374,4 +2374,11 @@
     <string name="label_prompt_today">आज</string>
     <string name="label_prompt_yesterday">काल</string>
     <string name="label_prompt_days_ago">%1$d दिवसांपूर्वी</string>
+    <string name="title_add_recurring_rule">आवर्ती नियम जोडा</string>
+    <string name="desc_add_recurring_rule">पुन्हा येणारा खर्च किंवा उत्पन्न नियम तयार करा</string>
+    <string name="action_save_recurring_rule">नियम जतन करा</string>
+    <string name="msg_recurring_first_expense_note">हे आत्ताच तुमचा पहिला खर्च (%1$d पैकी 1) म्हणूनही जतन होईल.</string>
+    <string name="msg_recurring_first_income_note">हे आत्ताच तुमचे पहिले उत्पन्न (%1$d पैकी 1) म्हणूनही जतन होईल.</string>
+    <string name="msg_recurring_first_installment_note">हा खर्च आत्ताच योजनेचा पहिला हप्ता (#1) म्हणूनही जतन होईल.</string>
+    <string name="msg_recurring_first_income_installment_note">हे उत्पन्न आत्ताच योजनेचा पहिला हप्ता (#1) म्हणूनही जतन होईल.</string>
 </resources>

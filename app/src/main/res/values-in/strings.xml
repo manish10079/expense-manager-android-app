@@ -4754,4 +4754,11 @@ privat dari sifat</string>
     <string name="label_prompt_today">Hari ini</string>
     <string name="label_prompt_yesterday">Kemarin</string>
     <string name="label_prompt_days_ago">%1$d hr lalu</string>
+    <string name="title_add_recurring_rule">Tambah aturan berulang</string>
+    <string name="desc_add_recurring_rule">Buat aturan pengeluaran atau pemasukan berulang</string>
+    <string name="action_save_recurring_rule">Simpan Aturan</string>
+    <string name="msg_recurring_first_expense_note">Ini juga akan disimpan sekarang sebagai pengeluaran pertama (1 dari %1$d).</string>
+    <string name="msg_recurring_first_income_note">Ini juga akan disimpan sekarang sebagai pemasukan pertama (1 dari %1$d).</string>
+    <string name="msg_recurring_first_installment_note">Pengeluaran ini juga akan disimpan sekarang sebagai cicilan #1 dari rencana.</string>
+    <string name="msg_recurring_first_income_installment_note">Pemasukan ini juga akan disimpan sekarang sebagai cicilan #1 dari rencana.</string>
 </resources>

@@ -4754,4 +4754,11 @@
     <string name="label_prompt_today">今日</string>
     <string name="label_prompt_yesterday">昨日</string>
     <string name="label_prompt_days_ago">%1$d日前</string>
+    <string name="title_add_recurring_rule">定期ルールを追加</string>
+    <string name="desc_add_recurring_rule">繰り返しの支出または収入ルールを作成</string>
+    <string name="action_save_recurring_rule">ルールを保存</string>
+    <string name="msg_recurring_first_expense_note">これは最初の支出 (%1$d回中1回目) としても今すぐ保存されます。</string>
+    <string name="msg_recurring_first_income_note">これは最初の収入 (%1$d回中1回目) としても今すぐ保存されます。</string>
+    <string name="msg_recurring_first_installment_note">この支出はプランの第1回分割払いとしても今すぐ保存されます。</string>
+    <string name="msg_recurring_first_income_installment_note">この収入はプランの第1回分割払いとしても今すぐ保存されます。</string>
 </resources>

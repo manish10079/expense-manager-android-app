@@ -4759,4 +4759,11 @@ privat von Haus aus</string>
     <string name="label_prompt_today">Heute</string>
     <string name="label_prompt_yesterday">Gestern</string>
     <string name="label_prompt_days_ago">vor %1$d Tg.</string>
+    <string name="title_add_recurring_rule">Wiederkehrende Regel hinzufügen</string>
+    <string name="desc_add_recurring_rule">Wiederkehrende Ausgaben- oder Einnahmenregel erstellen</string>
+    <string name="action_save_recurring_rule">Regel speichern</string>
+    <string name="msg_recurring_first_expense_note">Dies wird jetzt auch als deine erste Ausgabe (1 von %1$d) gespeichert.</string>
+    <string name="msg_recurring_first_income_note">Dies wird jetzt auch als deine erste Einnahme (1 von %1$d) gespeichert.</string>
+    <string name="msg_recurring_first_installment_note">Diese Ausgabe wird jetzt auch als Rate Nr. 1 des Plans gespeichert.</string>
+    <string name="msg_recurring_first_income_installment_note">Diese Einnahme wird jetzt auch als Rate Nr. 1 des Plans gespeichert.</string>
 </resources>

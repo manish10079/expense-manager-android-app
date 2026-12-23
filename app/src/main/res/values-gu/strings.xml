@@ -2408,4 +2408,11 @@
     <string name="label_prompt_today">આજે</string>
     <string name="label_prompt_yesterday">ગઈકાલે</string>
     <string name="label_prompt_days_ago">%1$d દિવસ પહેલાં</string>
+    <string name="title_add_recurring_rule">રિકરિંગ નિયમ ઉમેરો</string>
+    <string name="desc_add_recurring_rule">પુનરાવર્તિત ખર્ચ અથવા આવકનો નિયમ બનાવો</string>
+    <string name="action_save_recurring_rule">નિયમ સાચવો</string>
+    <string name="msg_recurring_first_expense_note">આ હવે તમારા પ્રથમ ખર્ચ (%1$d માંથી 1) તરીકે પણ સાચવવામાં આવશે.</string>
+    <string name="msg_recurring_first_income_note">આ હવે તમારી પ્રથમ આવક (%1$d માંથી 1) તરીકે પણ સાચવવામાં આવશે.</string>
+    <string name="msg_recurring_first_installment_note">આ ખર્ચ હવે પ્લાનના હપ્તા #1 તરીકે પણ સાચવવામાં આવશે.</string>
+    <string name="msg_recurring_first_income_installment_note">આ આવક હવે પ્લાનના હપ્તા #1 તરીકે પણ સાચવવામાં આવશે.</string>
 </resources>

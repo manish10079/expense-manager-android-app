@@ -107,6 +107,8 @@ fun MainScaffold(
     addTransactionDraftCreatedAt: Long? = null,
     addTransactionDraftAutoStartVoice: Boolean = false,
     onVoiceAutoStarted: () -> Unit = {},
+    addTransactionDraftStartAsRecurring: Boolean = false,
+    onAddTransactionDraftStartAsRecurringChange: (Boolean) -> Unit = {},
     /** Detected-SMS notification focus: inbox row to open, and whether Edit was used. */
     smsInboxFocusId: String? = null,
     smsInboxOpenEditor: Boolean = false,
@@ -524,6 +526,7 @@ fun MainScaffold(
             onAddTransactionDraftTypeIdChange(null)
             onAddTransactionDraftPaymentTypeIdChange(null)
             onAddTransactionDraftCreatedAtChange(null)
+            onAddTransactionDraftStartAsRecurringChange(false)
             // The draft is gone, so no detection is being reviewed any more. Leaving that
             // link behind would attach it to whatever gets saved next.
             onSmsInboxDraftConsumed()
@@ -613,6 +616,8 @@ fun MainScaffold(
             addTransactionDraftCreatedAt = addTransactionDraftCreatedAt,
             addTransactionDraftAutoStartVoice = addTransactionDraftAutoStartVoice,
             onVoiceAutoStarted = onVoiceAutoStarted,
+            addTransactionDraftStartAsRecurring = addTransactionDraftStartAsRecurring,
+            onAddTransactionDraftStartAsRecurringChange = onAddTransactionDraftStartAsRecurringChange,
             smsInboxFocusId = smsInboxFocusId,
             smsInboxOpenEditor = smsInboxOpenEditor,
             onSmsInboxFocusConsumed = onSmsInboxFocusConsumed,

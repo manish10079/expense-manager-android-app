@@ -4697,4 +4697,11 @@
     <string name="label_prompt_today">Oggi</string>
     <string name="label_prompt_yesterday">Ieri</string>
     <string name="label_prompt_days_ago">%1$d g fa</string>
+    <string name="title_add_recurring_rule">Aggiungi regola ricorrente</string>
+    <string name="desc_add_recurring_rule">Crea una regola per spese o entrate ricorrenti</string>
+    <string name="action_save_recurring_rule">Salva regola</string>
+    <string name="msg_recurring_first_expense_note">Verrà salvata anche ora come prima spesa (1 di %1$d).</string>
+    <string name="msg_recurring_first_income_note">Verrà salvata anche ora come prima entrata (1 di %1$d).</string>
+    <string name="msg_recurring_first_installment_note">Questa spesa verrà salvata anche ora come rata n. 1 del piano.</string>
+    <string name="msg_recurring_first_income_installment_note">Questa entrata verrà salvata anche ora come rata n. 1 del piano.</string>
 </resources>

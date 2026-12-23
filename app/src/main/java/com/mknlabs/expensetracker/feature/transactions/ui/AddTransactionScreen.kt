@@ -276,6 +276,7 @@ fun AddTransactionScreen(
     initialCreatedAt: Long? = null,
     autoStartVoice: Boolean = false,
     onVoiceAutoStarted: () -> Unit = {},
+    startAsRecurring: Boolean = false,
     favorites: List<FavoriteTransaction> = emptyList(),
     onRemoveFavorite: (String) -> Unit = {},
     onBackClick: () -> Unit = {},
@@ -341,6 +342,7 @@ fun AddTransactionScreen(
         initialPaymentTypeId = initialPaymentTypeId,
         initialCreatedAt = initialCreatedAt,
         autoStartVoice = autoStartVoice,
+        startAsRecurring = startAsRecurring,
         favorites = favorites,
         onRemoveFavorite = onRemoveFavorite,
         onBackClick = onBackClick,
@@ -398,6 +400,7 @@ internal fun AddTransactionScreenContent(
     initialPaymentTypeId: Int? = null,
     initialCreatedAt: Long? = null,
     autoStartVoice: Boolean = false,
+    startAsRecurring: Boolean = false,
     favorites: List<FavoriteTransaction> = emptyList(),
     onRemoveFavorite: (String) -> Unit = {},
     onBackClick: () -> Unit = {},
@@ -444,6 +447,7 @@ internal fun AddTransactionScreenContent(
             )
         }
         val isEditMode = existingTransaction != null
+        val isRecurringInline = startAsRecurring && !isEditMode
         // Spent per fund, derived from the transactions the form already holds, so the
         // overspend check reflects the same data the rest of the app shows.
         val fundSpentById = remember(transactions, existingTransaction?.id) {
@@ -511,8 +515,8 @@ internal fun AddTransactionScreenContent(
         var noteDraft by rememberSaveable(existingTransaction?.id, initialNote) {
             mutableStateOf(existingTransaction?.note ?: initialNote.orEmpty())
         }
-        var isRecurringEnabled by rememberSaveable(existingTransaction?.id) {
-            mutableStateOf(existingRecurringRule != null)
+        var isRecurringEnabled by rememberSaveable(existingTransaction?.id, startAsRecurring) {
+            mutableStateOf(existingRecurringRule != null || isRecurringInline)
         }
         var selectedRecurringFrequency by rememberSaveable(existingTransaction?.id) {
             mutableStateOf(existingRecurringRule?.frequency ?: RecurringFrequency.Monthly)
@@ -704,7 +708,13 @@ internal fun AddTransactionScreenContent(
                     .alpha(enter[0])
             ) {
                 AppHeader(
-                    title = stringResource(if (isEditMode) R.string.title_edit_transaction else R.string.title_add_transaction),
+                    title = stringResource(
+                        when {
+                            isEditMode -> R.string.title_edit_transaction
+                            isRecurringInline -> R.string.title_add_recurring_rule
+                            else -> R.string.title_add_transaction
+                        }
+                    ),
                     onBackClick = {
                         keyboardController?.hide()
                         onBackClick()
@@ -761,7 +771,7 @@ internal fun AddTransactionScreenContent(
                                             selectedDateMillis = System.currentTimeMillis()
                                             note = ""
                                             noteDraft = ""
-                                            isRecurringEnabled = false
+                                            isRecurringEnabled = isRecurringInline
                                             selectedRecurringFrequency = RecurringFrequency.Monthly
                                             recurringCountInput = "12"
                                         },
@@ -1023,6 +1033,115 @@ internal fun AddTransactionScreenContent(
                     }
                 }
 
+                val dateTimeRowBlock: @Composable () -> Unit = {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(if (dense) 8.dp else 10.dp)
+                    ) {
+                        SelectionInfoCard(
+                            modifier = Modifier.weight(1f),
+                            leadingIcon = Icons.Filled.CalendarMonth,
+                            label = stringResource(R.string.label_date),
+                            value = formatTransactionDate(selectedDateMillis, dateFormatPattern),
+                            compact = compact,
+                            prominent = isRecurringInline,
+                            onClick = { isDatePickerVisible = true }
+                        )
+
+                        SelectionInfoCard(
+                            modifier = Modifier.weight(1f),
+                            leadingIcon = Icons.Filled.Schedule,
+                            label = stringResource(R.string.label_time),
+                            value = formatTime(selectedDateMillis, timeFormat),
+                            compact = compact,
+                            prominent = isRecurringInline,
+                            onClick = { isTimePickerVisible = true }
+                        )
+                    }
+                }
+
+                val recurringInlineBlock: @Composable () -> Unit = {
+                    Column(verticalArrangement = Arrangement.spacedBy(if (dense) 8.dp else 10.dp)) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(22.dp))
+                                .background(colorScheme.formCard)
+                                .border(
+                                    width = 1.dp,
+                                    color = if (isRecurringEnabled) {
+                                        colorScheme.accentInk.copy(alpha = 0.28f)
+                                    } else {
+                                        colorScheme.outlineVariant.copy(alpha = 0.4f)
+                                    },
+                                    shape = RoundedCornerShape(22.dp)
+                                )
+                        ) {
+                            RecurringTransactionSection(
+                                isEnabled = isRecurringEnabled,
+                                selectedFrequency = selectedRecurringFrequency,
+                                repeatCountInput = recurringCountInput,
+                                compact = compact,
+                                activeRecurringRuleCount = activeRecurringRuleCount,
+                                hasExistingRule = existingRecurringRule != null,
+                                canCreateInstallment = canCreateInstallment,
+                                selectedType = selectedRecurringType,
+                                emiTotalInput = emiTotalInput,
+                                emiInstallmentInput = emiInstallmentInput,
+                                emiFirstDueText = formatTransactionDate(effectiveFirstDueAt, dateFormatPattern),
+                                isEmiPlanValid = recurringDraft?.plan != null,
+                                onEnabledChange = { isRecurringEnabled = it },
+                                onFrequencySelected = { selectedRecurringFrequency = it },
+                                onRepeatCountChange = { recurringCountInput = it.filter(Char::isDigit) },
+                                onTypeSelected = { selectedRecurringType = it },
+                                onEmiTotalChange = { emiTotalInput = it },
+                                onEmiInstallmentChange = { emiInstallmentInput = it },
+                                onEmiFirstDueClick = { isEmiFirstDuePickerVisible = true }
+                            )
+                        }
+                        if (isRecurringEnabled) {
+                            val isIncomeMode = selectedTransactionTypeId == incomeTypeId
+                            val totalCount = recurringCountInput.toIntOrNull()?.takeIf { it > 0 } ?: 1
+                            val infoText = when {
+                                isEmiSelected && isIncomeMode ->
+                                    stringResource(R.string.msg_recurring_first_income_installment_note)
+                                isEmiSelected ->
+                                    stringResource(R.string.msg_recurring_first_installment_note)
+                                isIncomeMode ->
+                                    stringResource(R.string.msg_recurring_first_income_note, totalCount)
+                                else ->
+                                    stringResource(R.string.msg_recurring_first_expense_note, totalCount)
+                            }
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(colorScheme.accentInk.copy(alpha = 0.08f))
+                                    .border(
+                                        width = 1.dp,
+                                        color = colorScheme.accentInk.copy(alpha = 0.2f),
+                                        shape = RoundedCornerShape(14.dp)
+                                    )
+                                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.Info,
+                                    contentDescription = null,
+                                    tint = colorScheme.accentInk,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Text(
+                                    text = infoText,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = colorScheme.onSurface
+                                )
+                            }
+                        }
+                    }
+                }
+
                 val selectionGridBlock: @Composable () -> Unit = {
                     Column(
                         verticalArrangement = Arrangement.spacedBy(if (dense) 8.dp else 10.dp)
@@ -1096,38 +1215,19 @@ internal fun AddTransactionScreenContent(
                             onClick = { isTagSheetVisible = true }
                         )
 
-                        // Row 4: Recurring Card (Full Width)
-                        RecurringCompactCard(
-                            modifier = Modifier.fillMaxWidth(),
-                            isEnabled = isRecurringEnabled,
-                            frequency = selectedRecurringFrequency,
-                            isInstallment = isEmiSelected,
-                            compact = compact,
-                            onClick = { isRecurringModalVisible = true }
-                        )
-
-                        // Row 5: Date & Time Cards (Single Row)
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(if (dense) 8.dp else 10.dp)
-                        ) {
-                            SelectionInfoCard(
-                                modifier = Modifier.weight(1f),
-                                leadingIcon = Icons.Filled.CalendarMonth,
-                                label = stringResource(R.string.label_date),
-                                value = formatTransactionDate(selectedDateMillis, dateFormatPattern),
+                        if (!isRecurringInline) {
+                            // Row 4: Recurring Card (Full Width)
+                            RecurringCompactCard(
+                                modifier = Modifier.fillMaxWidth(),
+                                isEnabled = isRecurringEnabled,
+                                frequency = selectedRecurringFrequency,
+                                isInstallment = isEmiSelected,
                                 compact = compact,
-                                onClick = { isDatePickerVisible = true }
+                                onClick = { isRecurringModalVisible = true }
                             )
 
-                            SelectionInfoCard(
-                                modifier = Modifier.weight(1f),
-                                leadingIcon = Icons.Filled.Schedule,
-                                label = stringResource(R.string.label_time),
-                                value = formatTime(selectedDateMillis, timeFormat),
-                                compact = compact,
-                                onClick = { isTimePickerVisible = true }
-                            )
+                            // Row 5: Date & Time Cards (Single Row)
+                            dateTimeRowBlock()
                         }
                     }
                 }
@@ -1149,6 +1249,7 @@ internal fun AddTransactionScreenContent(
                             verticalArrangement = Arrangement.spacedBy(if (dense) 8.dp else 10.dp)
                         ) {
                             tabAndAmountBlock()
+                            if (isRecurringInline) dateTimeRowBlock()
                             selectionGridBlock()
                         }
                         Column(
@@ -1159,6 +1260,7 @@ internal fun AddTransactionScreenContent(
                             verticalArrangement = Arrangement.spacedBy(if (dense) 8.dp else 10.dp)
                         ) {
                             noteBlock()
+                            if (isRecurringInline) recurringInlineBlock()
                         }
                     }
                 } else {
@@ -1171,6 +1273,10 @@ internal fun AddTransactionScreenContent(
                     ) {
                         tabAndAmountBlock()
                         noteBlock()
+                        if (isRecurringInline) {
+                            recurringInlineBlock()
+                            dateTimeRowBlock()
+                        }
                         selectionGridBlock()
                     }
                 }
@@ -1185,7 +1291,13 @@ internal fun AddTransactionScreenContent(
                     AddTransactionButton(
                         modifier = Modifier.weight(1f),
                         enabled = canSubmit,
-                        label = if (isEditMode) stringResource(R.string.label_update_action) else stringResource(R.string.label_add_action),
+                        label = stringResource(
+                            when {
+                                isEditMode -> R.string.label_update_action
+                                isRecurringInline -> R.string.action_save_recurring_rule
+                                else -> R.string.label_add_action
+                            }
+                        ),
                         selectedCategory = selectedCategory?.name.orEmpty(),
                         onClick = {
                             val category = selectedCategory ?: return@AddTransactionButton
@@ -1472,6 +1584,7 @@ internal fun AddTransactionScreenContent(
             pendingOverspendFundIdState = pendingOverspendFundIdState,
             isEmiFirstDuePickerVisibleState = isEmiFirstDuePickerVisibleState,
             isRecurringModalVisibleState = isRecurringModalVisibleState,
+            reopenRecurringModalOnFirstDueDone = !isRecurringInline,
             emiFirstDueAtPickedState = emiFirstDueAtPickedState,
             isFavoritesSheetVisibleState = isFavoritesSheetVisibleState,
         )

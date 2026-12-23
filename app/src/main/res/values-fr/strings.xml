@@ -4726,4 +4726,11 @@ privé par nature</string>
     <string name="label_prompt_today">Aujourd\'hui</string>
     <string name="label_prompt_yesterday">Hier</string>
     <string name="label_prompt_days_ago">il y a %1$d j</string>
+    <string name="title_add_recurring_rule">Ajouter une règle récurrente</string>
+    <string name="desc_add_recurring_rule">Créer une règle de dépense ou de revenu récurrent</string>
+    <string name="action_save_recurring_rule">Enregistrer la règle</string>
+    <string name="msg_recurring_first_expense_note">Ceci sera aussi enregistré maintenant comme votre première dépense (1 sur %1$d).</string>
+    <string name="msg_recurring_first_income_note">Ceci sera aussi enregistré maintenant comme votre premier revenu (1 sur %1$d).</string>
+    <string name="msg_recurring_first_installment_note">Cette dépense sera aussi enregistrée maintenant comme l\'échéance n°1 du plan.</string>
+    <string name="msg_recurring_first_income_installment_note">Ce revenu sera aussi enregistré maintenant comme l\'échéance n°1 du plan.</string>
 </resources>

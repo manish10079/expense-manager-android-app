@@ -4883,5 +4883,12 @@
     <string name="label_prompt_today">Today</string>
     <string name="label_prompt_yesterday">Yesterday</string>
     <string name="label_prompt_days_ago">%1$dd ago</string>
+    <string name="title_add_recurring_rule">Add Recurring Rule</string>
+    <string name="desc_add_recurring_rule">Create a repeating expense or income rule</string>
+    <string name="action_save_recurring_rule">Save Rule</string>
+    <string name="msg_recurring_first_expense_note">This will also be saved now as your first expense (1 of %1$d).</string>
+    <string name="msg_recurring_first_income_note">This will also be saved now as your first income (1 of %1$d).</string>
+    <string name="msg_recurring_first_installment_note">This expense will also be saved now as installment #1 of the plan.</string>
+    <string name="msg_recurring_first_income_installment_note">This income will also be saved now as installment #1 of the plan.</string>
 </resources>
 

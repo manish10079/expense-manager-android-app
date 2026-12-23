@@ -210,6 +210,8 @@ internal fun SelectionInfoCard(
     iconTint: Color? = null,
     /** When set the icon sits in a 12 dp-cornered tile of this colour (the mockup tile). */
     iconContainerColor: Color? = null,
+    /** Enlarges the tile slightly for prominent schedule pickers (e.g. recurring-first mode). */
+    prominent: Boolean = false,
     onClick: () -> Unit
 ) {
     val colorScheme = MaterialTheme.colorScheme
@@ -228,7 +230,12 @@ internal fun SelectionInfoCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = if (compact) 48.dp else 56.dp)
+                .heightIn(min = when {
+                    prominent && compact -> 58.dp
+                    prominent -> 68.dp
+                    compact -> 48.dp
+                    else -> 56.dp
+                })
                 .shadow(
                     elevation = if (highlighted) 12.dp else 6.dp,
                     shape = RoundedCornerShape(20.dp),
@@ -248,7 +255,12 @@ internal fun SelectionInfoCard(
                 .clickable(onClick = onClick)
                 .padding(
                     horizontal = if (compact) 12.dp else 16.dp,
-                    vertical = if (compact) 8.dp else 12.dp
+                    vertical = when {
+                        prominent && compact -> 12.dp
+                        prominent -> 16.dp
+                        compact -> 8.dp
+                        else -> 12.dp
+                    }
                 ),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -262,7 +274,12 @@ internal fun SelectionInfoCard(
                     imageVector = leadingIcon,
                     contentDescription = label,
                     tint = resolvedIconTint,
-                    modifier = Modifier.size(if (compact) 18.dp else 20.dp)
+                    modifier = Modifier.size(when {
+                        prominent && compact -> 22.dp
+                        prominent -> 24.dp
+                        compact -> 18.dp
+                        else -> 20.dp
+                    })
                 )
             } else {
                 Box(
@@ -289,10 +306,15 @@ internal fun SelectionInfoCard(
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 style = MaterialTheme.typography.titleMedium.copy(
-                    fontWeight = if (highlighted) FontWeight.Bold else FontWeight.SemiBold,
-                    fontSize = if (compact) 14.sp else 15.sp,
+                    fontWeight = if (highlighted || prominent) FontWeight.Bold else FontWeight.SemiBold,
+                    fontSize = when {
+                        prominent && compact -> 16.sp
+                        prominent -> 17.sp
+                        compact -> 14.sp
+                        else -> 15.sp
+                    },
                     fontStyle = if (isPlaceholder) FontStyle.Italic else FontStyle.Normal,
-                    lineHeight = 18.sp
+                    lineHeight = if (prominent) 22.sp else 18.sp
                 ),
                 modifier = Modifier.weight(1f)
             )

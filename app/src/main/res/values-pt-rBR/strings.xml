@@ -4761,4 +4761,11 @@ privado de verdade</string>
     <string name="label_prompt_today">Hoje</string>
     <string name="label_prompt_yesterday">Ontem</string>
     <string name="label_prompt_days_ago">há %1$d d</string>
+    <string name="title_add_recurring_rule">Adicionar regra recorrente</string>
+    <string name="desc_add_recurring_rule">Crie uma regra de despesa ou receita repetitiva</string>
+    <string name="action_save_recurring_rule">Salvar regra</string>
+    <string name="msg_recurring_first_expense_note">Isso também será salvo agora como sua primeira despesa (1 de %1$d).</string>
+    <string name="msg_recurring_first_income_note">Isso também será salvo agora como sua primeira receita (1 de %1$d).</string>
+    <string name="msg_recurring_first_installment_note">Esta despesa também será salva agora como a parcela nº 1 do plano.</string>
+    <string name="msg_recurring_first_income_installment_note">Esta receita também será salva agora como a parcela nº 1 do plano.</string>
 </resources>

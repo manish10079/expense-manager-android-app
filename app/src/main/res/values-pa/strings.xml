@@ -2408,4 +2408,11 @@
     <string name="label_prompt_today">ਅੱਜ</string>
     <string name="label_prompt_yesterday">ਕੱਲ੍ਹ</string>
     <string name="label_prompt_days_ago">%1$d ਦਿਨ ਪਹਿਲਾਂ</string>
+    <string name="title_add_recurring_rule">ਆਵਰਤੀ ਨਿਯਮ ਸ਼ਾਮਲ ਕਰੋ</string>
+    <string name="desc_add_recurring_rule">ਦੁਹਰਾਉਣ ਵਾਲਾ ਖਰਚ ਜਾਂ ਆਮਦਨ ਨਿਯਮ ਬਣਾਓ</string>
+    <string name="action_save_recurring_rule">ਨਿਯਮ ਸੁਰੱਖਿਅਤ ਕਰੋ</string>
+    <string name="msg_recurring_first_expense_note">ਇਹ ਹੁਣੇ ਤੁਹਾਡੇ ਪਹਿਲੇ ਖਰਚ (%1$d ਵਿੱਚੋਂ 1) ਵਜੋਂ ਵੀ ਸੁਰੱਖਿਅਤ ਹੋਵੇਗਾ।</string>
+    <string name="msg_recurring_first_income_note">ਇਹ ਹੁਣੇ ਤੁਹਾਡੀ ਪਹਿਲੀ ਆਮਦਨ (%1$d ਵਿੱਚੋਂ 1) ਵਜੋਂ ਵੀ ਸੁਰੱਖਿਅਤ ਹੋਵੇਗੀ।</string>
+    <string name="msg_recurring_first_installment_note">ਇਹ ਖਰਚ ਹੁਣੇ ਪਲਾਨ ਦੀ ਕਿਸ਼ਤ #1 ਵਜੋਂ ਵੀ ਸੁਰੱਖਿਅਤ ਹੋਵੇਗਾ।</string>
+    <string name="msg_recurring_first_income_installment_note">ਇਹ ਆਮਦਨ ਹੁਣੇ ਪਲਾਨ ਦੀ ਕਿਸ਼ਤ #1 ਵਜੋਂ ਵੀ ਸੁਰੱਖਿਅਤ ਹੋਵੇਗੀ।</string>
 </resources>

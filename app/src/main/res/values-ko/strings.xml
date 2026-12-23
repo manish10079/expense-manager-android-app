@@ -4730,4 +4730,11 @@
     <string name="label_prompt_today">오늘</string>
     <string name="label_prompt_yesterday">어제</string>
     <string name="label_prompt_days_ago">%1$d일 전</string>
+    <string name="title_add_recurring_rule">반복 규칙 추가</string>
+    <string name="desc_add_recurring_rule">반복되는 지출 또는 수입 규칙 만들기</string>
+    <string name="action_save_recurring_rule">규칙 저장</string>
+    <string name="msg_recurring_first_expense_note">이 항목은 지금 첫 번째 지출(%1$d회 중 1회)로도 함께 저장됩니다.</string>
+    <string name="msg_recurring_first_income_note">이 항목은 지금 첫 번째 수입(%1$d회 중 1회)으로도 함께 저장됩니다.</string>
+    <string name="msg_recurring_first_installment_note">이 지출은 지금 할부 계획의 1회차로도 함께 저장됩니다.</string>
+    <string name="msg_recurring_first_income_installment_note">이 수입은 지금 할부 계획의 1회차로도 함께 저장됩니다.</string>
 </resources>

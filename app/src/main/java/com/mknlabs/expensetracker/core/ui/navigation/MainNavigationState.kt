@@ -71,6 +71,9 @@ class MainNavigationState(
     var addTransactionDraftAutoStartVoice by mutableStateOf(false)
         private set
 
+    var addTransactionDraftStartAsRecurring by mutableStateOf(false)
+        private set
+
     /**
      * The detected SMS the Add Transaction screen was opened from, if any.
      *
@@ -148,6 +151,10 @@ class MainNavigationState(
         addTransactionDraftAutoStartVoice = autoStart
     }
 
+    fun updateAddTransactionDraftStartAsRecurring(startAsRecurring: Boolean) {
+        addTransactionDraftStartAsRecurring = startAsRecurring
+    }
+
     fun updateAddTransactionSourceDetectionId(detectionId: String?) {
         addTransactionSourceDetectionId = detectionId
     }
@@ -165,6 +172,7 @@ class MainNavigationState(
         addTransactionDraftPaymentTypeId = null
         addTransactionDraftCreatedAt = null
         addTransactionDraftAutoStartVoice = false
+        addTransactionDraftStartAsRecurring = false
         addTransactionSourceDetectionId = null
         showVoiceInputSheet = false
     }
