@@ -19,7 +19,7 @@ android {
         minSdk = 24
         targetSdk = 36
         versionCode = 301
-        versionName = "2.283.1"
+        versionName = "2.284.0"
         resValue("string", "label_app_version", "v$versionName")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -222,6 +222,9 @@ dependencies {
     implementation(libs.phosphor.icon)
     // Lucide Icons for Compose
     implementation(libs.lucide.icons)
+
+    // HTTP client for the AI gateway REST calls and the direct LLM call
+    implementation(libs.okhttp)
 
     // Hilt
     implementation(libs.hilt.android)

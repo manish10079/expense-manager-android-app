@@ -9,6 +9,18 @@
       ],
       "rewrites": [
         {
+          "source": "/api/ai/authorize",
+          "function": "aiAuthorize"
+        },
+        {
+          "source": "/api/ai/refund",
+          "function": "aiRefund"
+        },
+        {
+          "source": "/api/ai/proxy-chat",
+          "function": "aiProxyChat"
+        },
+        {
           "source": "/p/**",
           "destination": "/promo.html"
         },

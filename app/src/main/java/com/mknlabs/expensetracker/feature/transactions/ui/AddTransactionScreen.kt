@@ -1428,9 +1428,19 @@ internal fun AddTransactionScreenContent(
             )
         }
 
-        LaunchedEffect(voiceUiState.sheetState, voiceUiState.parsedTransaction) {
+        LaunchedEffect(voiceUiState.sheetState, voiceUiState.parsedTransaction, voiceUiState.transcript) {
             if (voiceUiState.sheetState != VoiceSheetState.RESULT) return@LaunchedEffect
-            val transaction = voiceUiState.parsedTransaction ?: return@LaunchedEffect
+            val transaction = voiceUiState.parsedTransaction
+            if (transaction == null) {
+                // Transcript only: put it in the note field for the user to check.
+                val transcript = voiceUiState.transcript.trim()
+                if (transcript.isNotBlank()) {
+                    note = transcript
+                    noteDraft = transcript
+                }
+                onVoiceSheetDismiss()
+                return@LaunchedEffect
+            }
             amountInput = formatEditableAmount(transaction.amountMinor.toMajorUnits())
             selectedTransactionTypeId = transaction.transactionTypeId
             selectedCategoryId = transaction.categoryId

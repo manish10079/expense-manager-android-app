@@ -2,7 +2,7 @@ package com.mknlabs.expensetracker.ai
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.mknlabs.expensetracker.ai.cloud.AiParseApiService
+import com.mknlabs.expensetracker.ai.cloud.AiGatewayException
 import com.mknlabs.expensetracker.ai.cloud.AiParseRequest
 import com.mknlabs.expensetracker.ai.cloud.AiParseResponse
 import com.mknlabs.expensetracker.ai.cloud.AiParsedReviewItem
@@ -15,7 +15,6 @@ import com.mknlabs.expensetracker.models.UserTier
 import com.mknlabs.expensetracker.BuildConfig
 import com.mknlabs.expensetracker.utils.toMinorUnits
 import android.util.Log
-import com.google.firebase.functions.FirebaseFunctionsException
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -28,7 +27,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class AiTextExtractViewModel @Inject constructor(
-    private val aiParseApiService: AiParseApiService,
+    private val aiRepository: AiRepository,
     private val userContextProvider: UserContextProvider,
     private val categoryDao: CategoryDao,
     private val paymentMethodDao: PaymentMethodDao,
@@ -146,7 +145,7 @@ class AiTextExtractViewModel @Inject constructor(
             }
             val outcome = runCatching {
                 val ctx = userContextProvider.getUserContext()
-                val response = aiParseApiService.parseExpenseText(
+                val response = aiRepository.parseExpenseText(
                     AiParseRequest(
                         text = trimmed,
                         locale = ctx.locale,
@@ -169,8 +168,8 @@ class AiTextExtractViewModel @Inject constructor(
                 }
             }.getOrElse { error ->
                 Log.e(TAG, "parseExpenseText failed", error)
-                if (error is FirebaseFunctionsException &&
-                    error.code == FirebaseFunctionsException.Code.RESOURCE_EXHAUSTED
+                if (error is AiGatewayException &&
+                    error.reason == AiGatewayException.Reason.DailyLimit
                 ) {
                     aiUsageTracker.markLimitReached(isPro)
                     TextParseOutcome.DailyLimit

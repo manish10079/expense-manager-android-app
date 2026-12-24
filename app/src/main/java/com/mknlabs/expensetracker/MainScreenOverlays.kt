@@ -176,6 +176,7 @@ internal fun MainScreenOverlays(
     appLockFlowState: androidx.compose.runtime.MutableState<com.mknlabs.expensetracker.core.ui.navigation.AppLockFlow?>,
     appLockStateState: androidx.compose.runtime.MutableState<com.mknlabs.expensetracker.data.local.AppLockCachedState>,
     voiceReviewSourceTextState: androidx.compose.runtime.MutableState<String>,
+    unifiedVoicePrefillState: androidx.compose.runtime.MutableState<String?>,
     showToast: (String) -> Unit,
     handleSuccessfulAuth: () -> Unit,
     unlockWithBiometric: () -> Unit,
@@ -449,8 +450,9 @@ internal fun MainScreenOverlays(
                 voiceViewModel.dismiss()
                 navigationState.updateShowVoiceInputSheet(false)
                 if (items.isEmpty()) {
-                    navigationState.updateAddTransactionDraftNote(transcript)
-                    navigationState.navigateTo(AppRoute.AddTransaction)
+                    // Hand the transcript to the unified add input box. The user checks it
+                    // and sends it there to run the parse.
+                    unifiedVoicePrefillState.value = transcript
                 } else {
                     voiceReviewSourceText = transcript
                     voiceReviewItems.clear()

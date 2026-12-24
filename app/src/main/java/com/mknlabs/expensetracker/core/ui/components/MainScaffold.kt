@@ -231,7 +231,10 @@ fun MainScaffold(
     onAdFreeAccessClick: () -> Unit = {},
     onShowUpgradeSheet: () -> Unit,
     onPrepareForExternalActivity: () -> Unit,
-    onQuickVoiceClick: () -> Unit = {}
+    onQuickVoiceClick: () -> Unit = {},
+    /** Voice transcript to fill into the unified add input box (no auto-parse). */
+    unifiedPrefillText: String? = null,
+    onUnifiedPrefillConsumed: () -> Unit = {},
 ) {
     val transactionsViewModel: TransactionsViewModel = hiltViewModel()
     val transactionsUiState by transactionsViewModel.uiState.collectAsStateWithLifecycle()
@@ -503,6 +506,11 @@ fun MainScaffold(
     }
 
     val addUiPattern = appSettings.addTransactionUiPattern
+    LaunchedEffect(unifiedPrefillText) {
+        if (!unifiedPrefillText.isNullOrBlank()) {
+            addFabMenuExpanded = true
+        }
+    }
     LaunchedEffect(addFabMenuExpanded, addUiPattern) {
         if (!addFabMenuExpanded) return@LaunchedEffect
         if (addUiPattern != AddTransactionUiPattern.QUICK_FLOATING_ARC) return@LaunchedEffect
@@ -791,26 +799,30 @@ fun MainScaffold(
             )
         }
 
-        if (addUiPattern == AddTransactionUiPattern.UNIFIED_SMART_SHEET || unifiedRetryText != null) {
+        if (addUiPattern == AddTransactionUiPattern.UNIFIED_SMART_SHEET || unifiedRetryText != null || !unifiedPrefillText.isNullOrBlank()) {
             AddUnifiedSmartSheet(
                 visible = addFabMenuExpanded,
-                initialChat = unifiedRetryText.orEmpty(),
+                initialChat = unifiedRetryText ?: unifiedPrefillText.orEmpty(),
                 autoParse = unifiedRetryText != null,
                 onDismiss = {
                     addFabMenuExpanded = false
                     unifiedRetryText = null
+                    onUnifiedPrefillConsumed()
                 },
                 onClassicForm = {
                     addFabMenuExpanded = false
+                    onUnifiedPrefillConsumed()
                     onBottomBarVisibilityChange(false)
                     onRouteChange(AppRoute.AddTransaction)
                 },
                 onScan = {
                     addFabMenuExpanded = false
+                    onUnifiedPrefillConsumed()
                     showReceiptAttachSheet = true
                 },
                 onChatParsed = { text, items, totalDetected, isPro ->
                     unifiedRetryText = null
+                    onUnifiedPrefillConsumed()
                     aiReviewSourceText = text
                     aiReviewTotalDetected = totalDetected
                     aiReviewIsPro = isPro

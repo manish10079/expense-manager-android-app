@@ -215,6 +215,7 @@ fun MainScreen(
     var showLogoutDialog by showLogoutDialogState
     val voiceReviewItems = remember { mutableStateListOf<AiParsedReviewItem>() }
     val voiceReviewSourceTextState = remember { mutableStateOf("") }
+    val unifiedVoicePrefillState = remember { mutableStateOf<String?>(null) }
     var voiceReviewSourceText by voiceReviewSourceTextState
     val showAdExpiryWarningDialogState = remember { mutableStateOf(false) }
     var showAdExpiryWarningDialog by showAdExpiryWarningDialogState
@@ -1281,7 +1282,9 @@ fun MainScreen(
                         // settings) background the app; arm the lock suppression so
                         // returning from them doesn't trigger the auto-lock.
                         onPrepareForExternalActivity = { AppLockPreferences.setLockSuppressed(true) },
-                        onQuickVoiceClick = { navigationState.updateShowVoiceInputSheet(true) }
+                        onQuickVoiceClick = { navigationState.updateShowVoiceInputSheet(true) },
+                        unifiedPrefillText = unifiedVoicePrefillState.value,
+                        onUnifiedPrefillConsumed = { unifiedVoicePrefillState.value = null },
                     )
                     InAppNotificationBanner(
                         event = inAppBannerEvent,
@@ -1325,6 +1328,7 @@ fun MainScreen(
         appLockFlowState = appLockFlowState,
         appLockStateState = appLockStateState,
         voiceReviewSourceTextState = voiceReviewSourceTextState,
+        unifiedVoicePrefillState = unifiedVoicePrefillState,
         showToast = showToast,
         handleSuccessfulAuth = handleSuccessfulAuth,
         unlockWithBiometric = unlockWithBiometric,

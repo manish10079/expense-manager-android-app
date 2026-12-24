@@ -26,6 +26,17 @@ exports.parseVoiceTransaction = parseVoiceTransaction;
 const { parseExpenseText } = require("./parseExpenseText");
 exports.parseExpenseText = parseExpenseText;
 
+const {
+  aiAuthorize,
+  aiRefund,
+  aiProxyChat,
+  aiTranscribe,
+} = require("./aiGateway");
+exports.aiAuthorize = aiAuthorize;
+exports.aiRefund = aiRefund;
+exports.aiProxyChat = aiProxyChat;
+exports.aiTranscribe = aiTranscribe;
+
 const { revenueCatWebhook } = require("./revenuecatWebhook");
 exports.revenueCatWebhook = revenueCatWebhook;
 

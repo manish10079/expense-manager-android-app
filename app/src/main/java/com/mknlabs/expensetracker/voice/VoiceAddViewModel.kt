@@ -1,40 +1,22 @@
 package com.mknlabs.expensetracker.voice
 
 import android.app.Application
-import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
+import android.util.Base64
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.google.firebase.functions.FirebaseFunctionsException
-import com.mknlabs.expensetracker.BuildConfig
 import com.mknlabs.expensetracker.R
-import com.mknlabs.expensetracker.ai.AiUsageTracker
-import com.mknlabs.expensetracker.ai.aiUsageDataStore
-import com.mknlabs.expensetracker.ai.cloud.AiParseApiService
-import com.mknlabs.expensetracker.ai.cloud.AiParseRequest
+import com.mknlabs.expensetracker.ai.AiRepository
 import com.mknlabs.expensetracker.ai.cloud.AiParsedReviewItem
-import com.mknlabs.expensetracker.ai.cloud.UserContextProvider
-import com.mknlabs.expensetracker.ai.offline.OfflineVoiceParser
 import com.mknlabs.expensetracker.core.ui.components.VoiceSheetState
-import com.mknlabs.expensetracker.data.constants.DEFAULT_PAYMENT_TYPE_ID
-import com.mknlabs.expensetracker.data.local.room.dao.CategoryDao
-import com.mknlabs.expensetracker.data.local.room.dao.PaymentMethodDao
 import com.mknlabs.expensetracker.domain.models.ParsedVoiceTransaction
-import com.mknlabs.expensetracker.domain.repository.MonetizationRepository
-import com.mknlabs.expensetracker.domain.repository.VoiceParseResult
 import com.mknlabs.expensetracker.domain.repository.VoiceParserType
-import com.mknlabs.expensetracker.models.UserTier
-import com.mknlabs.expensetracker.utils.toMajorUnits
-import com.mknlabs.expensetracker.utils.toMinorUnits
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import java.util.UUID
 import javax.inject.Inject
 
 data class VoiceInputUiState(
@@ -53,12 +35,8 @@ data class VoiceInputUiState(
 @HiltViewModel
 class VoiceAddViewModel @Inject constructor(
     application: Application,
-    private val offlineParser: OfflineVoiceParser,
-    private val aiParseApiService: AiParseApiService,
-    private val userContextProvider: UserContextProvider,
-    private val categoryDao: CategoryDao,
-    private val paymentMethodDao: PaymentMethodDao,
-    private val monetizationRepository: MonetizationRepository,
+    private val aiRepository: AiRepository,
+    private val voiceAudioRecorder: VoiceAudioRecorder,
     private val voiceRecognitionManager: VoiceRecognitionManager,
 ) : AndroidViewModel(application) {
 
@@ -66,15 +44,12 @@ class VoiceAddViewModel @Inject constructor(
         private const val TAG = "VoiceAddViewModel"
     }
 
-    private val aiUsageTracker by lazy {
-        AiUsageTracker(getApplication<Application>().aiUsageDataStore)
-    }
-
     private val _uiState = MutableStateFlow(VoiceInputUiState())
     val uiState: StateFlow<VoiceInputUiState> = _uiState.asStateFlow()
 
     private var amplitudeObservationJob: Job? = null
     private var errorObservationJob: Job? = null
+    private var fallbackRecording: Boolean = false
 
     /**
      * Start streaming voice recognition via Android's built-in SpeechRecognizer.
@@ -84,6 +59,8 @@ class VoiceAddViewModel @Inject constructor(
         amplitudeObservationJob = null
         errorObservationJob?.cancel()
         errorObservationJob = null
+        fallbackRecording = false
+        voiceAudioRecorder.cancel()
 
         _uiState.value = _uiState.value.copy(
             sheetState = VoiceSheetState.LISTENING,
@@ -118,10 +95,14 @@ class VoiceAddViewModel @Inject constructor(
                         Log.d(TAG, "Error received ($errResId) but transcript is available ('$currentTranscript'). Processing...")
                         onSpeechResult(currentTranscript)
                     } else if (_uiState.value.sheetState == VoiceSheetState.LISTENING || _uiState.value.sheetState == VoiceSheetState.PROCESSING) {
-                        _uiState.value = _uiState.value.copy(
-                            sheetState = VoiceSheetState.ERROR,
-                            errorMessageResId = errResId,
-                        )
+                        // SpeechRecognizer failed: fall back to recording audio for the
+                        // Groq Whisper transcription callable on our backend.
+                        if (!startFallbackRecording()) {
+                            _uiState.value = _uiState.value.copy(
+                                sheetState = VoiceSheetState.ERROR,
+                                errorMessageResId = errResId,
+                            )
+                        }
                     }
                 }
             }
@@ -131,11 +112,18 @@ class VoiceAddViewModel @Inject constructor(
     }
 
     /**
-     * Stop listening and parse the captured transcript.
+     * Stop listening and deliver the captured transcript.
      */
     fun stopAndProcess() {
         amplitudeObservationJob?.cancel()
         amplitudeObservationJob = null
+
+        if (fallbackRecording) {
+            fallbackRecording = false
+            val audioFile = voiceAudioRecorder.stop()
+            processRecordedAudio(audioFile)
+            return
+        }
 
         val capturedTranscript = _uiState.value.transcript.trim().ifBlank {
             voiceRecognitionManager.recognizedText.value.trim()
@@ -157,6 +145,51 @@ class VoiceAddViewModel @Inject constructor(
         _uiState.value = _uiState.value.copy(transcript = text)
     }
 
+    /** Starts recording audio for the Whisper fallback. Returns false when it cannot start. */
+    private fun startFallbackRecording(): Boolean {
+        if (fallbackRecording) return true
+        voiceRecognitionManager.cancel()
+        if (!voiceAudioRecorder.start()) return false
+        fallbackRecording = true
+        _uiState.value = _uiState.value.copy(
+            sheetState = VoiceSheetState.LISTENING,
+            transcript = "",
+            audioAmplitude = 0f,
+            errorMessageResId = null,
+        )
+        return true
+    }
+
+    private fun processRecordedAudio(audioFile: java.io.File?) {
+        if (audioFile == null) {
+            _uiState.value = _uiState.value.copy(
+                sheetState = VoiceSheetState.ERROR,
+                errorMessageResId = R.string.msg_voice_error_audio,
+            )
+            return
+        }
+        _uiState.value = _uiState.value.copy(
+            sheetState = VoiceSheetState.PROCESSING,
+            audioAmplitude = 0f,
+        )
+        viewModelScope.launch {
+            val transcribed = runCatching {
+                val bytes = audioFile.readBytes()
+                val base64 = Base64.encodeToString(bytes, Base64.NO_WRAP)
+                aiRepository.transcribeAudio(base64, "audio/mp4")
+            }.getOrNull()?.trim().orEmpty()
+            runCatching { audioFile.delete() }
+            if (transcribed.isNotBlank()) {
+                onSpeechResult(transcribed)
+            } else {
+                _uiState.value = _uiState.value.copy(
+                    sheetState = VoiceSheetState.ERROR,
+                    errorMessageResId = R.string.msg_voice_error_audio,
+                )
+            }
+        }
+    }
+
     fun onSpeechResult(text: String) {
         val trimmed = text.trim().ifBlank { _uiState.value.transcript.trim() }
         if (trimmed.isBlank()) {
@@ -167,139 +200,16 @@ class VoiceAddViewModel @Inject constructor(
             return
         }
 
+        // Deliver the transcript only. The caller puts it in the add input box and the
+        // user sends it to start the normal parse flow. No parse and no quota use here.
         _uiState.value = _uiState.value.copy(
-            sheetState = VoiceSheetState.PROCESSING,
+            sheetState = VoiceSheetState.RESULT,
             transcript = trimmed,
+            parsedTransaction = null,
+            reviewItems = emptyList(),
+            errorMessageResId = null,
+            parserType = null,
         )
-
-        viewModelScope.launch {
-            val isOnline = isInternetAvailable()
-            val isPro = monetizationRepository.userTier.first() == UserTier.PREMIUM
-            if (!BuildConfig.DEBUG && !aiUsageTracker.hasRemainingParses(isPro).first()) {
-                _uiState.value = _uiState.value.copy(
-                    sheetState = VoiceSheetState.ERROR,
-                    errorMessageResId = R.string.msg_ai_daily_limit,
-                )
-                return@launch
-            }
-            if (isOnline) {
-                try {
-                    val ctx = userContextProvider.getUserContext()
-                    val response = aiParseApiService.parseExpenseText(
-                        AiParseRequest(
-                            text = text,
-                            locale = ctx.locale,
-                            currency = ctx.currency,
-                            expenseCategories = ctx.allExpenseCategories,
-                            incomeCategories = ctx.allIncomeCategories,
-                            paymentMethods = ctx.allPaymentMethods,
-                        )
-                    )
-                    val items = mapCloudResponse(response.transactions)
-                    aiUsageTracker.recordUsage(isPro)
-                    _uiState.value = _uiState.value.copy(
-                        sheetState = VoiceSheetState.RESULT,
-                        parsedTransaction = null,
-                        reviewItems = items,
-                        parserType = VoiceParserType.GEMINI,
-                        totalDetected = response.totalDetected,
-                        isPro = response.isPro,
-                    )
-                    return@launch
-                } catch (e: FirebaseFunctionsException) {
-                    if (e.code == FirebaseFunctionsException.Code.RESOURCE_EXHAUSTED) {
-                        aiUsageTracker.markLimitReached(isPro)
-                        _uiState.value = _uiState.value.copy(
-                            sheetState = VoiceSheetState.ERROR,
-                            errorMessageResId = R.string.msg_ai_daily_limit,
-                        )
-                        return@launch
-                    }
-                    Log.e(TAG, "cloud parse failed, using offline", e)
-                } catch (e: Exception) {
-                    Log.e(TAG, "cloud parse failed, using offline", e)
-                }
-            }
-
-            val offlineResult = offlineParser.parse(text)
-            when (offlineResult) {
-                is VoiceParseResult.Success -> {
-                    _uiState.value = _uiState.value.copy(
-                        sheetState = VoiceSheetState.RESULT,
-                        parsedTransaction = offlineResult.transaction,
-                        reviewItems = listOf(fromOffline(offlineResult.transaction)),
-                        parserType = VoiceParserType.OFFLINE,
-                    )
-                }
-                is VoiceParseResult.Failed -> {
-                    _uiState.value = _uiState.value.copy(
-                        sheetState = VoiceSheetState.ERROR,
-                        errorMessageResId = offlineResult.errorMessageResId,
-                    )
-                }
-            }
-        }
-    }
-
-    private suspend fun mapCloudResponse(
-        rows: List<com.mknlabs.expensetracker.ai.cloud.AiParsedTransaction>,
-    ): List<AiParsedReviewItem> {
-        val categories = categoryDao.getActiveCategories()
-        val payments = paymentMethodDao.getActivePaymentMethods()
-        val defaultPaymentId = payments.firstOrNull { it.id == DEFAULT_PAYMENT_TYPE_ID }?.id
-            ?: payments.firstOrNull()?.id
-            ?: DEFAULT_PAYMENT_TYPE_ID
-        return rows.map { row ->
-            val category = categories.firstOrNull {
-                it.transactionTypeId == row.typeId && it.name.equals(row.category, ignoreCase = true)
-            }
-            val payment = payments.firstOrNull {
-                it.name.equals(row.paymentMethod, ignoreCase = true)
-            }
-            AiParsedReviewItem(
-                id = UUID.randomUUID().toString(),
-                amount = row.amount,
-                amountMinor = row.amount.toMinorUnits(),
-                categoryName = category?.name ?: row.category,
-                categoryId = category?.id ?: 0,
-                paymentName = payment?.name ?: row.paymentMethod,
-                paymentTypeId = payment?.id ?: defaultPaymentId,
-                note = row.note,
-                typeId = row.typeId,
-                createdAt = row.createdAt ?: System.currentTimeMillis(),
-                fundId = null,
-                fundName = "",
-                tagIds = emptyList(),
-            )
-        }
-    }
-
-    private fun fromOffline(parsed: ParsedVoiceTransaction): AiParsedReviewItem {
-        return AiParsedReviewItem(
-            id = UUID.randomUUID().toString(),
-            amount = parsed.amountMinor.toMajorUnits(),
-            amountMinor = parsed.amountMinor,
-            categoryName = "",
-            categoryId = parsed.categoryId,
-            paymentName = "",
-            paymentTypeId = parsed.paymentTypeId ?: DEFAULT_PAYMENT_TYPE_ID,
-            note = parsed.note,
-            typeId = parsed.transactionTypeId,
-            createdAt = System.currentTimeMillis(),
-            fundId = null,
-            fundName = "",
-            tagIds = emptyList(),
-        )
-    }
-
-    private fun isInternetAvailable(): Boolean {
-        val app = getApplication<Application>()
-        val connectivityManager =
-            app.getSystemService(android.content.Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-        val network = connectivityManager.activeNetwork ?: return false
-        val capabilities = connectivityManager.getNetworkCapabilities(network) ?: return false
-        return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
-            capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
     }
 
     fun onRecognizerError(errorResId: Int) {
@@ -318,6 +228,8 @@ class VoiceAddViewModel @Inject constructor(
         amplitudeObservationJob = null
         errorObservationJob?.cancel()
         errorObservationJob = null
+        fallbackRecording = false
+        voiceAudioRecorder.cancel()
         voiceRecognitionManager.cancel()
         _uiState.value = VoiceInputUiState()
     }
