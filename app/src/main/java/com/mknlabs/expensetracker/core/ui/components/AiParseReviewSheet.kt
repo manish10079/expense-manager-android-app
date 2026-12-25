@@ -143,14 +143,14 @@ fun AiParseReviewSheet(
     var selectedId by remember(items.map { it.id }) {
         mutableStateOf(if (items.size == 1) items.first().id else null)
     }
-    var savedItem by remember { mutableStateOf<AiParsedReviewItem?>(null) }
+    var pendingSave by remember { mutableStateOf<List<AiParsedReviewItem>?>(null) }
     var drafts by remember(items.map { it.id }) { mutableStateOf(items) }
     val selected = drafts.firstOrNull { it.id == selectedId }
     fun updateDraft(updated: AiParsedReviewItem) {
         drafts = drafts.map { if (it.id == updated.id) updated else it }
     }
 
-    if (savedItem == null) Dialog(
+    if (pendingSave == null) Dialog(
         onDismissRequest = onDismissRequest,
         properties = DialogProperties(usePlatformDefaultWidth = false),
     ) {
@@ -185,13 +185,11 @@ fun AiParseReviewSheet(
                     onAddAll = {
                         if (!isPro) {
                             onUpgradePro?.invoke()
-                        } else if (onAddAll != null) {
-                            onAddAll(drafts)
                         } else {
-                            drafts.forEach { onAdd(it) }
+                            pendingSave = drafts
                         }
                     },
-                    onAddItem = { onAdd(it) },
+                    onAddItem = { pendingSave = listOf(it) },
                     funds = funds,
                     tags = tags,
                     showBatchActions = true,
@@ -224,7 +222,7 @@ fun AiParseReviewSheet(
                         if (isSelectedLocked) {
                             onUpgradePro?.invoke()
                         } else {
-                            savedItem = selected
+                            pendingSave = listOf(selected)
                         }
                     },
                 )
@@ -234,14 +232,20 @@ fun AiParseReviewSheet(
         }
     }
 
-    val confirmation = savedItem
+    val confirmation = pendingSave
     if (confirmation != null) {
         TransactionSavedDialog(
-            item = confirmation,
+            item = confirmation.first(),
             currencyId = currencyId,
             onFinished = {
-                onAdd(confirmation)
-                savedItem = null
+                pendingSave = null
+                if (confirmation.size == 1) {
+                    onAdd(confirmation.first())
+                } else if (onAddAll != null) {
+                    onAddAll(confirmation)
+                } else {
+                    confirmation.forEach { onAdd(it) }
+                }
             },
         )
     }

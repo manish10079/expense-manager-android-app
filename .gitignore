@@ -82,6 +82,7 @@ FEATURE_GRAPHIC_ASO_PROMPT.md
 
 # Internal implementation plans (kept local only, not in git)
 implementation_plans/
+ai_agent_implementation_plan.md
 
 # Firebase Admin Scripts & Secrets
 firebase-script/node_modules/
